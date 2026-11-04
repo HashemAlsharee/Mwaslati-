@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'contact_us_screen.dart';
 import 'about_me_screen.dart';
+import '../admin/admin_login_screen.dart';
 import '../../core/providers/theme_provider.dart';
 
 class MoreScreen extends StatelessWidget {
@@ -10,7 +11,7 @@ class MoreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final yellow = const Color(0xFFFFC107);
+    const yellow = Color(0xFFFFC107);
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -19,27 +20,31 @@ class MoreScreen extends StatelessWidget {
           children: [
             // Elegant header image
             Container(
-              height: 320,
+              height: 290,
               width: double.infinity,
-              padding: const EdgeInsets.only(top: 50),
-              decoration: BoxDecoration(
-                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(50)),
+              padding: const EdgeInsets.only(top: 40),
+              decoration: const BoxDecoration(
+                borderRadius:
+                    BorderRadius.vertical(bottom: Radius.circular(50)),
               ),
               child: ClipRRect(
-                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(50)),
+                borderRadius:
+                    const BorderRadius.vertical(bottom: Radius.circular(50)),
                 child: Center(
                   child: SvgPicture.asset(
                     'assets/images/more.svg',
                     fit: BoxFit.contain,
                     width: 600,
-                    height: 500,
+                    height: 450,
                   ),
                 ),
               ),
             ),
             // Centered menu
             Expanded(
-              child: Center(
+              child: SingleChildScrollView(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -50,7 +55,8 @@ class MoreScreen extends StatelessWidget {
                       label: 'تواصل معنا',
                       iconColor: yellow,
                       onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(builder: (_) => const ContactUsScreen()),
+                        MaterialPageRoute(
+                            builder: (_) => const ContactUsScreen()),
                       ),
                     ),
                     _MoreMenuItem(
@@ -58,7 +64,8 @@ class MoreScreen extends StatelessWidget {
                       label: 'اعرف عني',
                       iconColor: yellow,
                       onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(builder: (_) => const AboutMeScreen()),
+                        MaterialPageRoute(
+                            builder: (_) => const AboutMeScreen()),
                       ),
                     ),
                     _MoreMenuItem(
@@ -66,10 +73,20 @@ class MoreScreen extends StatelessWidget {
                       label: 'الإعدادات',
                       iconColor: yellow,
                       onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                        MaterialPageRoute(
+                            builder: (_) => const SettingsScreen()),
                       ),
                     ),
-                    
+                    _MoreMenuItem(
+                      icon: Icons.admin_panel_settings,
+                      label: 'لوحة تحكم المشرف (Admin Dashboard)',
+                      iconColor: yellow,
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const AdminLoginScreen(),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -86,7 +103,12 @@ class _MoreMenuItem extends StatelessWidget {
   final String label;
   final Color iconColor;
   final VoidCallback onTap;
-  const _MoreMenuItem({required this.icon, required this.label, required this.onTap, required this.iconColor});
+  const _MoreMenuItem({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    required this.iconColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -99,8 +121,12 @@ class _MoreMenuItem extends StatelessWidget {
           backgroundColor: iconColor.withValues(alpha: 0.15),
           child: Icon(icon, color: iconColor),
         ),
-        title: Text(label, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 18, color: Colors.grey),
+        title: Text(
+          label,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+        ),
+        trailing:
+            const Icon(Icons.arrow_forward_ios, size: 18, color: Colors.grey),
         onTap: onTap,
       ),
     );
@@ -119,8 +145,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     return Consumer<ThemeProvider>(
       builder: (context, themeProvider, child) {
-        final yellow = const Color(0xFFFFC107);
-        
+        const yellow = Color(0xFFFFC107);
+
         return Directionality(
           textDirection: TextDirection.rtl,
           child: Scaffold(
@@ -130,11 +156,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             body: Center(
               child: Card(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
                 elevation: 4,
-                margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+                margin:
+                    const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,12 +172,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       Row(
                         children: [
                           Icon(
-                            Icons.brightness_5, 
-                            color: !themeProvider.isDarkMode ? yellow : Colors.grey, 
-                            size: 32
+                            Icons.brightness_5,
+                            color: !themeProvider.isDarkMode
+                                ? yellow
+                                : Colors.grey,
+                            size: 32,
                           ),
                           const SizedBox(width: 16),
-                          const Text('الوضع الفاتح', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                          const Text(
+                            'الوضع الفاتح',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                           const Spacer(),
                           Radio<bool>(
                             value: false,
@@ -163,12 +201,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       Row(
                         children: [
                           Icon(
-                            Icons.dark_mode, 
-                            color: themeProvider.isDarkMode ? yellow : Colors.grey, 
-                            size: 32
+                            Icons.dark_mode,
+                            color:
+                                themeProvider.isDarkMode ? yellow : Colors.grey,
+                            size: 32,
                           ),
                           const SizedBox(width: 16),
-                          const Text('الوضع الليلي', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                          const Text(
+                            'الوضع الليلي',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                           const Spacer(),
                           Radio<bool>(
                             value: true,
@@ -188,32 +233,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         );
       },
-    );
-  }
-}
-
-class _PlaceholderPage extends StatelessWidget {
-  final String title;
-  const _PlaceholderPage({required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(title),
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
-          elevation: 1,
-        ),
-        body: Center(
-          child: Text(
-            'صفحة $title',
-            style: const TextStyle(fontSize: 22, color: Colors.grey),
-          ),
-        ),
-      ),
     );
   }
 }

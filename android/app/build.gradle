@@ -6,10 +6,20 @@ plugins {
     id 'com.google.gms.google-services'
 }
 
+def envFile = rootProject.file("../.env")
+def envApiKey = ""
+if (envFile.exists()) {
+    envFile.eachLine { line ->
+        if (line.startsWith("GOOGLE_MAPS_API_KEY=")) {
+            envApiKey = line.substring("GOOGLE_MAPS_API_KEY=".length()).trim()
+        }
+    }
+}
+
 android {
     namespace = "com.hashem.yemenbus"
     compileSdk = flutter.compileSdkVersion
-        ndkVersion "26.3.11579264"
+    ndkVersion "29.0.14206865"
 
     buildFeatures {
         buildConfig true
@@ -25,37 +35,33 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.hashem.yemenbus"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        
-        // Secure API key configuration
+        multiDexEnabled true
+
+        // Secure API key configuration (reads from Gradle properties or root .env)
         manifestPlaceholders = [
-            GOOGLE_MAPS_API_KEY: project.properties['GOOGLE_MAPS_API_KEY'] ?: "",
+            GOOGLE_MAPS_API_KEY: project.properties['GOOGLE_MAPS_API_KEY'] ?: envApiKey,
             applicationName: "androidx.multidex.MultiDexApplication"
         ]
     }
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.debug
         }
     }
 }
+
 dependencies {
     implementation platform('com.google.firebase:firebase-bom:32.7.2')
-
+    implementation 'androidx.multidex:multidex:2.0.1'
     implementation 'com.google.firebase:firebase-auth'
     implementation 'com.google.firebase:firebase-firestore'
 }
-
 
 flutter {
     source = "../.."

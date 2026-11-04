@@ -1,15 +1,15 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import '../../core/models/models.dart';
 import '../../core/widgets/map_widget.dart';
+import '../../core/widgets/trip_details_widget.dart';
 import '../../core/services/maps_service.dart';
 import '../../core/services/firestore_service.dart';
-import '../../core/constants.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
-
-export 'home_screen.dart';
+import '../../core/services/route_service.dart';
+import '../../core/services/local_favorites_service.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -21,43 +21,89 @@ class HomeScreen extends StatefulWidget {
 class HomeScreenState extends State<HomeScreen> {
   List<BusLine> busLinesList = [];
   Position? userLocation;
+  SettingsModel? systemSettings;
+  bool isMaintenanceBannerDismissed = false;
   bool isLoading = true;
   String? errorMessage;
   Set<Marker> busMarkers = {};
   Set<Polyline> busPolylines = {};
   GoogleMapController? _mapController;
+  StreamSubscription<Position>? _positionSubscription;
   bool _isDisposed = false;
 
-  static final Set<String> favoritesList = <String>{};
-
   int? expandedIndex;
+  String? focusedLineId;
   Map<int, String> selectedDirection = {};
 
   @override
   void initState() {
     super.initState();
+    LocalFavoritesService.instance.addListener(_onFavoritesChanged);
     _initializeLocationAndData();
   }
 
   @override
   void dispose() {
     _isDisposed = true;
+    _positionSubscription?.cancel();
+    LocalFavoritesService.instance.removeListener(_onFavoritesChanged);
     _mapController?.dispose();
     super.dispose();
   }
 
+  void _onFavoritesChanged() {
+    if (!mounted || _isDisposed) return;
+    setState(() {});
+  }
+
+  void _startLiveLocationStream() {
+    _positionSubscription?.cancel();
+    _positionSubscription = MapsService.getPositionStream().listen(
+      (Position newPosition) {
+        if (!mounted || _isDisposed) return;
+        setState(() {
+          userLocation = newPosition;
+          // Update user marker on map in real time
+          busMarkers.removeWhere(
+            (m) => m.markerId.value == 'origin_user',
+          );
+          busMarkers.add(
+            Marker(
+              markerId: const MarkerId('origin_user'),
+              position: LatLng(newPosition.latitude, newPosition.longitude),
+              icon: BitmapDescriptor.defaultMarkerWithHue(
+                BitmapDescriptor.hueBlue,
+              ),
+              infoWindow: const InfoWindow(title: 'موقعك الحالي'),
+            ),
+          );
+        });
+      },
+      onError: (Object e) {
+        debugPrint('Live location stream error: $e');
+      },
+    );
+  }
+
   Future<void> _initializeLocationAndData() async {
-    // Clear error message and start loading
     if (!mounted || _isDisposed) return;
     setState(() {
       errorMessage = null;
       isLoading = true;
     });
-    
+
     try {
-      // Get user location first
-      Position? position = await MapsService.getCurrentLocation();
-      
+      await LocalFavoritesService.instance.init();
+      final SettingsModel settings = await FirestoreService.getSettings();
+      if (mounted && !_isDisposed) {
+        setState(() {
+          systemSettings = settings;
+        });
+      }
+
+      final Position? position =
+          await MapsService.getCurrentLocation(forceFresh: true);
+
       if (position == null) {
         if (!mounted || _isDisposed) return;
         setState(() {
@@ -72,31 +118,21 @@ class HomeScreenState extends State<HomeScreen> {
         userLocation = position;
       });
 
-      // Test Firebase connection
-      bool firebaseConnected = await FirestoreService.testConnection();
-      List<BusLine> nearbyBusLines = [];
+      _mapController?.animateCamera(
+        CameraUpdate.newLatLngZoom(
+          LatLng(position.latitude, position.longitude),
+          15.5,
+        ),
+      );
+      _startLiveLocationStream();
 
-      if (firebaseConnected) {
-        // Try to get data from Firestore
-        nearbyBusLines = await FirestoreService.getNearbyBusLines(position);
-       
-        // If no bus lines found, add sample data and try again
-        
-      } else {
-        if (!mounted || _isDisposed) return;
-        setState(() {
-          isLoading = false;
-          errorMessage = "فشل الاتصال بـ Firebase. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى.";
-        });
-        return;
-      }
-      // if (nearbyBusLines.isEmpty) {
-      //     setState(() {
-      //     isLoading = false;
-      //     errorMessage = "فشل الاتصال بـ Firebase. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى.";
-      //   });
-      //   return;
-      //   }
+      await FirestoreService.testConnection();
+      final List<BusLine> nearbyBusLines =
+          await FirestoreService.getNearbyBusLines(
+        position,
+        threshold: settings.walkingThreshold.toDouble(),
+      );
+
       if (nearbyBusLines.isEmpty) {
         if (!mounted || _isDisposed) return;
         setState(() {
@@ -106,21 +142,22 @@ class HomeScreenState extends State<HomeScreen> {
         return;
       }
 
-      // Create markers and polylines for bus lines
       _createBusLineMarkersAndPolylines(nearbyBusLines);
 
       if (!mounted || _isDisposed) return;
       setState(() {
         busLinesList = nearbyBusLines;
+        focusedLineId = null;
         isLoading = false;
       });
-
     } catch (e) {
-      // Log error to Crashlytics instead of print
       try {
-        FirebaseCrashlytics.instance.recordError(e, StackTrace.current, reason: 'Error in _initializeLocationAndData');
+        FirebaseCrashlytics.instance.recordError(
+          e,
+          StackTrace.current,
+          reason: 'Error in _initializeLocationAndData',
+        );
       } catch (_) {
-        // Fallback to debug print if Crashlytics is not available
         debugPrint('Error in _initializeLocationAndData: $e');
       }
       if (!mounted || _isDisposed) return;
@@ -135,282 +172,245 @@ class HomeScreenState extends State<HomeScreen> {
     busMarkers.clear();
     busPolylines.clear();
 
+    if (userLocation != null) {
+      busMarkers.add(
+        Marker(
+          markerId: const MarkerId('origin_user'),
+          position: LatLng(userLocation!.latitude, userLocation!.longitude),
+          icon: BitmapDescriptor.defaultMarkerWithHue(
+            BitmapDescriptor.hueBlue,
+          ),
+          infoWindow: const InfoWindow(title: 'موقعك الحالي'),
+        ),
+      );
+    }
+
     for (int i = 0; i < busLines.length; i++) {
-      BusLine busLine = busLines[i];
-      
-      // Add polyline for bus route
+      final BusLine busLine = busLines[i];
+      final Color lineColor = _getBusLineColor(busLine, i);
+
       if (busLine.polyline.isNotEmpty) {
         busPolylines.add(
           Polyline(
             polylineId: PolylineId('bus_line_${busLine.lineId}'),
             points: busLine.polyline,
-            color: _getBusLineColor(i),
+            color: lineColor,
             width: 4,
           ),
         );
       }
 
-      // Add markers for landmarks
-      _addLandmarkMarkers(busLine.landmarksGo, 'go_${busLine.lineId}', i);
-      _addLandmarkMarkers(busLine.landmarksBack, 'back_${busLine.lineId}', i);
+      _addDirectionLandmarkMarkers(
+        landmarks: busLine.landmarkModelsForDirection('go'),
+        routeDirection: busLine.directionModelFor('go'),
+        prefix: 'go_${busLine.lineId}',
+        busLineIndex: i,
+        lineCode: busLine.lineCode,
+      );
     }
   }
 
-  void _addLandmarkMarkers(List<Landmark> landmarks, String prefix, int busLineIndex) {
+  void _addDirectionLandmarkMarkers({
+    required List<LandmarkModel> landmarks,
+    required RouteDirectionModel? routeDirection,
+    required String prefix,
+    required int busLineIndex,
+    required String lineCode,
+    bool highlightStartEnd = false,
+  }) {
+    final String? startId = routeDirection?.startLandmarkId;
+    final String? endId = routeDirection?.endLandmarkId;
+
     for (int i = 0; i < landmarks.length; i++) {
-      Landmark landmark = landmarks[i];
+      final LandmarkModel landmark = landmarks[i];
+      final bool isStart = (startId != null && landmark.landmarkId == startId) ||
+          (startId == null && i == 0);
+      final bool isEnd = (endId != null && landmark.landmarkId == endId) ||
+          (endId == null && i == landmarks.length - 1 && landmarks.length > 1);
+
+      BitmapDescriptor markerIcon;
+      String snippetText;
+
+      if (highlightStartEnd && isStart) {
+        markerIcon =
+            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen);
+        snippetText = 'محطة البداية ($lineCode)';
+      } else if (highlightStartEnd && isEnd) {
+        markerIcon =
+            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed);
+        snippetText = 'محطة النهاية ($lineCode)';
+      } else {
+        markerIcon = _getBusLineMarkerColor(busLineIndex);
+        snippetText = isStart
+            ? 'محطة البداية ($lineCode)'
+            : isEnd
+                ? 'محطة النهاية ($lineCode)'
+                : 'محطة حافلة ($lineCode)';
+      }
+
       busMarkers.add(
         Marker(
-          markerId: MarkerId('${prefix}_$i'),
-          position: landmark.location,
+          markerId: MarkerId('${prefix}_${landmark.landmarkId}_$i'),
+          position: landmark.latLng,
           infoWindow: InfoWindow(
-            title: landmark.name,
-            snippet: 'محطة حافلة',
+            title: landmark.nameAr,
+            snippet: snippetText,
           ),
-          icon: _getBusLineMarkerColor(busLineIndex),
+          icon: markerIcon,
         ),
       );
     }
   }
 
-  Color _getBusLineColor(int index) {
-    List<Color> colors = [Colors.red, Colors.green, Colors.blue, Colors.orange, Colors.purple];
-    return colors[index % colors.length];
+  Color _getBusLineColor(BusLine busLine, int index) {
+    final List<Color> fallbackColors = [
+      Colors.red,
+      Colors.green,
+      Colors.blue,
+      Colors.orange,
+      Colors.purple,
+    ];
+    return MapsService.parseHexColor(
+      busLine.routeColor,
+      fallback: fallbackColors[index % fallbackColors.length],
+    );
   }
 
   BitmapDescriptor _getBusLineMarkerColor(int index) {
-    List<double> hues = [
-      BitmapDescriptor.hueRed,
-      BitmapDescriptor.hueGreen,
-      BitmapDescriptor.hueBlue,
-      BitmapDescriptor.hueOrange,
+    final List<double> hues = [
+      BitmapDescriptor.hueAzure,
       BitmapDescriptor.hueViolet,
+      BitmapDescriptor.hueOrange,
+      BitmapDescriptor.hueCyan,
+      BitmapDescriptor.hueRose,
     ];
     return BitmapDescriptor.defaultMarkerWithHue(hues[index % hues.length]);
   }
 
-  void toggleFavorite(int index) {
+  Future<void> toggleFavorite(int index) async {
     if (!mounted || _isDisposed) return;
-    final lineId = busLinesList[index].lineId;
-    setState(() {
-      if (favoritesList.contains(lineId)) {
-        favoritesList.remove(lineId);
-      } else {
-        favoritesList.add(lineId);
-      }
-    });
-  }
-
-  void _showSingleBusLineOnMap(BusLine busLine, int index) {
-    setState(() {
-      busMarkers.clear();
-      busPolylines.clear();
-
-      // Add polyline for this bus route (always blue)
-      if (busLine.polyline.isNotEmpty) {
-        busPolylines.add(
-          Polyline(
-            polylineId: PolylineId('bus_line_${busLine.lineId}'),
-            points: busLine.polyline,
-            color: Colors.blue, // Always blue
-            width: 4,
-          ),
-        );
-      }
-
-      // Add markers for landmarks
-      _addLandmarkMarkers(busLine.landmarksGo, 'go_${busLine.lineId}', index);
-      _addLandmarkMarkers(busLine.landmarksBack, 'back_${busLine.lineId}', index);
-    });
-    // Move camera to fit the route
-    if (_mapController != null && busLine.polyline.isNotEmpty) {
-      final bounds = _boundsFromLatLngList(busLine.polyline);
-      _mapController!.animateCamera(CameraUpdate.newLatLngBounds(bounds, 50));
-    }
-  }
-
-  LatLngBounds _boundsFromLatLngList(List<LatLng> list) {
-    double x0 = list.first.latitude, x1 = list.first.latitude;
-    double y0 = list.first.longitude, y1 = list.first.longitude;
-    for (LatLng latLng in list) {
-      if (latLng.latitude > x1) x1 = latLng.latitude;
-      if (latLng.latitude < x0) x0 = latLng.latitude;
-      if (latLng.longitude > y1) y1 = latLng.longitude;
-      if (latLng.longitude < y0) y0 = latLng.longitude;
-    }
-    return LatLngBounds(
-      southwest: LatLng(x0, y0),
-      northeast: LatLng(x1, y1),
+    final BusLine busLine = busLinesList[index];
+    await LocalFavoritesService.instance.toggleFavorite(
+      busLine.lineId,
+      lineCode: busLine.lineCode,
     );
   }
 
-  Future<List<LatLng>> _getDirectionsPolyline(LatLng origin, LatLng destination) async {
-    final apiKey = AppConstants.googleMapsApiKey;
-    String mode = 'driving';
-    var url =
-        'https://maps.googleapis.com/maps/api/directions/json?origin=${origin.latitude},${origin.longitude}&destination=${destination.latitude},${destination.longitude}&mode=$mode&key=$apiKey';
-    try {
-      var response = await http.get(Uri.parse(url));
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        if (data['routes'] != null && data['routes'].isNotEmpty) {
-          final points = data['routes'][0]['overview_polyline']['points'];
-          return _decodePolyline(points);
-        } else {
-          // Try walking mode as fallback
-          mode = 'walking';
-          url =
-              'https://maps.googleapis.com/maps/api/directions/json?origin=${origin.latitude},${origin.longitude}&destination=${destination.latitude},${destination.longitude}&mode=$mode&key=$apiKey';
-          response = await http.get(Uri.parse(url));
-          if (response.statusCode == 200) {
-            final data = json.decode(response.body);
-            if (data['routes'] != null && data['routes'].isNotEmpty) {
-              final points = data['routes'][0]['overview_polyline']['points'];
-              return _decodePolyline(points);
-            } else {
-              throw Exception('No routes found (driving or walking)');
-            }
-          } else {
-            throw Exception('Failed to fetch directions (walking)');
-          }
-        }
-      } else {
-        throw Exception('Failed to fetch directions (driving)');
-      }
-    } catch (e) {
-      // Log error to Crashlytics
-      try {
-        FirebaseCrashlytics.instance.recordError(e, StackTrace.current, reason: 'Directions API request failed');
-      } catch (_) {
-        debugPrint('Directions API request failed: $e');
-      }
-      throw Exception('HTTP request to Directions API failed: $e');
-    }
-  }
+  /// Displays a specific [busLine] and its selected [direction] (`go` or `back`)
+  /// on the map:
+  /// 1. Draws the route's `decodedPolyline` in `routeColor`.
+  /// 2. Adds markers for all ordered `LandmarkModel`s (`landmarkIds[]`),
+  ///    highlighting `startLandmarkId` (Green) and `endLandmarkId` (Red).
+  /// 3. Draws the walking directions polyline from the user's current position
+  ///    to the nearest boarding point on that direction's polyline.
+  Future<void> _showDirectionsOnMap(
+    BusLine busLine, {
+    String? direction,
+    int busLineIndex = 0,
+  }) async {
+    final String activeDirection = (direction ?? 'go').toLowerCase();
+    final List<LatLng> routePolyline =
+        busLine.polylineForDirection(activeDirection);
+    if (userLocation == null || routePolyline.isEmpty) return;
 
-  List<LatLng> _decodePolyline(String encoded) {
-    List<LatLng> polyline = [];
-    int index = 0, len = encoded.length;
-    int lat = 0, lng = 0;
+    final Color lineColor = _getBusLineColor(busLine, busLineIndex);
+    final RouteDirectionModel? dirModel =
+        busLine.directionModelFor(activeDirection);
+    final List<LandmarkModel> dirLandmarks =
+        busLine.landmarkModelsForDirection(activeDirection);
 
-    while (index < len) {
-      int b, shift = 0, result = 0;
-      do {
-        b = encoded.codeUnitAt(index++) - 63;
-        result |= (b & 0x1f) << shift;
-        shift += 5;
-      } while (b >= 0x20);
-      int dlat = ((result & 1) != 0 ? ~(result >> 1) : (result >> 1));
-      lat += dlat;
-
-      shift = 0;
-      result = 0;
-      do {
-        b = encoded.codeUnitAt(index++) - 63;
-        result |= (b & 0x1f) << shift;
-        shift += 5;
-      } while (b >= 0x20);
-      int dlng = ((result & 1) != 0 ? ~(result >> 1) : (result >> 1));
-      lng += dlng;
-
-      polyline.add(LatLng(lat / 1E5, lng / 1E5));
-    }
-    return polyline;
-  }
-
-  LatLng _findNearestPointOnPolyline(LatLng userLocation, List<LatLng> polyline) {
-    double minDistance = double.infinity;
-    LatLng nearestPoint = polyline.first;
-    for (final point in polyline) {
-      final distance = Geolocator.distanceBetween(
-        userLocation.latitude, userLocation.longitude,
-        point.latitude, point.longitude,
-      );
-      if (distance < minDistance) {
-        minDistance = distance;
-        nearestPoint = point;
-      }
-    }
-    return nearestPoint;
-  }
-
-  Future<LatLng> _snapToRoad(LatLng point) async {
-    final apiKey = AppConstants.googleMapsApiKey;
-    final url =
-        'https://roads.googleapis.com/v1/snapToRoads?path=${point.latitude},${point.longitude}&key=$apiKey';
-    try {
-      final response = await http.get(Uri.parse(url));
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        if (data['snappedPoints'] != null && data['snappedPoints'].isNotEmpty) {
-          final snapped = data['snappedPoints'][0]['location'];
-          return LatLng(snapped['latitude'], snapped['longitude']);
-        }
-      }
-    } catch (e) {
-      // Log error to Crashlytics
-      try {
-        FirebaseCrashlytics.instance.recordError(e, StackTrace.current, reason: 'Roads API request failed');
-      } catch (_) {
-        debugPrint('HTTP request to Roads API failed: $e');
-      }
-    }
-    // If snapping fails, return the original point
-    return point;
-  }
-
-  Future<void> _showDirectionsOnMap(BusLine busLine) async {
-    if (userLocation == null || busLine.polyline.isEmpty) return;
-    final userLatLng = LatLng(userLocation!.latitude, userLocation!.longitude);
-    LatLng nearest = _findNearestPointOnPolyline(userLatLng, busLine.polyline);
-    final destination = await _snapToRoad(nearest);
+    final LatLng userLatLng =
+        LatLng(userLocation!.latitude, userLocation!.longitude);
+    final LatLng nearest = RouteService.findClosestPointOnPolyline(
+      userLatLng,
+      routePolyline,
+    );
+    final LatLng boardingPoint = await MapsService.snapToRoad(nearest);
 
     try {
-      final directionsPolyline = await _getDirectionsPolyline(userLatLng, destination);
+      List<LatLng> walkingPolyline =
+          await MapsService.getDirectionsPolyline(userLatLng, boardingPoint);
+      if (walkingPolyline.isEmpty) {
+        // Fallback direct walking path when offline or Directions API returns empty
+        walkingPolyline = <LatLng>[userLatLng, boardingPoint];
+      }
+
+      if (!mounted || _isDisposed) return;
       setState(() {
+        focusedLineId = busLine.lineId;
         busPolylines = {
           Polyline(
-            polylineId: PolylineId('directions'),
-            points: directionsPolyline,
-            color: Colors.blue, // Flutter's built-in blue
-            width: 10, // Increased width for visibility
+            polylineId:
+                PolylineId('route_${busLine.lineId}_$activeDirection'),
+            points: routePolyline,
+            color: lineColor,
+            width: 5,
+          ),
+          Polyline(
+            polylineId: const PolylineId('walking_directions'),
+            points: walkingPolyline,
+            color: Colors.blueAccent,
+            width: 5,
+            patterns: [PatternItem.dash(20), PatternItem.gap(10)],
           ),
         };
+
         busMarkers = {
           Marker(
-            markerId: MarkerId('origin'),
+            markerId: const MarkerId('origin_user'),
             position: userLatLng,
-            infoWindow: InfoWindow(title: 'موقعك'),
+            icon: BitmapDescriptor.defaultMarkerWithHue(
+                BitmapDescriptor.hueBlue),
+            infoWindow: const InfoWindow(title: 'موقعك الحالي'),
           ),
           Marker(
-            markerId: MarkerId('destination'),
-            position: destination,
-            infoWindow: InfoWindow(title: 'أقرب نقطة على خط الباص'),
+            markerId: const MarkerId('boarding_point'),
+            position: boardingPoint,
+            icon: BitmapDescriptor.defaultMarkerWithHue(
+                BitmapDescriptor.hueYellow),
+            infoWindow: InfoWindow(
+              title: 'أقرب نقطة صعود (${busLine.lineCode})',
+              snippet: dirModel?.displayNameAr ?? busLine.nameAr,
+            ),
           ),
         };
-        if (directionsPolyline.isEmpty) {
-          if (mounted && !_isDisposed) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('لم يتم العثور على مسار بين موقعك وخط الباص')),
-            );
-          }
-        }
+
+        _addDirectionLandmarkMarkers(
+          landmarks: dirLandmarks,
+          routeDirection: dirModel,
+          prefix: '${activeDirection}_${busLine.lineId}',
+          busLineIndex: busLineIndex,
+          lineCode: busLine.lineCode,
+          highlightStartEnd: true,
+        );
       });
-      // Move camera to fit the route
-      if (_mapController != null && directionsPolyline.isNotEmpty) {
-        await Future.delayed(const Duration(milliseconds: 300));
+
+      final List<LatLng> allPoints = <LatLng>[
+        ...routePolyline,
+        ...walkingPolyline,
+      ];
+      if (_mapController != null && allPoints.isNotEmpty) {
+        await Future.delayed(const Duration(milliseconds: 250));
         try {
-          final bounds = _boundsFromLatLngList(directionsPolyline);
-          await _mapController!.animateCamera(CameraUpdate.newLatLngBounds(bounds, 50));
+          final LatLngBounds bounds =
+              MapsService.boundsFromLatLngList(allPoints);
+          await _mapController!.animateCamera(
+            CameraUpdate.newLatLngBounds(bounds, 60),
+          );
         } catch (e) {
-          debugPrint('Camera bounds animation failed: $e. Moving to first point.');
-          await _mapController!.animateCamera(CameraUpdate.newLatLng(directionsPolyline.first));
+          debugPrint('Camera bounds animation failed: $e');
+          await _mapController!.animateCamera(
+            CameraUpdate.newLatLng(boardingPoint),
+          );
         }
       }
     } catch (e) {
-      // Log error to Crashlytics
       try {
-        FirebaseCrashlytics.instance.recordError(e, StackTrace.current, reason: 'Directions API error');
+        FirebaseCrashlytics.instance.recordError(
+          e,
+          StackTrace.current,
+          reason: 'Directions API error',
+        );
       } catch (_) {
         debugPrint('Directions API error: $e');
       }
@@ -422,14 +422,26 @@ class HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  void _resetAllNearbyLinesOnMap() {
+    if (!mounted || _isDisposed) return;
+    setState(() {
+      focusedLineId = null;
+      _createBusLineMarkersAndPolylines(busLinesList);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final String maintenanceMsg =
+        systemSettings?.maintenanceMessage.trim() ?? '';
+    final bool showMaintenanceBanner =
+        maintenanceMsg.isNotEmpty && !isMaintenanceBannerDismissed;
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
         body: Stack(
           children: [
-            // Google Maps
             BusMapWidget(
               markers: busMarkers,
               polylines: busPolylines,
@@ -438,17 +450,88 @@ class HomeScreenState extends State<HomeScreen> {
                 _mapController = controller;
               },
             ),
-            // Loading overlay
+            if (showMaintenanceBanner)
+              Positioned(
+                top: MediaQuery.of(context).padding.top + 10,
+                left: 16,
+                right: 16,
+                child: Material(
+                  elevation: 4,
+                  borderRadius: BorderRadius.circular(12),
+                  color: const Color(0xFFFFF8E1),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: const Color(0xFFFFC107)),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.campaign_rounded,
+                          color: Color(0xFFF57C00),
+                          size: 26,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            maintenanceMsg,
+                            style: const TextStyle(
+                              color: Colors.black87,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(
+                            Icons.close,
+                            size: 18,
+                            color: Colors.black54,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              isMaintenanceBannerDismissed = true;
+                            });
+                          },
+                          tooltip: 'إغلاق التنبيه',
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            if (focusedLineId != null && !isLoading)
+              Positioned(
+                top: MediaQuery.of(context).padding.top +
+                    (showMaintenanceBanner ? 74 : 14),
+                left: 16,
+                child: FloatingActionButton.extended(
+                  heroTag: 'reset_all_lines_btn',
+                  backgroundColor: Colors.white,
+                  foregroundColor: Colors.black87,
+                  elevation: 3,
+                  onPressed: _resetAllNearbyLinesOnMap,
+                  icon: const Icon(Icons.layers_clear, size: 18),
+                  label: const Text(
+                    'عرض كل الخطوط',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                  ),
+                ),
+              ),
             if (isLoading)
               Container(
                 color: Colors.black.withValues(alpha: 0.5),
                 child: const Center(
                   child: CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFFFC107)),
+                    valueColor:
+                        AlwaysStoppedAnimation<Color>(Color(0xFFFFC107)),
                   ),
                 ),
               ),
-            // Error message overlay
             if (errorMessage != null && !isLoading)
               Container(
                 color: Colors.black.withValues(alpha: 0.5),
@@ -466,7 +549,11 @@ class HomeScreenState extends State<HomeScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Icon(Icons.error_outline, size: 50, color: Colors.red),
+                            const Icon(
+                              Icons.error_outline,
+                              size: 50,
+                              color: Colors.red,
+                            ),
                             IconButton(
                               onPressed: () {
                                 if (!mounted || _isDisposed) return;
@@ -485,7 +572,7 @@ class HomeScreenState extends State<HomeScreen> {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 16,
-                            color: Colors.black87, // Improved contrast
+                            color: Colors.black87,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -534,268 +621,397 @@ class HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               ),
-            // Bus lines sheet
             if (!isLoading && errorMessage == null)
-            DraggableScrollableSheet(
-              initialChildSize: 0.25,
-              minChildSize: 0.18,
-              maxChildSize: 0.85,
-              builder: (context, scrollController) {
-                return Container(
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-                  ),
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: const [
-                            Text('الباصات القريبة', style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold)),
-                          ],
+              DraggableScrollableSheet(
+                initialChildSize: 0.28,
+                minChildSize: 0.18,
+                maxChildSize: 0.85,
+                builder: (context, scrollController) {
+                  return Container(
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      borderRadius:
+                          BorderRadius.vertical(top: Radius.circular(20)),
+                    ),
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 10,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Text(
+                                'الباصات القريبة',
+                                style: TextStyle(
+                                  color: Colors.green,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16,
+                                ),
+                              ),
+                              if (systemSettings != null)
+                                Text(
+                                  'نطاق المشي: ${systemSettings!.walkingThreshold} م',
+                                  style: TextStyle(
+                                    color: Colors.grey[600],
+                                    fontSize: 12,
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
-                      ),
-                      const Divider(height: 1),
-                      Expanded(
-                        child: ListView.builder(
-                          controller: scrollController,
-                          itemCount: busLinesList.length,
-                          itemBuilder: (context, index) {
-                              final busLine = busLinesList[index];
-                            final isExpanded = expandedIndex == index;
-                            final isFavorite = favoritesList.contains(busLine.lineId);
-                            final direction = selectedDirection[index] ?? 'go';
-                              final color = _getBusLineColor(index);
-                              
-                            return Container(
-                              margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                              child: Column(
-                                children: [
-                                  Material(
-                                    elevation: 2,
-                                    borderRadius: BorderRadius.circular(18),
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.circular(18),
-                                          border: Border.all(color: color.withValues(alpha: 0.2)),
-                                      ),
-                                      child: Column(
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                                            child: Row(
-                                              children: [
-                                                Semantics(
-                                                  label: isFavorite ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة',
-                                                  hint: 'إضافة أو إزالة خط الباص من قائمة المفضلة',
-                                                  child: IconButton(
-                                                    icon: Icon(
-                                                      isFavorite ? Icons.favorite : Icons.favorite_border,
-                                                        color: color,
-                                                      size: 30,
-                                                    ),
-                                                    onPressed: () => toggleFavorite(index),
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 8),
-                                                Expanded(
-                                                  child: Text(
-                                                      busLine.name,
-                                                    style: const TextStyle(
-                                                      color: Colors.black,
-                                                      fontWeight: FontWeight.bold,
-                                                      fontSize: 18,
-                                                    ),
-                                                    overflow: TextOverflow.ellipsis,
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 8),
-                                                Container(
-                                                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                                                  decoration: BoxDecoration(
-                                                      color: color,
-                                                    borderRadius: BorderRadius.circular(10),
-                                                  ),
-                                                  child: Text(
-                                                      busLine.lineId,
-                                                    style: const TextStyle(
-                                                      color: Colors.white,
-                                                      fontWeight: FontWeight.bold,
-                                                      fontSize: 24,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
+                        const Divider(height: 1),
+                        Expanded(
+                          child: ListView.builder(
+                            controller: scrollController,
+                            itemCount: busLinesList.length,
+                            itemBuilder: (context, index) {
+                              final BusLine busLine = busLinesList[index];
+                              final bool isExpanded = expandedIndex == index;
+                              final bool isFavorite =
+                                  LocalFavoritesService.instance.isFavorite(
+                                busLine.lineId,
+                                lineCode: busLine.lineCode,
+                              );
+                              final String direction =
+                                  selectedDirection[index] ?? 'go';
+                              final Color color =
+                                  _getBusLineColor(busLine, index);
+                              final RouteDirectionModel? activeDirModel =
+                                  busLine.directionModelFor(direction);
+
+                              return Container(
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 10,
+                                ),
+                                child: Column(
+                                  children: [
+                                    Material(
+                                      elevation: 2,
+                                      borderRadius: BorderRadius.circular(18),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius:
+                                              BorderRadius.circular(18),
+                                          border: Border.all(
+                                            color: focusedLineId ==
+                                                    busLine.lineId
+                                                ? color
+                                                : color.withValues(alpha: 0.25),
+                                            width:
+                                                focusedLineId == busLine.lineId
+                                                    ? 2
+                                                    : 1,
                                           ),
-                                          // --- Show in Map button ---
-                                          Padding(
-                                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                            child: SizedBox(
-                                              width: double.infinity,
-                                              child: Semantics(
-                                                label: 'عرض في الخريطة',
-                                                hint: 'عرض مسار الوصول إلى خط الباص على الخريطة',
-                                                child: ElevatedButton.icon(
-                                                  icon: const Icon(Icons.map),
-                                                  label: const Text('عرض في الخريطة', style: TextStyle(fontWeight: FontWeight.bold)),
-                                                  style: ElevatedButton.styleFrom(
-                                                    backgroundColor: color,
-                                                    foregroundColor: Colors.white,
-                                                    elevation: 0,
-                                                    shape: RoundedRectangleBorder(
-                                                      borderRadius: BorderRadius.circular(10),
+                                        ),
+                                        child: Column(
+                                          children: [
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                horizontal: 12,
+                                                vertical: 10,
+                                              ),
+                                              child: Row(
+                                                children: [
+                                                  Semantics(
+                                                    label: isFavorite
+                                                        ? 'إزالة من المفضلة'
+                                                        : 'إضافة إلى المفضلة',
+                                                    hint:
+                                                        'إضافة أو إزالة خط الباص من قائمة المفضلة',
+                                                    child: IconButton(
+                                                      icon: Icon(
+                                                        isFavorite
+                                                            ? Icons.favorite
+                                                            : Icons
+                                                                .favorite_border,
+                                                        color: color,
+                                                        size: 30,
+                                                      ),
+                                                      onPressed: () =>
+                                                          toggleFavorite(index),
                                                     ),
                                                   ),
-                                                  onPressed: () => _showDirectionsOnMap(busLine),
+                                                  const SizedBox(width: 8),
+                                                  Expanded(
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Text(
+                                                          busLine.nameAr,
+                                                          style:
+                                                              const TextStyle(
+                                                            color: Colors.black,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                            fontSize: 18,
+                                                          ),
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                        ),
+                                                        if (activeDirModel !=
+                                                            null)
+                                                          Text(
+                                                            '${activeDirModel.fare.amount} ${activeDirModel.fare.currency == 'YER' ? 'ريال' : activeDirModel.fare.currency} • ${activeDirModel.estimatedMinutes} دقيقة',
+                                                            style: TextStyle(
+                                                              color: Colors
+                                                                  .grey[600],
+                                                              fontSize: 12,
+                                                            ),
+                                                          ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  const SizedBox(width: 8),
+                                                  Container(
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                      horizontal: 16,
+                                                      vertical: 8,
+                                                    ),
+                                                    decoration: BoxDecoration(
+                                                      color: color,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                        10,
+                                                      ),
+                                                    ),
+                                                    child: Text(
+                                                      busLine.lineCode,
+                                                      style: const TextStyle(
+                                                        color: Colors.white,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        fontSize: 20,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                horizontal: 8,
+                                                vertical: 4,
+                                              ),
+                                              child: SizedBox(
+                                                width: double.infinity,
+                                                child: Semantics(
+                                                  label: 'عرض في الخريطة',
+                                                  hint:
+                                                      'عرض مسار الخط واتجاه المشي على الخريطة',
+                                                  child: ElevatedButton.icon(
+                                                    icon: const Icon(Icons.map),
+                                                    label: const Text(
+                                                      'عرض في الخريطة',
+                                                      style: TextStyle(
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                    style: ElevatedButton
+                                                        .styleFrom(
+                                                      backgroundColor: color,
+                                                      foregroundColor:
+                                                          Colors.white,
+                                                      elevation: 0,
+                                                      shape:
+                                                          RoundedRectangleBorder(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(10),
+                                                      ),
+                                                    ),
+                                                    onPressed: () =>
+                                                        _showDirectionsOnMap(
+                                                      busLine,
+                                                      direction: direction,
+                                                      busLineIndex: index,
+                                                    ),
+                                                  ),
                                                 ),
                                               ),
                                             ),
-                                          ),
-                                          // --- End Show in Map button ---
-                                          Padding(
-                                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                            child: Row(
-                                              children: [
-                                                Expanded(
-                                                  child: Semantics(
-                                                    label: 'اتجاه الذهاب',
-                                                    hint: 'عرض محطات خط الباص في اتجاه الذهاب',
-                                                    child: ElevatedButton(
-                                                      style: ElevatedButton.styleFrom(
-                                                          backgroundColor: direction == 'go' ? color : Colors.white,
-                                                          foregroundColor: direction == 'go' ? Colors.white : color,
-                                                        elevation: 0,
-                                                        shape: RoundedRectangleBorder(
-                                                          borderRadius: BorderRadius.circular(10),
-                                                            side: BorderSide(color: color),
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                horizontal: 8,
+                                                vertical: 6,
+                                              ),
+                                              child: Row(
+                                                children: [
+                                                  Expanded(
+                                                    child: Semantics(
+                                                      label: 'اتجاه الذهاب',
+                                                      hint:
+                                                          'عرض محطات ومسار خط الباص في اتجاه الذهاب',
+                                                      child: ElevatedButton(
+                                                        style: ElevatedButton
+                                                            .styleFrom(
+                                                          backgroundColor:
+                                                              direction == 'go'
+                                                                  ? color
+                                                                  : Colors
+                                                                      .white,
+                                                          foregroundColor:
+                                                              direction == 'go'
+                                                                  ? Colors.white
+                                                                  : color,
+                                                          elevation: 0,
+                                                          shape:
+                                                              RoundedRectangleBorder(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                              10,
+                                                            ),
+                                                            side: BorderSide(
+                                                              color: color,
+                                                            ),
                                                           ),
+                                                        ),
+                                                        onPressed: () {
+                                                          if (!mounted ||
+                                                              _isDisposed) {
+                                                            return;
+                                                          }
+                                                          setState(() {
+                                                            expandedIndex =
+                                                                index;
+                                                            selectedDirection[
+                                                                index] = 'go';
+                                                          });
+                                                          if (focusedLineId ==
+                                                              busLine.lineId) {
+                                                            _showDirectionsOnMap(
+                                                              busLine,
+                                                              direction: 'go',
+                                                              busLineIndex:
+                                                                  index,
+                                                            );
+                                                          }
+                                                        },
+                                                        child: const Text(
+                                                          'ذهاب',
+                                                          style: TextStyle(
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                          ),
+                                                        ),
                                                       ),
-                                                      onPressed: () {
-                                                        if (!mounted || _isDisposed) return;
-                                                        setState(() {
-                                                          expandedIndex = index;
-                                                          selectedDirection[index] = 'go';
-                                                        });
-                                                      },
-                                                      child: const Text('ذهاب', style: TextStyle(fontWeight: FontWeight.bold)),
                                                     ),
                                                   ),
-                                                ),
-                                                const SizedBox(width: 8),
-                                                Expanded(
-                                                  child: Semantics(
-                                                    label: 'اتجاه العودة',
-                                                    hint: 'عرض محطات خط الباص في اتجاه العودة',
-                                                    child: ElevatedButton(
-                                                      style: ElevatedButton.styleFrom(
-                                                          backgroundColor: direction == 'back' ? color : Colors.white,
-                                                        foregroundColor: direction == 'back' ? Colors.white : color,
-                                                        elevation: 0,
-                                                        shape: RoundedRectangleBorder(
-                                                          borderRadius: BorderRadius.circular(10),
-                                                            side: BorderSide(color: color),
+                                                  const SizedBox(width: 8),
+                                                  Expanded(
+                                                    child: Semantics(
+                                                      label: 'اتجاه العودة',
+                                                      hint:
+                                                          'عرض محطات ومسار خط الباص في اتجاه العودة',
+                                                      child: ElevatedButton(
+                                                        style: ElevatedButton
+                                                            .styleFrom(
+                                                          backgroundColor:
+                                                              direction ==
+                                                                      'back'
+                                                                  ? color
+                                                                  : Colors
+                                                                      .white,
+                                                          foregroundColor:
+                                                              direction ==
+                                                                      'back'
+                                                                  ? Colors.white
+                                                                  : color,
+                                                          elevation: 0,
+                                                          shape:
+                                                              RoundedRectangleBorder(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                              10,
+                                                            ),
+                                                            side: BorderSide(
+                                                              color: color,
+                                                            ),
                                                           ),
+                                                        ),
+                                                        onPressed: () {
+                                                          if (!mounted ||
+                                                              _isDisposed) {
+                                                            return;
+                                                          }
+                                                          setState(() {
+                                                            expandedIndex =
+                                                                index;
+                                                            selectedDirection[
+                                                                index] = 'back';
+                                                          });
+                                                          if (focusedLineId ==
+                                                              busLine.lineId) {
+                                                            _showDirectionsOnMap(
+                                                              busLine,
+                                                              direction: 'back',
+                                                              busLineIndex:
+                                                                  index,
+                                                            );
+                                                          }
+                                                        },
+                                                        child: const Text(
+                                                          'عودة',
+                                                          style: TextStyle(
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                          ),
+                                                        ),
                                                       ),
-                                                      onPressed: () {
-                                                        if (!mounted || _isDisposed) return;
-                                                        setState(() {
-                                                          expandedIndex = index;
-                                                          selectedDirection[index] = 'back';
-                                                        });
-                                                      },
-                                                      child: const Text('عودة', style: TextStyle(fontWeight: FontWeight.bold)),
                                                     ),
                                                   ),
-                                                ),
-                                              ],
+                                                ],
+                                              ),
                                             ),
-                                          ),
-                                        ],
+                                          ],
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                    if (isExpanded && userLocation != null)
-                                    _TripDetails(
-                                        landmarks: FirestoreService.getLandmarksWithDistances(
+                                    if (isExpanded)
+                                      TripDetailsWidget(
+                                        landmarks: FirestoreService
+                                            .getLandmarksWithDistances(
                                           busLine,
                                           direction,
-                                          userLocation!,
+                                          userLocation,
                                         ),
+                                        routeDirection: activeDirModel,
                                         color: color,
-                                    ),
-                                ],
-                              ),
-                            );
-                          },
+                                        onLandmarkTap: (landmark) {
+                                          _mapController?.animateCamera(
+                                            CameraUpdate.newLatLngZoom(
+                                              landmark.latLng,
+                                              16,
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
+                      ],
+                    ),
+                  );
+                },
+              ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _TripDetails extends StatelessWidget {
-  final List<Map<String, dynamic>> landmarks;
-  final Color color;
-  const _TripDetails({required this.landmarks, required this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withValues(alpha: 0.2)),
-      ),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
-              Text('اماكن المحطات', style: TextStyle(color: Colors.grey)),
-              Text(' المسافة ', style: TextStyle(color: Colors.grey)),
-            ],
-          ),
-          const SizedBox(height: 4),
-          ...List.generate(landmarks.length, (i) {
-            final landmark = landmarks[i];
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Icon(Icons.circle, size: 14, color: color),
-                      const SizedBox(width: 4),
-                      Text(landmark['name'], style: const TextStyle(fontSize: 15)),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      Text(landmark['formattedDistance'], style: const TextStyle(fontSize: 15)),
-                      const SizedBox(width: 4),
-                      const Icon(Icons.location_on, size: 16, color: Colors.grey),
-                    ],
-                  ),
-                ],
-              ),
-            );
-          }),
-        ],
       ),
     );
   }
