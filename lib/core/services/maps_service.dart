@@ -8,11 +8,29 @@ import 'package:http/http.dart' as http;
 import '../constants.dart';
 import '../utils/polyline_codec.dart';
 
+class WalkingRouteToLineResult {
+  final List<LatLng> walkingPolyline;
+  final LatLng boardingPoint;
+
+  const WalkingRouteToLineResult({
+    required this.walkingPolyline,
+    required this.boardingPoint,
+  });
+}
+
 class MapsService {
   /// Get the Google Maps API key
-  static String get apiKey => AppConstants.googleMapsApiKey;
+  static String get apiKey {
+    try {
+      return AppConstants.googleMapsApiKey;
+    } catch (_) {
+      return '';
+    }
+  }
 
   static Future<Position?>? _inFlightLocationRequest;
+  static final Map<String, List<LatLng>> _walkingRouteCache =
+      <String, List<LatLng>>{};
 
   /// Get current user real-time location with high accuracy, deduplicating
   /// concurrent requests to prevent Geolocator permission race conditions.
@@ -250,21 +268,55 @@ class MapsService {
     );
   }
 
-  /// Snap a [LatLng] coordinate to the nearest road using Google Roads API.
+  /// Snap a [LatLng] coordinate to the nearest road using OpenStreetMap/OSRM
+  /// or Google Roads API.
   static Future<LatLng> snapToRoad(LatLng point) async {
+    final List<String> osrmNearestUrls = <String>[
+      'https://routing.openstreetmap.de/routed-foot/nearest/v1/foot/${point.longitude},${point.latitude}?number=1',
+      'https://router.project-osrm.org/nearest/v1/foot/${point.longitude},${point.latitude}?number=1',
+    ];
+
+    for (final String url in osrmNearestUrls) {
+      try {
+        final response = await http
+            .get(Uri.parse(url))
+            .timeout(const Duration(seconds: 4));
+        if (response.statusCode == 200) {
+          final Map<String, dynamic> data =
+              json.decode(response.body) as Map<String, dynamic>;
+          final List<dynamic>? waypoints = data['waypoints'] as List<dynamic>?;
+          if (waypoints != null && waypoints.isNotEmpty) {
+            final List<dynamic>? loc =
+                waypoints.first['location'] as List<dynamic>?;
+            if (loc != null && loc.length >= 2) {
+              return LatLng(
+                (loc[1] as num).toDouble(),
+                (loc[0] as num).toDouble(),
+              );
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
     try {
-      final String key = AppConstants.googleMapsApiKey;
-      final String url =
-          'https://roads.googleapis.com/v1/snapToRoads?path=${point.latitude},${point.longitude}&key=$key';
-      final response = await http.get(Uri.parse(url));
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        if (data['snappedPoints'] != null && data['snappedPoints'].isNotEmpty) {
-          final snapped = data['snappedPoints'][0]['location'];
-          return LatLng(
-            (snapped['latitude'] as num).toDouble(),
-            (snapped['longitude'] as num).toDouble(),
-          );
+      final String key = apiKey;
+      if (key.isNotEmpty) {
+        final String url =
+            'https://roads.googleapis.com/v1/snapToRoads?path=${point.latitude},${point.longitude}&key=$key';
+        final response = await http
+            .get(Uri.parse(url))
+            .timeout(const Duration(seconds: 4));
+        if (response.statusCode == 200) {
+          final data = json.decode(response.body);
+          if (data['snappedPoints'] != null &&
+              data['snappedPoints'].isNotEmpty) {
+            final snapped = data['snappedPoints'][0]['location'];
+            return LatLng(
+              (snapped['latitude'] as num).toDouble(),
+              (snapped['longitude'] as num).toDouble(),
+            );
+          }
         }
       }
     } catch (e) {
@@ -281,45 +333,292 @@ class MapsService {
     return point;
   }
 
-  /// Fetch walking or driving directions polyline between [origin] and [destination]
-  /// using Google Directions API and decode via [PolylineCodec].
+  /// Fetch a street-following walking polyline between [origin] and [destination]
+  /// so the dashed walking route follows actual streets and sidewalks instead of
+  /// cutting through buildings or closed blocks.
   ///
-  /// Gracefully falls back to a direct walking segment `[origin, destination]`
-  /// when Google Directions API returns `ZERO_RESULTS` (common in Yemen) or is offline.
+  /// Uses OpenStreetMap/OSRM pedestrian & street routing (which covers Yemen's
+  /// street network in full) as well as Google Directions API, and caches results.
   static Future<List<LatLng>> getDirectionsPolyline(
     LatLng origin,
     LatLng destination,
   ) async {
-    final String key = AppConstants.googleMapsApiKey;
-    if (key.isEmpty) {
+    final double directMeters = calculateDistance(
+      origin.latitude,
+      origin.longitude,
+      destination.latitude,
+      destination.longitude,
+    );
+    if (directMeters <= 5.0) {
       return <LatLng>[origin, destination];
     }
 
-    for (final String mode in const <String>['walking', 'driving']) {
-      final String url =
-          'https://maps.googleapis.com/maps/api/directions/json?origin=${origin.latitude},${origin.longitude}&destination=${destination.latitude},${destination.longitude}&mode=$mode&key=$key';
+    final String cacheKey =
+        '${origin.latitude.toStringAsFixed(5)},${origin.longitude.toStringAsFixed(5)}'
+        '->${destination.latitude.toStringAsFixed(5)},${destination.longitude.toStringAsFixed(5)}';
+    final List<LatLng>? cached = _walkingRouteCache[cacheKey];
+    if (cached != null && cached.length >= 2) {
+      return List<LatLng>.from(cached);
+    }
+
+    // 1. Query OpenStreetMap / OSRM street routers (full road & alley coverage in Yemen)
+    final List<String> osrmUrls = <String>[
+      'https://routing.openstreetmap.de/routed-foot/route/v1/foot/${origin.longitude},${origin.latitude};${destination.longitude},${destination.latitude}?overview=full&geometries=polyline&steps=false',
+      'https://router.project-osrm.org/route/v1/foot/${origin.longitude},${origin.latitude};${destination.longitude},${destination.latitude}?overview=full&geometries=polyline&steps=false',
+      'https://routing.openstreetmap.de/routed-car/route/v1/driving/${origin.longitude},${origin.latitude};${destination.longitude},${destination.latitude}?overview=full&geometries=polyline&steps=false',
+    ];
+
+    for (final String url in osrmUrls) {
       try {
         final response = await http
             .get(Uri.parse(url))
             .timeout(const Duration(seconds: 5));
         if (response.statusCode == 200) {
-          final data = json.decode(response.body);
-          if (data['routes'] != null && (data['routes'] as List).isNotEmpty) {
-            final String points =
-                data['routes'][0]['overview_polyline']['points'] as String;
-            final List<LatLng> decoded = PolylineCodec.decodePolyline(points);
-            if (decoded.isNotEmpty) {
-              return decoded;
+          final Map<String, dynamic> data =
+              json.decode(response.body) as Map<String, dynamic>;
+          final List<dynamic>? routes = data['routes'] as List<dynamic>?;
+          if (routes != null && routes.isNotEmpty) {
+            final String? encoded = routes.first['geometry'] as String?;
+            if (encoded != null && encoded.isNotEmpty) {
+              final List<LatLng> decoded =
+                  PolylineCodec.decodePolyline(encoded);
+              if (decoded.isNotEmpty) {
+                final List<LatLng> aligned = _alignRoadPolylineEndpoints(
+                  decoded,
+                  origin: origin,
+                  destination: destination,
+                );
+                _walkingRouteCache[cacheKey] = aligned;
+                return List<LatLng>.from(aligned);
+              }
             }
           }
         }
       } catch (e) {
-        debugPrint('Directions API ($mode) fallback to direct walking path: $e');
+        debugPrint('OSRM walking route attempt failed: $e');
       }
     }
 
-    // Fallback: direct walking line from user's location to the nearest boarding point
+    // 2. Fallback to Google Directions API (walking / driving)
+    final String key = apiKey;
+    if (key.isNotEmpty) {
+      for (final String mode in const <String>['walking', 'driving']) {
+        final String url =
+            'https://maps.googleapis.com/maps/api/directions/json?origin=${origin.latitude},${origin.longitude}&destination=${destination.latitude},${destination.longitude}&mode=$mode&key=$key';
+        try {
+          final response = await http
+              .get(Uri.parse(url))
+              .timeout(const Duration(seconds: 5));
+          if (response.statusCode == 200) {
+            final data = json.decode(response.body);
+            if (data['routes'] != null && (data['routes'] as List).isNotEmpty) {
+              final String points =
+                  data['routes'][0]['overview_polyline']['points'] as String;
+              final List<LatLng> decoded = PolylineCodec.decodePolyline(points);
+              if (decoded.isNotEmpty) {
+                final List<LatLng> aligned = _alignRoadPolylineEndpoints(
+                  decoded,
+                  origin: origin,
+                  destination: destination,
+                );
+                _walkingRouteCache[cacheKey] = aligned;
+                return List<LatLng>.from(aligned);
+              }
+            }
+          }
+        } catch (e) {
+          debugPrint(
+            'Directions API ($mode) fallback to direct walking path: $e',
+          );
+        }
+      }
+    }
+
+    // 3. Offline / unreachable fallback
     return <LatLng>[origin, destination];
+  }
+
+  /// Computes a street-following walking path from [userLocation] to [routePolyline]
+  /// and trims any redundant tail where the walking route already travels along
+  /// the bus line itself, returning the exact street intersection as [boardingPoint].
+  static Future<WalkingRouteToLineResult> getWalkingRouteToBusLine(
+    LatLng userLocation,
+    List<LatLng> routePolyline,
+  ) async {
+    if (routePolyline.isEmpty) {
+      return WalkingRouteToLineResult(
+        walkingPolyline: <LatLng>[userLocation],
+        boardingPoint: userLocation,
+      );
+    }
+
+    final LatLng geometricClosest =
+        _closestPointOnPolyline(userLocation, routePolyline);
+    final List<LatLng> rawWalking =
+        await getDirectionsPolyline(userLocation, geometricClosest);
+
+    if (rawWalking.length < 2) {
+      return WalkingRouteToLineResult(
+        walkingPolyline: <LatLng>[userLocation, geometricClosest],
+        boardingPoint: geometricClosest,
+      );
+    }
+
+    // Check if the road-following path reaches the bus line earlier at an
+    // intersection and then walks parallel along the bus line to geometricClosest.
+    const double onBusLineThresholdMeters = 16.0;
+    int firstOnBusLineIndex = rawWalking.length - 1;
+    for (int i = rawWalking.length - 1; i >= 1; i--) {
+      final double distToBusLine = calculateLatLngDistanceToPolyline(
+        rawWalking[i],
+        routePolyline,
+      );
+      if (distToBusLine <= onBusLineThresholdMeters) {
+        firstOnBusLineIndex = i;
+      } else {
+        break;
+      }
+    }
+
+    final List<LatLng> trimmed =
+        rawWalking.sublist(0, firstOnBusLineIndex + 1);
+    final LatLng finalBoardingPoint =
+        _closestPointOnPolyline(trimmed.last, routePolyline);
+
+    final double endGap = calculateDistance(
+      trimmed.last.latitude,
+      trimmed.last.longitude,
+      finalBoardingPoint.latitude,
+      finalBoardingPoint.longitude,
+    );
+    if (endGap <= 1.5) {
+      trimmed[trimmed.length - 1] = finalBoardingPoint;
+    } else {
+      trimmed.add(finalBoardingPoint);
+    }
+
+    return WalkingRouteToLineResult(
+      walkingPolyline: trimmed,
+      boardingPoint: finalBoardingPoint,
+    );
+  }
+
+  /// Aligns the decoded road polyline with [origin] and [destination] without
+  /// creating sharp backtracking hooks when a marker is slightly off the street centerline.
+  static List<LatLng> _alignRoadPolylineEndpoints(
+    List<LatLng> roadPoints, {
+    required LatLng origin,
+    required LatLng destination,
+  }) {
+    if (roadPoints.isEmpty) {
+      return <LatLng>[origin, destination];
+    }
+
+    final List<LatLng> result = List<LatLng>.from(roadPoints);
+
+    // Deduplicate consecutive identical points
+    for (int i = result.length - 1; i > 0; i--) {
+      final double stepDist = calculateDistance(
+        result[i - 1].latitude,
+        result[i - 1].longitude,
+        result[i].latitude,
+        result[i].longitude,
+      );
+      if (stepDist < 0.8) {
+        result.removeAt(i);
+      }
+    }
+
+    final double startGap = calculateDistance(
+      origin.latitude,
+      origin.longitude,
+      result.first.latitude,
+      result.first.longitude,
+    );
+    if (startGap <= 2.0) {
+      result[0] = origin;
+    } else if (startGap <= 30.0) {
+      if (result.length >= 2) {
+        final LatLng projectedStart =
+            _projectPointOnSegment(origin, result[0], result[1]);
+        final double projDistToFirst = calculateDistance(
+          projectedStart.latitude,
+          projectedStart.longitude,
+          result[0].latitude,
+          result[0].longitude,
+        );
+        if (projDistToFirst > 1.0) {
+          result[0] = projectedStart;
+        }
+      }
+      result.insert(0, origin);
+    }
+
+    final double endGap = calculateDistance(
+      destination.latitude,
+      destination.longitude,
+      result.last.latitude,
+      result.last.longitude,
+    );
+    if (endGap <= 2.0) {
+      result[result.length - 1] = destination;
+    } else if (endGap <= 30.0) {
+      if (result.length >= 2) {
+        final LatLng projectedEnd = _projectPointOnSegment(
+          destination,
+          result[result.length - 2],
+          result.last,
+        );
+        final double projDistToLast = calculateDistance(
+          projectedEnd.latitude,
+          projectedEnd.longitude,
+          result.last.latitude,
+          result.last.longitude,
+        );
+        if (projDistToLast > 1.0) {
+          result[result.length - 1] = projectedEnd;
+        }
+      }
+      result.add(destination);
+    }
+
+    return result;
+  }
+
+  static LatLng _projectPointOnSegment(LatLng p, LatLng a, LatLng b) {
+    final double dx = b.latitude - a.latitude;
+    final double dy = b.longitude - a.longitude;
+    final double lenSq = dx * dx + dy * dy;
+    if (lenSq <= 0) return a;
+    final double t =
+        (((p.latitude - a.latitude) * dx + (p.longitude - a.longitude) * dy) /
+                lenSq)
+            .clamp(0.0, 1.0);
+    return LatLng(a.latitude + t * dx, a.longitude + t * dy);
+  }
+
+  static LatLng _closestPointOnPolyline(LatLng point, List<LatLng> polyline) {
+    if (polyline.isEmpty) return point;
+    if (polyline.length == 1) return polyline.first;
+
+    double minDistance = double.infinity;
+    LatLng bestPoint = polyline.first;
+
+    for (int i = 0; i < polyline.length - 1; i++) {
+      final LatLng candidate =
+          _projectPointOnSegment(point, polyline[i], polyline[i + 1]);
+      final double dist = calculateDistance(
+        point.latitude,
+        point.longitude,
+        candidate.latitude,
+        candidate.longitude,
+      );
+      if (dist < minDistance) {
+        minDistance = dist;
+        bestPoint = candidate;
+      }
+    }
+    return bestPoint;
   }
 
   /// Convert GeoPoint to LatLng

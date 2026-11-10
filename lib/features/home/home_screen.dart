@@ -8,7 +8,6 @@ import '../../core/widgets/map_widget.dart';
 import '../../core/widgets/trip_details_widget.dart';
 import '../../core/services/maps_service.dart';
 import '../../core/services/firestore_service.dart';
-import '../../core/services/route_service.dart';
 import '../../core/services/local_favorites_service.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -321,19 +320,15 @@ class HomeScreenState extends State<HomeScreen> {
 
     final LatLng userLatLng =
         LatLng(userLocation!.latitude, userLocation!.longitude);
-    final LatLng nearest = RouteService.findClosestPointOnPolyline(
-      userLatLng,
-      routePolyline,
-    );
-    final LatLng boardingPoint = await MapsService.snapToRoad(nearest);
 
     try {
-      List<LatLng> walkingPolyline =
-          await MapsService.getDirectionsPolyline(userLatLng, boardingPoint);
-      if (walkingPolyline.isEmpty) {
-        // Fallback direct walking path when offline or Directions API returns empty
-        walkingPolyline = <LatLng>[userLatLng, boardingPoint];
-      }
+      final WalkingRouteToLineResult walkingResult =
+          await MapsService.getWalkingRouteToBusLine(userLatLng, routePolyline);
+      final LatLng boardingPoint = walkingResult.boardingPoint;
+      final List<LatLng> walkingPolyline =
+          walkingResult.walkingPolyline.isNotEmpty
+              ? walkingResult.walkingPolyline
+              : <LatLng>[userLatLng, boardingPoint];
 
       if (!mounted || _isDisposed) return;
       setState(() {
@@ -345,13 +340,20 @@ class HomeScreenState extends State<HomeScreen> {
             points: routePolyline,
             color: lineColor,
             width: 5,
+            jointType: JointType.round,
+            startCap: Cap.roundCap,
+            endCap: Cap.roundCap,
           ),
           Polyline(
             polylineId: const PolylineId('walking_directions'),
             points: walkingPolyline,
             color: Colors.blueAccent,
             width: 5,
-            patterns: [PatternItem.dash(20), PatternItem.gap(10)],
+            geodesic: true,
+            jointType: JointType.round,
+            startCap: Cap.roundCap,
+            endCap: Cap.roundCap,
+            patterns: [PatternItem.dash(14), PatternItem.gap(8)],
           ),
         };
 

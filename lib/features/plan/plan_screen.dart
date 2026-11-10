@@ -421,13 +421,24 @@ class _PlanScreenState extends State<PlanScreen> {
         );
 
         if (result.status == 'walking') {
+          final List<LatLng> walkingOnlyPoints =
+              await MapsService.getDirectionsPolyline(
+            _startLocation!,
+            _endLocation!,
+          );
           polylines.add(
             Polyline(
               polylineId: const PolylineId('walking_only'),
-              points: [_startLocation!, _endLocation!],
+              points: walkingOnlyPoints.isNotEmpty
+                  ? walkingOnlyPoints
+                  : <LatLng>[_startLocation!, _endLocation!],
               color: Colors.orange,
               width: 5,
-              patterns: [PatternItem.dash(20), PatternItem.gap(10)],
+              geodesic: true,
+              jointType: JointType.round,
+              startCap: Cap.roundCap,
+              endCap: Cap.roundCap,
+              patterns: [PatternItem.dash(14), PatternItem.gap(8)],
             ),
           );
         } else {
@@ -441,13 +452,24 @@ class _PlanScreenState extends State<PlanScreen> {
                   firstBoarding.longitude,
                 ) >
                 10) {
+              final List<LatLng> walkToBoardingPoints =
+                  await MapsService.getDirectionsPolyline(
+                _startLocation!,
+                firstBoarding,
+              );
               polylines.add(
                 Polyline(
                   polylineId: const PolylineId('walk_to_first_boarding'),
-                  points: [_startLocation!, firstBoarding],
-                  color: Colors.blueGrey,
-                  width: 4,
-                  patterns: [PatternItem.dash(16), PatternItem.gap(10)],
+                  points: walkToBoardingPoints.isNotEmpty
+                      ? walkToBoardingPoints
+                      : <LatLng>[_startLocation!, firstBoarding],
+                  color: Colors.blueAccent,
+                  width: 5,
+                  geodesic: true,
+                  jointType: JointType.round,
+                  startCap: Cap.roundCap,
+                  endCap: Cap.roundCap,
+                  patterns: [PatternItem.dash(14), PatternItem.gap(8)],
                 ),
               );
             }
@@ -466,6 +488,9 @@ class _PlanScreenState extends State<PlanScreen> {
                 points: segment.segmentPolyline,
                 color: polyColor,
                 width: 6,
+                jointType: JointType.round,
+                startCap: Cap.roundCap,
+                endCap: Cap.roundCap,
               ),
             );
 
@@ -507,12 +532,23 @@ class _PlanScreenState extends State<PlanScreen> {
                     nextSegment.startPoint.longitude,
                   ) >
                   5) {
+                final List<LatLng> walkTransferPoints =
+                    await MapsService.getDirectionsPolyline(
+                  segment.endPoint,
+                  nextSegment.startPoint,
+                );
                 polylines.add(
                   Polyline(
                     polylineId: PolylineId('walk_transfer_$i'),
-                    points: [segment.endPoint, nextSegment.startPoint],
+                    points: walkTransferPoints.isNotEmpty
+                        ? walkTransferPoints
+                        : <LatLng>[segment.endPoint, nextSegment.startPoint],
                     color: Colors.orange,
                     width: 4,
+                    geodesic: true,
+                    jointType: JointType.round,
+                    startCap: Cap.roundCap,
+                    endCap: Cap.roundCap,
                     patterns: [PatternItem.dash(14), PatternItem.gap(8)],
                   ),
                 );
@@ -540,13 +576,24 @@ class _PlanScreenState extends State<PlanScreen> {
                     _endLocation!.longitude,
                   ) >
                   10) {
+                final List<LatLng> walkFromDropoffPoints =
+                    await MapsService.getDirectionsPolyline(
+                  segment.endPoint,
+                  _endLocation!,
+                );
                 polylines.add(
                   Polyline(
                     polylineId: const PolylineId('walk_from_last_dropoff'),
-                    points: [segment.endPoint, _endLocation!],
-                    color: Colors.blueGrey,
-                    width: 4,
-                    patterns: [PatternItem.dash(16), PatternItem.gap(10)],
+                    points: walkFromDropoffPoints.isNotEmpty
+                        ? walkFromDropoffPoints
+                        : <LatLng>[segment.endPoint, _endLocation!],
+                    color: Colors.blueAccent,
+                    width: 5,
+                    geodesic: true,
+                    jointType: JointType.round,
+                    startCap: Cap.roundCap,
+                    endCap: Cap.roundCap,
+                    patterns: [PatternItem.dash(14), PatternItem.gap(8)],
                   ),
                 );
               }
