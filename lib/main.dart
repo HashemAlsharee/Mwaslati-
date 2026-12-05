@@ -55,14 +55,28 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<ThemeProvider>(
-      builder: (context, themeProvider, child) {
+    return Selector<ThemeProvider, ThemeMode>(
+      selector: (_, ThemeProvider tp) => tp.themeMode,
+      builder: (BuildContext context, ThemeMode themeMode, Widget? _) {
+        final ThemeProvider themeProvider = context.read<ThemeProvider>();
         return MaterialApp(
           title: 'مواصلاتي - Mwasalati',
           theme: themeProvider.lightTheme,
           darkTheme: themeProvider.darkTheme,
-          themeMode: themeProvider.themeMode,
+          themeMode: themeMode,
           home: const ConnectivityScreen(),
+          builder: (BuildContext context, Widget? child) {
+            final MediaQueryData mq = MediaQuery.of(context);
+            return MediaQuery(
+              data: mq.copyWith(
+                textScaler: mq.textScaler.clamp(
+                  minScaleFactor: 0.85,
+                  maxScaleFactor: 1.3,
+                ),
+              ),
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
           supportedLocales: const [
             Locale('ar'),
             Locale('en'),

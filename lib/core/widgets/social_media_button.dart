@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../theme/app_tokens.dart';
 
 /// Shared helper to open external URLs (WhatsApp, Facebook, Instagram, etc.).
 Future<void> launchExternalUrl(String url) async {
@@ -16,27 +17,42 @@ class SocialMediaButton extends StatelessWidget {
   final String iconPath;
   final Color color;
   final VoidCallback onTap;
+  final String? semanticLabel;
 
   const SocialMediaButton({
     super.key,
     required this.iconPath,
     required this.color,
     required this.onTap,
+    this.semanticLabel,
   });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: SizedBox(
-        width: 100,
-        height: 110,
-        child: Padding(
-          padding: const EdgeInsets.all(12.0),
-          child: Image.asset(
-            iconPath,
-            width: 48,
-            height: 68,
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      button: true,
+      label: semanticLabel ?? 'رابط تواصل اجتماعي',
+      child: Material(
+        color: scheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          child: Container(
+            width: 84,
+            height: 84,
+            padding: const EdgeInsetsDirectional.all(AppSpace.md),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadius.card),
+              border: Border.all(
+                color: color.withValues(alpha: 0.35),
+              ),
+            ),
+            child: Image.asset(
+              iconPath,
+              fit: BoxFit.contain,
+            ),
           ),
         ),
       ),

@@ -4,6 +4,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../../core/constants.dart';
 import '../../../core/models/models.dart';
 import '../../../core/services/maps_service.dart';
+import '../../../core/theme/app_tokens.dart';
+import '../../../core/theme/transit_colors.dart';
 import '../../../core/utils/polyline_codec.dart';
 
 /// Interactive Dialog for creating or editing a [RouteDirectionModel]
@@ -47,11 +49,11 @@ class _RouteDirectionEditorDialogState
   late TextEditingController _fareAmountCtrl;
   late TextEditingController _fareCurrencyCtrl;
   late TextEditingController _distanceKmCtrl;
-  late TextEditingController _estimatedMinutesCtrl;
   late TextEditingController _encodedPolylineCtrl;
 
   late String _selectedCityId;
   late String _selectedLineId;
+  late String _selectedPassengerCapacity;
   late DirectionType _selectedDirection;
   late RecordStatus _selectedStatus;
   String? _startLandmarkId;
@@ -70,6 +72,9 @@ class _RouteDirectionEditorDialogState
         (widget.cities.isNotEmpty ? widget.cities.first.cityId : 'sanaa');
     _selectedLineId = ex?.lineId ??
         (widget.busLines.isNotEmpty ? widget.busLines.first.lineId : 'line_sna1');
+    _selectedPassengerCapacity = ex?.passengerCapacity ??
+        _selectedBusLine?.passengerCapacity ??
+        '14';
     _selectedDirection = ex?.direction ?? DirectionType.GO;
     _selectedStatus = ex?.status ?? RecordStatus.ACTIVE;
 
@@ -98,8 +103,6 @@ class _RouteDirectionEditorDialogState
     _distanceKmCtrl = TextEditingController(
       text: (ex?.distanceKm ?? 0.0).toStringAsFixed(2),
     );
-    _estimatedMinutesCtrl =
-        TextEditingController(text: '${ex?.estimatedMinutes ?? 15}');
     _encodedPolylineCtrl = TextEditingController(
       text: ex?.encodedPolyline ??
           PolylineCodec.encodePolyline(_polylinePoints),
@@ -118,7 +121,6 @@ class _RouteDirectionEditorDialogState
     _fareAmountCtrl.dispose();
     _fareCurrencyCtrl.dispose();
     _distanceKmCtrl.dispose();
-    _estimatedMinutesCtrl.dispose();
     _encodedPolylineCtrl.dispose();
     super.dispose();
   }
@@ -181,10 +183,6 @@ class _RouteDirectionEditorDialogState
     }
     final double km = double.parse((meters / 1000.0).toStringAsFixed(2));
     _distanceKmCtrl.text = km.toStringAsFixed(2);
-
-    // Estimate 20 km/h urban bus speed (3 mins per km, min 5 mins)
-    final int estMins = (km * 3.0).round().clamp(5, 180);
-    _estimatedMinutesCtrl.text = '$estMins';
   }
 
   void _onMapTapAddPoint(LatLng point) {
@@ -335,8 +333,6 @@ class _RouteDirectionEditorDialogState
         : _fareCurrencyCtrl.text.trim();
     final double distKm =
         double.tryParse(_distanceKmCtrl.text.trim()) ?? 1.0;
-    final int estMins =
-        int.tryParse(_estimatedMinutesCtrl.text.trim()) ?? 15;
     final DateTime now = DateTime.now();
 
     final RouteDirectionModel model = RouteDirectionModel(
@@ -356,7 +352,7 @@ class _RouteDirectionEditorDialogState
       landmarkIds: finalLandmarkIds,
       fare: FareModel(amount: fareAmount, currency: fareCurrency),
       distanceKm: distKm,
-      estimatedMinutes: estMins,
+      passengerCapacity: _selectedPassengerCapacity,
       status: _selectedStatus,
       versionId: widget.existing?.versionId ?? widget.currentVersionId,
       createdAt: widget.existing?.createdAt ?? now,
@@ -370,9 +366,12 @@ class _RouteDirectionEditorDialogState
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final TransitColors transit = TransitColors.of(context);
     final BusLineModel? line = _selectedBusLine;
     final Color lineColor =
         MapsService.parseHexColor(line?.routeColor ?? '#1976D2');
+    final Color onLineColor = transit.onLineColor(lineColor);
 
     final Set<Marker> mapMarkers = {};
     for (int i = 0; i < _polylinePoints.length; i++) {
@@ -421,31 +420,37 @@ class _RouteDirectionEditorDialogState
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Dialog(
-        insetPadding: const EdgeInsets.all(16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        insetPadding: const EdgeInsets.all(AppSpace.lg),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.card),
+        ),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 900, maxHeight: 780),
           child: Column(
             children: [
               // Header
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: AppSpace.lg,
+                  vertical: AppSpace.md,
+                ),
                 decoration: BoxDecoration(
-                  color: lineColor.withValues(alpha: 0.12),
-                  borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(18)),
+                  color: lineColor.withValues(alpha: 0.14),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(AppRadius.card),
+                  ),
                 ),
                 child: Row(
                   children: [
                     Icon(Icons.alt_route, color: lineColor),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpace.sm),
                     Expanded(
                       child: Text(
                         widget.existing == null
                             ? 'إضافة مسار اتجاه جديد (RouteDirection + Map Editor)'
                             : 'تعديل مسار الاتجاه (${widget.existing!.directionId})',
-                        style: const TextStyle(
+                        style: TextStyle(
+                          color: scheme.onSurface,
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
                         ),
@@ -460,7 +465,7 @@ class _RouteDirectionEditorDialogState
               ),
               Expanded(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsetsDirectional.all(AppSpace.lg),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -475,7 +480,6 @@ class _RouteDirectionEditorDialogState
                               value: _selectedLineId,
                               decoration: const InputDecoration(
                                 labelText: 'خط الباص (lineId)',
-                                border: OutlineInputBorder(),
                                 isDense: true,
                               ),
                               items: widget.busLines.map((b) {
@@ -499,7 +503,6 @@ class _RouteDirectionEditorDialogState
                               value: _selectedDirection,
                               decoration: const InputDecoration(
                                 labelText: 'الاتجاه (direction)',
-                                border: OutlineInputBorder(),
                                 isDense: true,
                               ),
                               items: const [
@@ -527,7 +530,6 @@ class _RouteDirectionEditorDialogState
                               value: _selectedCityId,
                               decoration: const InputDecoration(
                                 labelText: 'المدينة (cityId)',
-                                border: OutlineInputBorder(),
                                 isDense: true,
                               ),
                               items: widget.cities.map((c) {
@@ -549,7 +551,6 @@ class _RouteDirectionEditorDialogState
                               value: _selectedStatus,
                               decoration: const InputDecoration(
                                 labelText: 'الحالة (status)',
-                                border: OutlineInputBorder(),
                                 isDense: true,
                               ),
                               items: const [
@@ -612,7 +613,7 @@ class _RouteDirectionEditorDialogState
                         ],
                       ),
                       const SizedBox(height: 12),
-                      // Row 3: Fare, Distance, Minutes
+                      // Row 3: Fare, Distance, Passenger Capacity
                       Row(
                         children: [
                           Expanded(
@@ -651,14 +652,34 @@ class _RouteDirectionEditorDialogState
                           ),
                           const SizedBox(width: 10),
                           Expanded(
-                            child: TextField(
-                              controller: _estimatedMinutesCtrl,
-                              keyboardType: TextInputType.number,
+                            child: DropdownButtonFormField<String>(
+                              value: _selectedPassengerCapacity,
                               decoration: const InputDecoration(
-                                labelText: 'الوقت بالدقائق (estimatedMinutes)',
+                                labelText: 'سعة الباص (passengerCapacity)',
                                 border: OutlineInputBorder(),
                                 isDense: true,
                               ),
+                              items: <String>{
+                                '7',
+                                '14',
+                                '24',
+                                '7/14',
+                                _selectedPassengerCapacity,
+                              }.map((String cap) {
+                                return DropdownMenuItem<String>(
+                                  value: cap,
+                                  child: Text(
+                                    PassengerCapacityFormatter.format(cap),
+                                  ),
+                                );
+                              }).toList(),
+                              onChanged: (String? val) {
+                                if (val != null) {
+                                  setState(
+                                    () => _selectedPassengerCapacity = val,
+                                  );
+                                }
+                              },
                             ),
                           ),
                         ],
@@ -666,11 +687,12 @@ class _RouteDirectionEditorDialogState
                       const SizedBox(height: 16),
                       // Landmarks Selection & Ordering
                       Container(
-                        padding: const EdgeInsets.all(12),
+                        padding: const EdgeInsetsDirectional.all(AppSpace.md),
                         decoration: BoxDecoration(
-                          color: Colors.grey[50],
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: Colors.grey[300]!),
+                          color: scheme.surfaceContainerLow,
+                          borderRadius:
+                              BorderRadius.circular(AppRadius.input),
+                          border: Border.all(color: scheme.outlineVariant),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -678,13 +700,17 @@ class _RouteDirectionEditorDialogState
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                const Text(
-                                  'المعالم والمحطات المرتبطة بالاتجاه (landmarkIds[]، البداية والنهاية):',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 13,
+                                Expanded(
+                                  child: Text(
+                                    'المعالم والمحطات المرتبطة بالاتجاه (landmarkIds[]، البداية والنهاية):',
+                                    style: TextStyle(
+                                      color: scheme.onSurface,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13,
+                                    ),
                                   ),
                                 ),
+                                const SizedBox(width: AppSpace.sm),
                                 Text(
                                   'تم اختيار ${_selectedLandmarkIds.length} محطة',
                                   style: TextStyle(
@@ -708,12 +734,12 @@ class _RouteDirectionEditorDialogState
                                     style: TextStyle(
                                       fontSize: 12,
                                       color: isSelected
-                                          ? Colors.white
-                                          : Colors.black87,
+                                          ? onLineColor
+                                          : scheme.onSurface,
                                     ),
                                   ),
                                   selectedColor: lineColor,
-                                  checkmarkColor: Colors.white,
+                                  checkmarkColor: onLineColor,
                                   selected: isSelected,
                                   onSelected: (_) =>
                                       _toggleLandmarkInRoute(lm.landmarkId),
@@ -722,11 +748,11 @@ class _RouteDirectionEditorDialogState
                             ),
                             if (_selectedLandmarkIds.isNotEmpty) ...[
                               const Divider(height: 16),
-                              const Text(
+                              Text(
                                 'ترتيب المحطات من البداية (startLandmarkId) إلى النهاية (endLandmarkId):',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Colors.grey,
+                                  color: scheme.onSurfaceVariant,
                                 ),
                               ),
                               const SizedBox(height: 6),
@@ -744,25 +770,28 @@ class _RouteDirectionEditorDialogState
                                             _selectedLandmarkIds.length - 1 &&
                                         _selectedLandmarkIds.length > 1;
                                     return Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 8,
-                                        vertical: 4,
+                                      padding:
+                                          const EdgeInsetsDirectional.symmetric(
+                                        horizontal: AppSpace.sm,
+                                        vertical: AppSpace.xs,
                                       ),
                                       decoration: BoxDecoration(
                                         color: isStart
                                             ? Colors.green
-                                                .withValues(alpha: 0.12)
+                                                .withValues(alpha: 0.14)
                                             : isEnd
                                                 ? Colors.red
-                                                    .withValues(alpha: 0.12)
-                                                : Colors.white,
-                                        borderRadius: BorderRadius.circular(8),
+                                                    .withValues(alpha: 0.14)
+                                                : scheme.surfaceContainerHigh,
+                                        borderRadius: BorderRadius.circular(
+                                          AppRadius.chip,
+                                        ),
                                         border: Border.all(
                                           color: isStart
                                               ? Colors.green
                                               : isEnd
                                                   ? Colors.red
-                                                  : Colors.grey[400]!,
+                                                  : scheme.outlineVariant,
                                         ),
                                       ),
                                       child: Row(
@@ -919,8 +948,10 @@ class _RouteDirectionEditorDialogState
               ),
               // Footer Actions
               Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: AppSpace.lg,
+                  vertical: AppSpace.md,
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -929,20 +960,15 @@ class _RouteDirectionEditorDialogState
                       child: const Text('إلغاء'),
                     ),
                     const SizedBox(width: 8),
-                    ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
                         backgroundColor: lineColor,
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 12,
-                        ),
+                        foregroundColor: onLineColor,
                       ),
                       onPressed: _submit,
-                      icon: const Icon(Icons.save),
+                      icon: const Icon(Icons.save_outlined),
                       label: const Text(
                         'حفظ مسار الاتجاه وتحديث encodedPolyline',
-                        style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],

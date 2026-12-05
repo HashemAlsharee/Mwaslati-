@@ -56,6 +56,7 @@ class RouteDirectionModel {
   final FareModel fare;
   final double distanceKm;
   final int estimatedMinutes;
+  final String passengerCapacity;
   final RecordStatus status;
   final String versionId;
   final DateTime createdAt;
@@ -76,7 +77,8 @@ class RouteDirectionModel {
     required this.landmarkIds,
     required this.fare,
     required this.distanceKm,
-    required this.estimatedMinutes,
+    this.estimatedMinutes = 0,
+    this.passengerCapacity = '14',
     this.status = RecordStatus.ACTIVE,
     required this.versionId,
     required this.createdAt,
@@ -100,6 +102,7 @@ class RouteDirectionModel {
             ?.map((e) => e.toString())
             .toList() ??
         <String>[];
+    final String? rawCapacity = data['passengerCapacity']?.toString().trim();
 
     return RouteDirectionModel(
       directionId: (data['directionId'] as String?) ?? documentId ?? '',
@@ -115,6 +118,8 @@ class RouteDirectionModel {
       fare: FareModel.fromMap(data['fare'] as Map<String, dynamic>?),
       distanceKm: ((data['distanceKm'] as num?) ?? 0.0).toDouble(),
       estimatedMinutes: ((data['estimatedMinutes'] as num?) ?? 0).toInt(),
+      passengerCapacity:
+          (rawCapacity != null && rawCapacity.isNotEmpty) ? rawCapacity : '14',
       status: RecordStatus.fromFirestore(data['status'] as String?),
       versionId: (data['versionId'] as String?) ?? 'v1',
       createdAt: FirestoreTimestampParser.parseDateTime(data['createdAt'], fallback: now),
@@ -139,6 +144,7 @@ class RouteDirectionModel {
       'fare': fare.toMap(),
       'distanceKm': distanceKm,
       'estimatedMinutes': estimatedMinutes,
+      'passengerCapacity': passengerCapacity,
       'status': status.toFirestore(),
       'versionId': versionId,
       'createdAt': Timestamp.fromDate(createdAt),
@@ -162,6 +168,7 @@ class RouteDirectionModel {
     FareModel? fare,
     double? distanceKm,
     int? estimatedMinutes,
+    String? passengerCapacity,
     RecordStatus? status,
     String? versionId,
     DateTime? createdAt,
@@ -183,6 +190,7 @@ class RouteDirectionModel {
       fare: fare ?? this.fare,
       distanceKm: distanceKm ?? this.distanceKm,
       estimatedMinutes: estimatedMinutes ?? this.estimatedMinutes,
+      passengerCapacity: passengerCapacity ?? this.passengerCapacity,
       status: status ?? this.status,
       versionId: versionId ?? this.versionId,
       createdAt: createdAt ?? this.createdAt,

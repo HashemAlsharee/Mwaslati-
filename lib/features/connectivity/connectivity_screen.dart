@@ -1,78 +1,116 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/services/connectivity_service.dart';
+import '../../core/theme/app_motion.dart';
+import '../../core/theme/app_tokens.dart';
 import '../../core/widgets/main_navigation.dart';
+import '../../core/widgets/ui/state_views.dart';
 
+/// Network verification splash screen that gates entry into [MainNavigation]
+/// and automatically continues when connectivity is restored.
 class ConnectivityScreen extends StatefulWidget {
-  const ConnectivityScreen({super.key});
+  final ConnectivityService? connectivityService;
+  final WidgetBuilder? mainAppBuilder;
+
+  const ConnectivityScreen({
+    super.key,
+    this.connectivityService,
+    this.mainAppBuilder,
+  });
 
   @override
   State<ConnectivityScreen> createState() => _ConnectivityScreenState();
 }
 
 class _ConnectivityScreenState extends State<ConnectivityScreen>
-    with TickerProviderStateMixin {
-  final ConnectivityService _connectivityService = ConnectivityService();
+    with SingleTickerProviderStateMixin {
+  late final ConnectivityService _connectivityService;
+  StreamSubscription<bool>? _connectivitySub;
+
   bool _isChecking = true;
   bool _isConnected = false;
   bool _hasCheckedOnce = false;
-  late AnimationController _animationController;
-  late Animation<double> _fadeAnimation;
-  late Animation<double> _scaleAnimation;
+  bool _hasNavigated = false;
+  bool _animationStarted = false;
+
+  late final AnimationController _animationController;
+  late final Animation<double> _fadeAnimation;
+  late final Animation<double> _scaleAnimation;
 
   @override
   void initState() {
     super.initState();
-    _setupAnimations();
-    _startConnectivityCheck();
-  }
+    _connectivityService = widget.connectivityService ?? ConnectivityService();
 
-  void _setupAnimations() {
     _animationController = AnimationController(
-      duration: const Duration(milliseconds: 800),
+      duration: AppDurations.focal,
       vsync: this,
     );
 
     _fadeAnimation = Tween<double>(
       begin: 0.0,
       end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeInOut,
-    ));
+    ).animate(
+      CurvedAnimation(
+        parent: _animationController,
+        curve: AppCurves.enter,
+      ),
+    );
 
     _scaleAnimation = Tween<double>(
-      begin: 0.8,
+      begin: 0.94,
       end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.elasticOut,
-    ));
+    ).animate(
+      CurvedAnimation(
+        parent: _animationController,
+        curve: AppCurves.enter,
+      ),
+    );
 
-    _animationController.forward();
+    _connectivitySub = _connectivityService.connectivityStream.listen(
+      (bool connected) {
+        if (!mounted || _hasNavigated) return;
+        if (connected && _hasCheckedOnce) {
+          setState(() {
+            _isConnected = true;
+            _isChecking = false;
+          });
+          _navigateToMainApp();
+        }
+      },
+    );
+
+    _startConnectivityCheck();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_animationStarted) {
+      _animationStarted = true;
+      if (AppMotion.reduceMotion(context)) {
+        _animationController.value = 1.0;
+      } else {
+        _animationController.forward();
+      }
+    }
   }
 
   Future<void> _startConnectivityCheck() async {
-    // Start listening to connectivity changes
     _connectivityService.startListening();
-    
-    // Check initial connectivity
-    final isConnected = await _connectivityService.checkConnectivity();
-    
-    if (mounted) {
-      setState(() {
-        _isConnected = isConnected;
-        _isChecking = false;
-        _hasCheckedOnce = true;
-      });
 
-      if (isConnected) {
-        // Add a small delay for smooth transition
-        await Future.delayed(const Duration(milliseconds: 500));
-        if (mounted) {
-          _navigateToMainApp();
-        }
-      }
+    final bool isConnected = await _connectivityService.checkConnectivity();
+
+    if (!mounted) return;
+    setState(() {
+      _isConnected = isConnected;
+      _isChecking = false;
+      _hasCheckedOnce = true;
+    });
+
+    if (isConnected) {
+      _navigateToMainApp();
     }
   }
 
@@ -81,31 +119,44 @@ class _ConnectivityScreenState extends State<ConnectivityScreen>
       _isChecking = true;
     });
 
-    final isConnected = await _connectivityService.checkConnectivity();
-    
-    if (mounted) {
-      setState(() {
-        _isConnected = isConnected;
-        _isChecking = false;
-      });
+    final bool isConnected = await _connectivityService.checkConnectivity();
 
-      if (isConnected) {
-        _navigateToMainApp();
-      }
+    if (!mounted) return;
+    setState(() {
+      _isConnected = isConnected;
+      _isChecking = false;
+      _hasCheckedOnce = true;
+    });
+
+    if (isConnected) {
+      _navigateToMainApp();
     }
   }
 
   void _navigateToMainApp() {
+    if (!mounted || _hasNavigated) return;
+    _hasNavigated = true;
+
+    final WidgetBuilder builder =
+        widget.mainAppBuilder ?? (_) => const MainNavigation();
+    final Duration transitionDuration = AppMotion.duration(
+      context,
+      AppDurations.sheet,
+    );
+
     Navigator.of(context).pushReplacement(
-      PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) => const MainNavigation(),
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return FadeTransition(
-            opacity: animation,
-            child: child,
-          );
+      PageRouteBuilder<void>(
+        pageBuilder: (BuildContext ctx, Animation<double> _, Animation<double> __) =>
+            builder(ctx),
+        transitionsBuilder: (
+          BuildContext _,
+          Animation<double> animation,
+          Animation<double> __,
+          Widget child,
+        ) {
+          return FadeTransition(opacity: animation, child: child);
         },
-        transitionDuration: const Duration(milliseconds: 300),
+        transitionDuration: transitionDuration,
       ),
     );
   }
@@ -116,120 +167,119 @@ class _ConnectivityScreenState extends State<ConnectivityScreen>
 
   @override
   void dispose() {
+    _connectivitySub?.cancel();
     _animationController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final TextTheme textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF8E1), // Match your app's theme
+      backgroundColor: scheme.surface,
       body: SafeArea(
-        child: AnimatedBuilder(
-          animation: _animationController,
-          builder: (context, child) {
-            return FadeTransition(
-              opacity: _fadeAnimation,
-              child: ScaleTransition(
-                scale: _scaleAnimation,
+        child: LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints constraints) {
+            return SingleChildScrollView(
+              padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: AppSpace.xl,
+                vertical: AppSpace.lg,
+              ),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: (constraints.maxHeight - AppSpace.xl)
+                      .clamp(0.0, double.infinity),
+                ),
                 child: Center(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 32.0),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        // Logo - using your existing logo
-                        Image.asset(
-                          'assets/images/logo.png',
-                          height: 120,
-                          width: 120,
-                        ),
-                        const SizedBox(height: 48),
-                        
-                        // Status text
-                        if (_isChecking)
-                          Column(
-                            children: [
-                              const Text(
-                                'جاري التحقق من الاتصال...',
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.black87,
-                                ),
-                                textAlign: TextAlign.center,
+                  child: FadeTransition(
+                    opacity: _fadeAnimation,
+                    child: ScaleTransition(
+                      scale: _scaleAnimation,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 420),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Container(
+                              padding: const EdgeInsetsDirectional.all(
+                                AppSpace.lg,
                               ),
-                              const SizedBox(height: 24),
-                              const CircularProgressIndicator(
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  Color(0xFFFFC107),
-                                ),
+                              decoration: BoxDecoration(
+                                color: scheme.surfaceContainerLow,
+                                shape: BoxShape.circle,
+                                border: Border.all(color: scheme.outlineVariant),
                               ),
-                            ],
-                          )
-                        else if (!_isConnected && _hasCheckedOnce)
-                          Column(
-                            children: [
-                              const Icon(
-                                Icons.wifi_off,
-                                size: 64,
-                                color: Colors.red,
+                              child: Image.asset(
+                                'assets/images/logo.png',
+                                height: 108,
+                                width: 108,
                               ),
-                              const SizedBox(height: 24),
-                              const Text(
-                                'يرجى التحقق من اتصال الإنترنت',
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.black87,
-                                ),
-                                textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: AppSpace.lg),
+                            Text(
+                              'مواصلاتي',
+                              textAlign: TextAlign.center,
+                              style: textTheme.headlineMedium?.copyWith(
+                                color: scheme.onSurface,
+                                fontWeight: FontWeight.w800,
                               ),
-                              const SizedBox(height: 16),
-                              const Text(
-                                'يحتاج التطبيق إلى اتصال بالإنترنت للعمل بشكل صحيح',
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: Colors.black54,
-                                ),
-                                textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: AppSpace.xs),
+                            Text(
+                              'شبكة خطوط النقل العام — صنعاء',
+                              textAlign: TextAlign.center,
+                              style: textTheme.bodyMedium?.copyWith(
+                                color: scheme.onSurfaceVariant,
                               ),
-                              const SizedBox(height: 32),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  ElevatedButton.icon(
-                                    onPressed: _retryConnectivityCheck,
-                                    icon: const Icon(Icons.refresh),
-                                    label: const Text('إعادة المحاولة'),
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: const Color(0xFFFFC107),
-                                      foregroundColor: Colors.black,
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 24,
-                                        vertical: 12,
-                                      ),
+                            ),
+                            const SizedBox(height: AppSpace.xxl),
+                            if (_isChecking)
+                              Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: <Widget>[
+                                  Text(
+                                    'جاري التحقق من الاتصال...',
+                                    textAlign: TextAlign.center,
+                                    style: textTheme.titleMedium?.copyWith(
+                                      color: scheme.onSurface,
                                     ),
                                   ),
-                                  const SizedBox(width: 16),
-                                  ElevatedButton.icon(
-                                    onPressed: _exitApp,
-                                    icon: const Icon(Icons.exit_to_app),
-                                    label: const Text('إغلاق التطبيق'),
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: Colors.red,
-                                      foregroundColor: Colors.white,
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 24,
-                                        vertical: 12,
+                                  const SizedBox(height: AppSpace.lg),
+                                  ConstrainedBox(
+                                    constraints:
+                                        const BoxConstraints(maxWidth: 220),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(
+                                        AppRadius.pill,
+                                      ),
+                                      child: LinearProgressIndicator(
+                                        minHeight: 4,
+                                        color: scheme.secondary,
+                                        backgroundColor:
+                                            scheme.surfaceContainerHighest,
                                       ),
                                     ),
                                   ),
                                 ],
+                              )
+                            else if (!_isConnected && _hasCheckedOnce)
+                              ErrorStateView(
+                                compact: true,
+                                icon: Icons.wifi_off_rounded,
+                                title: 'يرجى التحقق من اتصال الإنترنت',
+                                subtitle:
+                                    'يحتاج التطبيق إلى اتصال بالإنترنت للعمل بشكل صحيح',
+                                primaryLabel: 'إعادة المحاولة',
+                                onPrimary: _retryConnectivityCheck,
+                                secondaryLabel: 'إغلاق التطبيق',
+                                onSecondary: _exitApp,
                               ),
-                            ],
-                          ),
-                      ],
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -240,4 +290,4 @@ class _ConnectivityScreenState extends State<ConnectivityScreen>
       ),
     );
   }
-} 
+}

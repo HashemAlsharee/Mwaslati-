@@ -1,7 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import '../models/map_layers.dart';
 import '../services/maps_service.dart';
+import '../theme/map_styles.dart';
+import 'ui/map_type_toggle_button.dart';
 
 class BusMapWidget extends StatefulWidget {
   final double? initialLatitude;
@@ -9,6 +13,10 @@ class BusMapWidget extends StatefulWidget {
   final double? initialZoom;
   final Set<Marker>? markers;
   final Set<Polyline>? polylines;
+  final ValueListenable<MapLayers>? layers;
+  final ValueListenable<MapType>? mapTypeListenable;
+  final EdgeInsets mapPadding;
+  final bool myLocationButtonEnabled;
   final Function(LatLng)? onMapTap;
   final Function(CameraPosition)? onCameraMove;
   final Position? userLocation;
@@ -21,6 +29,10 @@ class BusMapWidget extends StatefulWidget {
     this.initialZoom,
     this.markers,
     this.polylines,
+    this.layers,
+    this.mapTypeListenable,
+    this.mapPadding = EdgeInsets.zero,
+    this.myLocationButtonEnabled = false,
     this.onMapTap,
     this.onCameraMove,
     this.userLocation,
@@ -91,41 +103,81 @@ class _BusMapWidgetState extends State<BusMapWidget> {
     } catch (_) {}
   }
 
+  Widget _buildMap(
+    Set<Marker> markers,
+    Set<Polyline> polylines,
+    MapType mapType,
+  ) {
+    return GoogleMap(
+      initialCameraPosition: _getInitialCameraPosition(),
+      mapType: mapType,
+      style: kOfficialGoogleMapStyle,
+      buildingsEnabled: true,
+      indoorViewEnabled: true,
+      padding: widget.mapPadding,
+      onMapCreated: (GoogleMapController controller) {
+        _mapController = controller;
+        widget.onMapCreated?.call(controller);
+        final Position? targetPos = widget.userLocation ?? _currentPosition;
+        if (targetPos != null) {
+          _hasCenteredOnUser = true;
+          controller.animateCamera(
+            CameraUpdate.newCameraPosition(
+              MapsService.createCameraPosition(
+                targetPos.latitude,
+                targetPos.longitude,
+                zoom: widget.initialZoom ?? 15.5,
+              ),
+            ),
+          );
+        }
+      },
+      onTap: widget.onMapTap,
+      onCameraMove: widget.onCameraMove,
+      markers: markers,
+      polylines: polylines,
+      myLocationEnabled: true,
+      myLocationButtonEnabled: widget.myLocationButtonEnabled,
+      zoomControlsEnabled: false,
+      mapToolbarEnabled: false,
+      compassEnabled: true,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      label: 'خريطة خطوط الباص',
-      hint: 'خريطة تفاعلية لعرض خطوط الباص والمحطات',
-      child: GoogleMap(
-        initialCameraPosition: _getInitialCameraPosition(),
-        onMapCreated: (GoogleMapController controller) {
-          _mapController = controller;
-          if (widget.onMapCreated != null) {
-            widget.onMapCreated!(controller);
-          }
-          final Position? targetPos = widget.userLocation ?? _currentPosition;
-          if (targetPos != null) {
-            _hasCenteredOnUser = true;
-            controller.animateCamera(
-              CameraUpdate.newCameraPosition(
-                MapsService.createCameraPosition(
-                  targetPos.latitude,
-                  targetPos.longitude,
-                  zoom: widget.initialZoom ?? 15.5,
-                ),
-              ),
-            );
-          }
-        },
-        onTap: widget.onMapTap,
-        onCameraMove: widget.onCameraMove,
-        markers: widget.markers ?? {},
-        polylines: widget.polylines ?? {},
-        myLocationEnabled: true,
-        myLocationButtonEnabled: true,
-        zoomControlsEnabled: false,
-        mapToolbarEnabled: false,
-        compassEnabled: true,
+    final ValueListenable<MapType> effectiveMapType =
+        widget.mapTypeListenable ?? BusMapTypeController.notifier;
+
+    return RepaintBoundary(
+      child: Semantics(
+        label: 'خريطة خطوط الباص',
+        hint: 'خريطة تفاعلية لعرض خطوط الباص والمحطات',
+        child: ValueListenableBuilder<MapType>(
+          valueListenable: effectiveMapType,
+          builder: (BuildContext context, MapType mapType, Widget? _) {
+            return widget.layers != null
+                ? ValueListenableBuilder<MapLayers>(
+                    valueListenable: widget.layers!,
+                    builder: (
+                      BuildContext context,
+                      MapLayers layers,
+                      Widget? _,
+                    ) {
+                      return _buildMap(
+                        layers.markers,
+                        layers.polylines,
+                        mapType,
+                      );
+                    },
+                  )
+                : _buildMap(
+                    widget.markers ?? const <Marker>{},
+                    widget.polylines ?? const <Polyline>{},
+                    mapType,
+                  );
+          },
+        ),
       ),
     );
   }

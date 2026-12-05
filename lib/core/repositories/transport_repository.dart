@@ -550,73 +550,87 @@ class TransportRepository implements ITransportRepository {
             ? settings.currentVersionId
             : null;
 
-        final QuerySnapshot linesSnap = await _firestore
-            .collection(busLinesCollection)
-            .where('cityId', isEqualTo: cityId)
-            .where('status', isEqualTo: RecordStatus.ACTIVE.toFirestore())
-            .get();
+        bool upgradedToV2 = false;
+        if (targetVersionId != DatabaseSeederService.defaultVersionId &&
+            _autoSeedWhenEmpty &&
+            !_hasAttemptedAutoSeed &&
+            cityId == DatabaseSeederService.defaultCityId) {
+          _hasAttemptedAutoSeed = true;
+          upgradedToV2 = await DatabaseSeederService.seedSanaaTransportData(
+            firestore: _firestore,
+            forceReseed: false,
+          );
+        }
 
-        final QuerySnapshot dirsSnap = await _firestore
-            .collection(routeDirectionsCollection)
-            .where('cityId', isEqualTo: cityId)
-            .where('status', isEqualTo: RecordStatus.ACTIVE.toFirestore())
-            .get();
+        if (!upgradedToV2) {
+          final QuerySnapshot linesSnap = await _firestore
+              .collection(busLinesCollection)
+              .where('cityId', isEqualTo: cityId)
+              .where('status', isEqualTo: RecordStatus.ACTIVE.toFirestore())
+              .get();
 
-        if (linesSnap.docs.isEmpty || dirsSnap.docs.isEmpty) {
-          if (_autoSeedWhenEmpty &&
-              !_hasAttemptedAutoSeed &&
-              cityId == DatabaseSeederService.defaultCityId) {
-            _hasAttemptedAutoSeed = true;
-            await DatabaseSeederService.seedSanaaTransportData(
-              firestore: _firestore,
-              forceReseed: true,
-            );
-          }
-        } else {
-          List<BusLineModel> lines = linesSnap.docs
-              .map((doc) => BusLineModel.fromFirestore(doc))
-              .toList();
-          for (final l in lines) {
-            _localBusLines[l.lineId] = l;
-          }
-          if (targetVersionId != null) {
-            final List<BusLineModel> versionFiltered =
-                lines.where((l) => l.versionId == targetVersionId).toList();
-            if (versionFiltered.isNotEmpty) {
-              lines = versionFiltered;
+          final QuerySnapshot dirsSnap = await _firestore
+              .collection(routeDirectionsCollection)
+              .where('cityId', isEqualTo: cityId)
+              .where('status', isEqualTo: RecordStatus.ACTIVE.toFirestore())
+              .get();
+
+          if (linesSnap.docs.isEmpty || dirsSnap.docs.isEmpty) {
+            if (_autoSeedWhenEmpty &&
+                !_hasAttemptedAutoSeed &&
+                cityId == DatabaseSeederService.defaultCityId) {
+              _hasAttemptedAutoSeed = true;
+              await DatabaseSeederService.seedSanaaTransportData(
+                firestore: _firestore,
+                forceReseed: true,
+              );
             }
-          }
-
-          List<RouteDirectionModel> directions = dirsSnap.docs
-              .map((doc) => RouteDirectionModel.fromFirestore(doc))
-              .toList();
-          for (final d in directions) {
-            _localDirections[d.directionId] = d;
-          }
-          if (targetVersionId != null) {
-            final List<RouteDirectionModel> versionFiltered = directions
-                .where((d) => d.versionId == targetVersionId)
+          } else {
+            List<BusLineModel> lines = linesSnap.docs
+                .map((doc) => BusLineModel.fromFirestore(doc))
                 .toList();
-            if (versionFiltered.isNotEmpty) {
-              directions = versionFiltered;
+            for (final l in lines) {
+              _localBusLines[l.lineId] = l;
             }
-          }
+            if (targetVersionId != null) {
+              final List<BusLineModel> versionFiltered =
+                  lines.where((l) => l.versionId == targetVersionId).toList();
+              if (versionFiltered.isNotEmpty) {
+                lines = versionFiltered;
+              }
+            }
 
-          final List<LandmarkModel> landmarks = await getActiveLandmarks(
-            cityId: cityId,
-            forceRefresh: forceRefresh,
-          );
+            List<RouteDirectionModel> directions = dirsSnap.docs
+                .map((doc) => RouteDirectionModel.fromFirestore(doc))
+                .toList();
+            for (final d in directions) {
+              _localDirections[d.directionId] = d;
+            }
+            if (targetVersionId != null) {
+              final List<RouteDirectionModel> versionFiltered = directions
+                  .where((d) => d.versionId == targetVersionId)
+                  .toList();
+              if (versionFiltered.isNotEmpty) {
+                directions = versionFiltered;
+              }
+            }
 
-          final List<BusRouteComposite> composites =
-              _buildCompositesFromEntities(
-            lines: lines,
-            directions: directions,
-            landmarks: landmarks,
-          );
+            final List<LandmarkModel> landmarks = await getActiveLandmarks(
+              cityId: cityId,
+              forceRefresh: forceRefresh,
+            );
 
-          if (composites.any((c) => c.primaryPolyline.isNotEmpty)) {
-            _cachedCompositesByCity[cityId] = composites;
-            return composites;
+            final List<BusRouteComposite> composites =
+                _buildCompositesFromEntities(
+              lines: lines,
+              directions: directions,
+              landmarks: landmarks,
+            );
+
+            if (composites.any((c) => c.primaryPolyline.isNotEmpty)) {
+              _cachedCompositesByCity[cityId] = composites;
+              return composites;
+            }
           }
         }
       } catch (e) {

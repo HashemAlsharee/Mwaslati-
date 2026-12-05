@@ -10,6 +10,7 @@ class BusLineModel {
   final String nameAr;
   final String nameEn;
   final String routeColor;
+  final String passengerCapacity;
   final RecordStatus status;
   final String versionId;
   final DateTime createdAt;
@@ -25,6 +26,7 @@ class BusLineModel {
     required this.nameAr,
     required this.nameEn,
     this.routeColor = '#1976D2',
+    this.passengerCapacity = '14',
     this.status = RecordStatus.ACTIVE,
     required this.versionId,
     required this.createdAt,
@@ -42,6 +44,7 @@ class BusLineModel {
 
   factory BusLineModel.fromMap(Map<String, dynamic> data, {String? documentId}) {
     final DateTime now = DateTime.now();
+    final String? rawCapacity = data['passengerCapacity']?.toString().trim();
     return BusLineModel(
       lineId: (data['lineId'] as String?) ?? documentId ?? '',
       lineCode: (data['lineCode'] as String?) ?? '',
@@ -49,6 +52,8 @@ class BusLineModel {
       nameAr: (data['nameAr'] as String?) ?? '',
       nameEn: (data['nameEn'] as String?) ?? '',
       routeColor: (data['routeColor'] as String?) ?? '#1976D2',
+      passengerCapacity:
+          (rawCapacity != null && rawCapacity.isNotEmpty) ? rawCapacity : '14',
       status: RecordStatus.fromFirestore(data['status'] as String?),
       versionId: (data['versionId'] as String?) ?? 'v1',
       createdAt: FirestoreTimestampParser.parseDateTime(data['createdAt'], fallback: now),
@@ -67,6 +72,7 @@ class BusLineModel {
       'nameAr': nameAr,
       'nameEn': nameEn,
       'routeColor': routeColor,
+      'passengerCapacity': passengerCapacity,
       'status': status.toFirestore(),
       'versionId': versionId,
       'createdAt': Timestamp.fromDate(createdAt),
@@ -84,6 +90,7 @@ class BusLineModel {
     String? nameAr,
     String? nameEn,
     String? routeColor,
+    String? passengerCapacity,
     RecordStatus? status,
     String? versionId,
     DateTime? createdAt,
@@ -99,6 +106,7 @@ class BusLineModel {
       nameAr: nameAr ?? this.nameAr,
       nameEn: nameEn ?? this.nameEn,
       routeColor: routeColor ?? this.routeColor,
+      passengerCapacity: passengerCapacity ?? this.passengerCapacity,
       status: status ?? this.status,
       versionId: versionId ?? this.versionId,
       createdAt: createdAt ?? this.createdAt,

@@ -1,81 +1,164 @@
-# AGENTS.md — Mwasalati Architectural & Coding Guidelines
+# AGENTS.md — Mwasalati (`busui`)
 
-> **Single Source of Truth (SSOT):** `docs/Mwasalati_Firestore_Architecture_v1.1.md`
-> Every agent, developer, or automated workflow modifying this repository MUST strictly adhere to the rules below. No deviations are permitted without a formal architecture revision.
-
----
-
-## 1. Software Architecture (Clean Architecture + Repository Pattern + SOLID)
-
-1. **Layered Clean Architecture:**
-   - **Domain Layer (`lib/domain/` or feature-scoped `domain/`):** Pure Dart entities, value objects, enums, repository interfaces (contracts), and domain use cases / routing services. Zero dependency on Flutter UI or Firebase SDKs (except `GeoPoint` if mapped at the data boundary, preferably mapped to domain coordinates).
-   - **Data Layer (`lib/data/` or feature-scoped `data/`):** Firestore data sources, local storage data sources (`SharedPreferences`), DTOs/Models (`fromFirestore` / `toFirestore`), and concrete Repository implementations.
-   - **Presentation Layer (`lib/features/` & `lib/core/widgets/`):** Screens, UI widgets, and state management (`Provider` / `ChangeNotifier` or ViewModels). UI components **MUST NEVER** call `FirebaseFirestore.instance` or HTTP APIs directly.
-2. **Repository Pattern:**
-   - All data access (Firestore queries, local favorites persistence, system settings) must be abstracted behind Repository interfaces and injected into consumers.
-3. **SOLID Principles:**
-   - **S (Single Responsibility):** Separate UI rendering, state management, geospatial/routing math, and Firestore I/O into focused classes.
-   - **O (Open/Closed):** Design entities and routing algorithms to support multi-city expansion (`cityId`) and future direction types without modifying core logic.
-   - **L (Liskov Substitution) & I (Interface Segregation):** Keep repository contracts lean and segregated (e.g., Guest Read Operations vs. Super Admin CRUD Operations).
-   - **D (Dependency Inversion):** High-level presentation and routing logic must depend on abstractions (repositories/interfaces), not concrete Firebase implementations.
+> **Behavioral Baseline:** Adapted from [`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills) (`CLAUDE.md` / `karpathy-guidelines`).
+> **Database & Domain SSOT:** [`docs/Mwasalati_Firestore_Architecture_v1.1.md`](docs/Mwasalati_Firestore_Architecture_v1.1.md)
 
 ---
 
-## 2. Literal Compliance with Firestore Architecture v1.1 (SSOT)
+## Part 1: Behavioral & Coding Guidelines
 
-All database operations, models, and queries **MUST** strictly match the **7 physical collections**, field names (camelCase), and enumerations defined in `docs/Mwasalati_Firestore_Architecture_v1.1.md`. **Audit logs (`audit_logs`) are explicitly excluded in v1.1.**
+**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
 
-### 2.1 The 7 Physical Collections & Exact Field Schemas
+### 1. Think Before Coding
+**Don't assume. Don't hide confusion. Surface tradeoffs.**
 
-1. **`cities`** (Doc ID: `cityId`, e.g., `sanaa`, `aden`, `taiz`, `ibb`)
-   - Fields: `cityId` (String), `nameAr` (String), `nameEn` (String), `country` (String, e.g., `"YE"`), `status` (Enum: `ACTIVE` | `ARCHIVED`), `versionId` (String), `createdAt` (Timestamp), `updatedAt` (Timestamp), `createdBy` (String), `updatedBy` (String).
+Before implementing:
+- State your assumptions explicitly. If uncertain, ask.
+- If multiple interpretations exist, present them — don't pick silently.
+- If a simpler approach exists, say so. Push back when warranted.
+- If something is unclear, stop. Name what's confusing. Ask.
 
-2. **`bus_lines`** (Doc ID: `lineId`)
-   - Stores line metadata only (no route geometry).
-   - Fields: `lineId` (String), `lineCode` (String, e.g., `"SAN-015"`), `cityId` (String), `nameAr` (String), `nameEn` (String), `routeColor` (String, hex e.g., `"#1976D2"`), `status` (Enum: `ACTIVE` | `ARCHIVED`), `versionId` (String), `createdAt` (Timestamp), `updatedAt` (Timestamp), `publishedAt` (Timestamp, nullable/optional), `createdBy` (String), `updatedBy` (String).
+### 2. Simplicity First
+**Minimum code that solves the problem. Nothing speculative.**
 
-3. **`route_directions`** (Doc ID: `directionId`)
-   - Top-level collection storing directional paths (`GO` / `BACK`) and geometry as **Encoded Polyline**.
-   - Fields: `directionId` (String), `lineId` (String), `cityId` (String), `direction` (Enum: `GO` | `BACK`), `displayNameAr` (String), `displayNameEn` (String), `startLandmarkId` (String), `endLandmarkId` (String), `encodedPolyline` (String), `landmarkIds` (`List<String>`), `fare` (Map/Object: `{"amount": num, "currency": String}`), `distanceKm` (double), `estimatedMinutes` (int), `status` (Enum: `ACTIVE` | `ARCHIVED`), `versionId` (String), `createdAt` (Timestamp), `updatedAt` (Timestamp), `createdBy` (String), `updatedBy` (String).
+- No features beyond what was asked.
+- No abstractions for single-use code.
+- No "flexibility" or "configurability" that wasn't requested.
+- No error handling for impossible scenarios.
+- If you write 200 lines and it could be 50, rewrite it.
+- Ask yourself: *"Would a senior engineer say this is overcomplicated?"* If yes, simplify.
 
-4. **`landmarks`** (Doc ID: `landmarkId`)
-   - Independent top-level searchable landmarks collection.
-   - Fields: `landmarkId` (String), `cityId` (String), `nameAr` (String), `nameEn` (String), `category` (Enum), `location` (`GeoPoint`), `status` (Enum: `ACTIVE` | `ARCHIVED`), `createdAt` (Timestamp), `updatedAt` (Timestamp), `createdBy` (String), `updatedBy` (String).
+### 3. Surgical Changes
+**Touch only what you must. Clean up only your own mess.**
 
-5. **`admins`** (Doc ID: `uid`)
-   - Fields: `uid` (String), `email` (String), `role` (Enum: `SUPER_ADMIN`), `status` (Enum: `ACTIVE` | `ARCHIVED`), `createdAt` (Timestamp).
+When editing existing code:
+- Don't "improve" adjacent code, comments, or formatting.
+- Don't refactor things that aren't broken.
+- Match existing style, even if you'd do it differently.
+- If you notice unrelated dead code, mention it — don't delete it.
 
-6. **`settings`** (Single Document ID: `general`)
-   - Fields: `transferThreshold` (int, e.g., `150`), `walkingThreshold` (int, e.g., `500`), `maintenanceMessage` (String), `currentVersionId` (String), `enabledCities` (`List<String>`), `updatedAt` (Timestamp), `updatedBy` (String).
+When your changes create orphans:
+- Remove imports, variables, and functions that **your** changes made unused.
+- Don't remove pre-existing dead code unless asked.
 
-7. **`transport_versions`** (Doc ID: `versionId`)
-   - Constraint: Exactly one document may have `published == true`.
-   - Fields: `versionId` (String), `description` (String), `published` (bool), `publishedAt` (Timestamp), `createdAt` (Timestamp), `createdBy` (String).
+**The test:** Every changed line should trace directly to the user's request.
 
-### 2.2 Mandatory Enumerations (Exact Uppercase Strings in Firestore)
+### 4. Goal-Driven Execution
+**Define success criteria. Loop until verified.**
 
-- **Record Status (`status`):** `ACTIVE`, `ARCHIVED` (Soft delete only; never hard-delete transportation entities).
-- **Route Direction (`direction`):** `GO`, `BACK`.
-- **Landmark Category (`category`):** `EDUCATION`, `HOSPITAL`, `GOVERNMENT`, `MARKET`, `MALL`, `PARK`, `STATION`, `OTHER`.
-- **Admin Role (`role`):** `SUPER_ADMIN`.
+Transform tasks into verifiable goals:
+- *"Add validation"* → Write tests for invalid inputs, then make them pass.
+- *"Fix the bug"* → Write a test that reproduces it, then make it pass.
+- *"Refactor X"* → Ensure tests pass before and after.
 
-### 2.3 User & Favorites Scope
-- End users are **Guest Users** (no end-user authentication).
-- Favorites **MUST** be persisted locally on the device (e.g., `SharedPreferences`), never in Firestore.
+For multi-step tasks, state a brief plan:
+```text
+1. [Step] → verify: [check]
+2. [Step] → verify: [check]
+3. [Step] → verify: [check]
+```
+Strong success criteria let you loop independently. Weak criteria (*"make it work"*) require constant clarification.
 
 ---
 
-## 3. Arabic (RTL) First UI & Localization
+## Part 2: Project Overview & Tech Stack
 
-- **Primary Interface:** Arabic (`Locale('ar')`) with strict Right-to-Left (`TextDirection.rtl`) layout across all screens, dialogs, bottom sheets, and overlays.
-- **Typography & Formatting:** Use the `Cairo` font family consistently. Distances and durations must be formatted naturally in Arabic (`م`, `كم`, `دقيقة`) while supporting `nameAr` / `displayNameAr` as primary display fields (and `nameEn` / `displayNameEn` where bilingual support is needed).
+**Mwasalati (`busui`)** is a Flutter 3+ public transit navigation application (defaulting to Sana'a, Yemen: `15.3694, 44.1910`) with an Arabic-first (`Locale('ar')`), Right-to-Left (`TextDirection.rtl`) UI and a Super Admin management dashboard.
+
+- **SDK & Tooling:** Dart `^3.6.0`, Flutter (`flutter_lints: ^5.0.0` via `analysis_options.yaml`), `flutter_test`, `integration_test`.
+- **Backend & Crash Reporting:** `firebase_core`, `cloud_firestore` (project `yemenbus-2c9e3` in `lib/firebase_options.dart`), `firebase_crashlytics`.
+- **Maps & Geospatial:** `google_maps_flutter`, `geolocator`, `flutter_polyline_points`, `http`, `url_launcher`.
+- **State, Storage & Config:** `provider` (`ThemeProvider`), `ChangeNotifier` / `ValueNotifier` feature controllers, `shared_preferences` (local guest favorites & admin session), `flutter_dotenv` (`.env` asset containing `GOOGLE_MAPS_API_KEY`), `connectivity_plus`, `flutter_svg`, `flutter_localizations`, `intl`.
+- **Typography & Assets:** Custom `Cairo` font family (weights 200–900) and app assets declared in `pubspec.yaml`.
 
 ---
 
-## 4. Preservation of Core Routing & Geospatial Algorithms
+## Part 3: Architecture & Directory Map
 
-When refactoring `RouteService` and `MapsService` to work with `RouteDirection` (`encodedPolyline`) and independent `Landmark` entities:
-1. **Direct Route Calculation:** Do not break proximity detection (point-to-line-segment projection) or polyline segment extraction between origin and destination.
-2. **Dynamic Transfer Routes (1-Transfer & 2-Transfer):** Preserve the algorithmic transfer point detection (adaptive sampling, duplicate suppression within 30m, threshold configurable via `settings/general.transferThreshold` defaulting to 150m) and sorting priority (fewer transfers first, then shortest total distance).
-3. **Walking Threshold & Distance Math:** Preserve Haversine distance calculations (`Geolocator.distanceBetween`), point-to-segment projection math, and walking route suggestion (`settings/general.walkingThreshold` defaulting to 500m).
-4. **Encoded Polyline Conversion:** Ensure lossless encoding and decoding between `encodedPolyline` strings in `route_directions` and `List<LatLng>` used by the geospatial algorithms and Google Maps `Polyline` widgets.
+### Entry Point (`lib/main.dart`)
+1. Loads `.env` and validates `GOOGLE_MAPS_API_KEY` (records to Crashlytics and rethrows on failure).
+2. Initializes Firebase and sets `FlutterError.onError` to Crashlytics.
+3. Wraps `MyApp` in `ChangeNotifierProvider<ThemeProvider>`, clamps `MediaQuery.textScaler` (`0.85`–`1.3`), sets `locale: Locale('ar')`, and starts at `ConnectivityScreen`.
+
+### Core Layer (`lib/core/`)
+- **`models/`**: Data models & enums (`models.dart` barrel):
+  - `city_model.dart`, `bus_line_model.dart`, `route_direction_model.dart`, `landmark_model.dart`, `admin_model.dart`, `settings_model.dart`, `transport_version_model.dart`, `transport_enums.dart`, `bus_route_composite.dart`, `map_layers.dart`.
+- **`repositories/transport_repository.dart`**:
+  - Defines `ITransportRepository` (segregated Passenger read & Super Admin CRUD/versioning methods) and `TransportRepository` (singleton/factory with in-memory cache, local state sync, and automatic offline/empty-DB fallback via `DatabaseSeederService`).
+  - **Rule:** UI widgets and feature controllers must not call `FirebaseFirestore.instance` directly; go through `ITransportRepository` / `FirestoreService`.
+- **`services/`**:
+  - `route_engine.dart` & `route_service.dart`: Pure-Dart routing engine executed in a background isolate (`Isolate.run` in `RouteService.planRoute` -> `RouteEngine.compute`). Computes walking suggestions (`walkingThreshold`, default `500m`), direct routes, and 1-transfer / 2-transfer routes (`transferThreshold`, default `150m`).
+  - `firestore_service.dart`: Domain-friendly facade (`BusLine`, `Landmark`, `LandmarkSearchResult`, nearby-line queries) backed by `ITransportRepository`.
+  - `maps_service.dart`: Deduplicated `Geolocator` location fetching, Google Directions walking polyline queries (cached), and coordinate helpers.
+  - `database_seeder_service.dart`: Builds the Sana'a v1.1 seed dataset (`SanaaSeedDataset`) and seeds Firestore when empty.
+  - `local_favorites_service.dart`: `ChangeNotifier` persisting guest favorites strictly in `SharedPreferences` (`mwasalati_favorite_bus_lines`). Zero Firestore writes for end-user favorites.
+  - `api_key_service.dart`, `connectivity_service.dart`.
+- **`utils/`**:
+  - `geo_math.dart`: Pure-Dart Haversine distance (`haversineMeters`) and point-to-segment polyline projection (`calculateLatLngDistanceToPolyline`).
+  - `polyline_codec.dart`: Lossless encoded polyline encoding/decoding.
+  - `arabic_normalizer.dart`: Arabic text normalization for landmark/route search.
+- **`theme/`**:
+  - `app_theme.dart`, `app_colors.dart`, `app_tokens.dart`, `app_typography.dart`, `app_motion.dart`, `transit_colors.dart`, `map_styles.dart` (Material 3 light & dark themes, WCAG-checked contrast).
+- **`widgets/`**:
+  - `main_navigation.dart`: 4-tab lazy `IndexedStack` (`MainTabScope`) for `ابدأ` (`HomeScreen`), `خطط` (`PlanScreen`), `المفضلة` (`FavoritesScreen`), `المزيد` (`MoreScreen`).
+  - `map_widget.dart`, `trip_details_widget.dart`, `social_media_button.dart`.
+  - `transit/`: `bus_line_card.dart`, `favorite_button.dart`.
+  - `ui/`: `app_sheet.dart`, `direction_toggle.dart`, `line_badge.dart`, `map_overlay_card.dart`, `metric_tile.dart`, `skeleton.dart`, `state_views.dart`, `status_pill.dart`.
+
+### Feature Modules (`lib/features/`)
+- **`connectivity/`**: `connectivity_screen.dart` (network gate before entering `MainNavigation`).
+- **`home/`**: `home_screen.dart`, `state/home_controller.dart`, `state/user_location_notifier.dart` (throttled GPS updates), `map/home_map_layers.dart`, and `widgets/` (`home_map_layer.dart`, `home_status_views.dart`, `maintenance_banner.dart`, `nearby_lines_sheet.dart`, `nearby_sheet_header.dart`, `show_all_lines_chip.dart`).
+- **`plan/`**: `plan_screen.dart`, `state/plan_controller.dart`, `state/landmark_search_controller.dart`, `state/plan_map_layers.dart`, and `widgets/` (`category_filter_bar.dart`, `how_it_works.dart`, `landmark_suggestions.dart`, `location_field.dart`, `map_pick_banner.dart`, `plan_error_banner.dart`, `plan_map_layer.dart`, `quick_actions_row.dart`, `route_search_card.dart`, `timeline_step.dart`, `transit_timeline.dart`, `trip_summary_header.dart`).
+- **`favorites/`**: `favorites_screen.dart`.
+- **`more/`**: `more_screen.dart`, `about_me_screen.dart`, `contact_us_screen.dart`.
+- **`admin/`**: `admin_auth_service.dart` (verifies `SUPER_ADMIN` + `ACTIVE` and persists session in `SharedPreferences`), `admin_login_screen.dart`, `admin_dashboard_screen.dart`, `widgets/landmark_editor_dialog.dart`, `widgets/route_direction_editor_dialog.dart`.
+
+---
+
+## Part 4: Firestore Schema v1.1 & Domain Invariants
+
+All models and repository queries must stay aligned with `docs/Mwasalati_Firestore_Architecture_v1.1.md`:
+
+1. **7 Physical Collections (no `audit_logs` in v1.1):**
+   - `cities` (Doc ID: `cityId`)
+   - `bus_lines` (Doc ID: `lineId`, metadata only — no geometry)
+   - `route_directions` (Doc ID: `directionId`, `GO`/`BACK`, `encodedPolyline`, `landmarkIds`, `fare`, `distanceKm`, `estimatedMinutes`)
+   - `landmarks` (Doc ID: `landmarkId`, `location` as `GeoPoint`, `category`)
+   - `admins` (Doc ID: `uid`, `role: SUPER_ADMIN`, `status`)
+   - `settings` (Single Doc ID: `general`, `transferThreshold`, `walkingThreshold`, `maintenanceMessage`, `currentVersionId`, `enabledCities`)
+   - `transport_versions` (Doc ID: `versionId`, **at most one** document with `published == true`)
+2. **Exact Uppercase Enumerations:**
+   - `status`: `ACTIVE`, `ARCHIVED` (soft delete only; never hard-delete transit entities)
+   - `direction`: `GO`, `BACK`
+   - `category`: `EDUCATION`, `HOSPITAL`, `GOVERNMENT`, `MARKET`, `MALL`, `PARK`, `STATION`, `OTHER`
+   - `role`: `SUPER_ADMIN`
+3. **Guest User Scope:** End users do not authenticate with Firebase; favorites live exclusively in `SharedPreferences`.
+
+---
+
+## Part 5: Build, Lint & Test Commands
+
+Run from the repository root (`c:\Users\Hashem\Desktop\Semester 10\Mwaslati-final`):
+
+```bash
+# Install dependencies
+flutter pub get
+
+# Static analysis (must pass with 0 issues)
+flutter analyze
+
+# Run full unit & widget test suite
+flutter test
+
+# Run a targeted test file
+flutter test test/route_engine_parity_test.dart
+
+# Run app (requires .env with GOOGLE_MAPS_API_KEY)
+flutter run
+```
+
+### Current Test Coverage (`test/`)
+- Core & Geo: `test/api_key_test.dart`, `test/connectivity_test.dart`, `test/geo_math_test.dart`, `test/maps_service_test.dart`
+- Routing & Repository: `test/route_and_seeder_test.dart`, `test/route_engine_parity_test.dart`
+- Theme & Navigation: `test/theme_contrast_test.dart`, `test/main_navigation_test.dart`, `test/widget_test.dart`
+- Feature Controllers & Widgets: `test/home/home_controller_test.dart`, `test/plan/landmark_search_controller_test.dart`, `test/plan/plan_controller_test.dart`, `test/plan/transit_timeline_test.dart`, `test/widgets/bus_line_card_test.dart`

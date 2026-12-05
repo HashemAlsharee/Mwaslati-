@@ -1,10 +1,11 @@
 import 'dart:math';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import '../data/sanaa_gtfs_routes_data.dart';
 import '../models/models.dart';
 import '../repositories/transport_repository.dart';
+import '../utils/geo_math.dart';
 import '../utils/polyline_codec.dart';
 
 /// Complete dataset bundle representing the 7 physical collections of
@@ -31,14 +32,82 @@ class SanaaSeedDataset {
   });
 }
 
+class _TerminalCluster {
+  double sumLat;
+  double sumLng;
+  int count;
+  final Map<String, int> nameCounts = <String, int>{};
+
+  _TerminalCluster(double lat, double lng, String name)
+      : sumLat = lat,
+        sumLng = lng,
+        count = 1 {
+    nameCounts[name] = 1;
+  }
+
+  double get centerLat => sumLat / count;
+  double get centerLng => sumLng / count;
+
+  void addSample(double lat, double lng, String name) {
+    sumLat += lat;
+    sumLng += lng;
+    count++;
+    nameCounts[name] = (nameCounts[name] ?? 0) + 1;
+  }
+
+  String get canonicalName {
+    String bestName = nameCounts.keys.first;
+    int bestCount = -1;
+    for (final MapEntry<String, int> entry in nameCounts.entries) {
+      if (entry.value > bestCount ||
+          (entry.value == bestCount && entry.key.length < bestName.length)) {
+        bestCount = entry.value;
+        bestName = entry.key;
+      }
+    }
+    return bestName;
+  }
+}
+
+class _ProjectedStop {
+  final String landmarkId;
+  final double progress;
+
+  const _ProjectedStop(this.landmarkId, this.progress);
+}
+
+class _BatchWriteOp {
+  final DocumentReference<Map<String, dynamic>> ref;
+  final Map<String, dynamic> data;
+  final bool isUpdate;
+
+  const _BatchWriteOp.set(this.ref, this.data) : isUpdate = false;
+  const _BatchWriteOp.update(this.ref, this.data) : isUpdate = true;
+}
+
 /// Service responsible for building and seeding the Mwasalati v1.1 Firestore
 /// database (7 collections: `transport_versions`, `settings`, `cities`,
-/// `admins`, `landmarks`, `bus_lines`, `route_directions`) and providing
-/// an immediate in-memory fallback dataset when Firestore is empty or offline.
+/// `admins`, `landmarks`, `bus_lines`, `route_directions`) from the 194 Sana'a
+/// GTFS routes and providing an immediate in-memory fallback dataset when
+/// Firestore is empty or offline.
 class DatabaseSeederService {
-  static const String defaultVersionId = 'v1';
+  static const String defaultVersionId = 'v2';
   static const String defaultCityId = 'sanaa';
   static const String defaultAdminUid = 'admin001';
+  static const int _firestoreBatchLimit = 400;
+
+  static const List<String> _routeColorPalette = <String>[
+    '#E53935',
+    '#1E88E5',
+    '#43A047',
+    '#FB8C00',
+    '#8E24AA',
+    '#00897B',
+    '#3949AB',
+    '#D81B60',
+    '#6D4C41',
+    '#546E7A',
+  ];
 
   static SanaaSeedDataset? _cachedLocalDataset;
 
@@ -49,12 +118,12 @@ class DatabaseSeederService {
       return _cachedLocalDataset!;
     }
 
-    final DateTime now = timestamp ?? DateTime.now();
+    final DateTime now = timestamp ?? DateTime(2026, 12, 1, 12, 0, 0);
 
-    // 1. transport_versions (v1)
+    // 1. transport_versions (v2)
     final TransportVersionModel version = TransportVersionModel(
       versionId: defaultVersionId,
-      description: 'الإصدار الأساسي لشبكة باصات أمانة العاصمة صنعاء',
+      description: 'شبكة مسارات باصات أمانة العاصمة صنعاء (194 مسار)',
       published: true,
       publishedAt: now,
       createdAt: now,
@@ -67,7 +136,7 @@ class DatabaseSeederService {
       walkingThreshold: 500,
       maintenanceMessage: '',
       currentVersionId: defaultVersionId,
-      enabledCities: const [defaultCityId],
+      enabledCities: const <String>[defaultCityId],
       updatedAt: now,
       updatedBy: defaultAdminUid,
     );
@@ -95,335 +164,37 @@ class DatabaseSeederService {
       createdAt: now,
     );
 
-    // 5. landmarks (Deduplicated across SNA1..SNA5 with intelligent categorization)
-    final List<LandmarkModel> landmarks = [
-      LandmarkModel(
-        landmarkId: 'land_001',
-        cityId: defaultCityId,
-        nameAr: 'ميدان التحرير',
-        nameEn: 'Al-Tahrir Square',
-        category: inferCategory('ميدان التحرير'),
-        location: const GeoPoint(15.352200, 44.191700),
-        status: RecordStatus.ACTIVE,
-        createdAt: now,
-        updatedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      LandmarkModel(
-        landmarkId: 'land_002',
-        cityId: defaultCityId,
-        nameAr: 'شارع تعز - مستشفى الكويت',
-        nameEn: 'Taiz St - Kuwait Hospital',
-        category: inferCategory('مستشفى الكويت'),
-        location: const GeoPoint(15.354500, 44.198500),
-        status: RecordStatus.ACTIVE,
-        createdAt: now,
-        updatedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      LandmarkModel(
-        landmarkId: 'land_003',
-        cityId: defaultCityId,
-        nameAr: 'باب اليمن',
-        nameEn: 'Bab Al-Yaman',
-        category: inferCategory('سوق باب اليمن'),
-        location: const GeoPoint(15.350410, 44.214970),
-        status: RecordStatus.ACTIVE,
-        createdAt: now,
-        updatedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      LandmarkModel(
-        landmarkId: 'land_004',
-        cityId: defaultCityId,
-        nameAr: 'بداية شارع حدة',
-        nameEn: 'Hadda Street Start',
-        category: inferCategory('محطة شارع حدة'),
-        location: const GeoPoint(15.344855, 44.197764),
-        status: RecordStatus.ACTIVE,
-        createdAt: now,
-        updatedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      LandmarkModel(
-        landmarkId: 'land_005',
-        cityId: defaultCityId,
-        nameAr: 'مستشفى لبنان',
-        nameEn: 'Lebanon Hospital',
-        category: inferCategory('مستشفى لبنان'),
-        location: const GeoPoint(15.335000, 44.192000),
-        status: RecordStatus.ACTIVE,
-        createdAt: now,
-        updatedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      LandmarkModel(
-        landmarkId: 'land_006',
-        cityId: defaultCityId,
-        nameAr: 'جولة السبعين',
-        nameEn: 'Al-Sabeen Roundabout',
-        category: inferCategory('حديقة وميدان السبعين'),
-        location: const GeoPoint(15.345500, 44.204500),
-        status: RecordStatus.ACTIVE,
-        createdAt: now,
-        updatedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      LandmarkModel(
-        landmarkId: 'land_007',
-        cityId: defaultCityId,
-        nameAr: 'سيتي مارت - الزبيري',
-        nameEn: 'City Mart - Al-Zubairi',
-        category: inferCategory('سيتي مارت مول'),
-        location: const GeoPoint(15.359880, 44.189150),
-        status: RecordStatus.ACTIVE,
-        createdAt: now,
-        updatedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      LandmarkModel(
-        landmarkId: 'land_008',
-        cityId: defaultCityId,
-        nameAr: 'معهد سيدز (Seeds)',
-        nameEn: 'Seeds Institute',
-        category: inferCategory('معهد تعليمي Seeds'),
-        location: const GeoPoint(15.341855, 44.191275),
-        status: RecordStatus.ACTIVE,
-        createdAt: now,
-        updatedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      LandmarkModel(
-        landmarkId: 'land_009',
-        cityId: defaultCityId,
-        nameAr: 'جولة الرويشان',
-        nameEn: 'Al-Ruwishan Roundabout',
-        category: inferCategory('محطة جولة الرويشان'),
-        location: const GeoPoint(15.334728, 44.198575),
-        status: RecordStatus.ACTIVE,
-        createdAt: now,
-        updatedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      LandmarkModel(
-        landmarkId: 'land_010',
-        cityId: defaultCityId,
-        nameAr: 'جامعة صنعاء',
-        nameEn: 'Sanaa University',
-        category: inferCategory('جامعة صنعاء'),
-        location: const GeoPoint(15.364800, 44.189440),
-        status: RecordStatus.ACTIVE,
-        createdAt: now,
-        updatedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      LandmarkModel(
-        landmarkId: 'land_011',
-        cityId: defaultCityId,
-        nameAr: 'الديرة مول',
-        nameEn: 'Al-Deira Mall',
-        category: inferCategory('الديرة مول'),
-        location: const GeoPoint(15.340480, 44.198689),
-        status: RecordStatus.ACTIVE,
-        createdAt: now,
-        updatedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      LandmarkModel(
-        landmarkId: 'land_012',
-        cityId: defaultCityId,
-        nameAr: 'مول الكميم',
-        nameEn: 'Al-Kumaim Mall',
-        category: inferCategory('مول الكميم'),
-        location: const GeoPoint(15.338163, 44.198683),
-        status: RecordStatus.ACTIVE,
-        createdAt: now,
-        updatedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      LandmarkModel(
-        landmarkId: 'land_013',
-        cityId: defaultCityId,
-        nameAr: 'السفارة الليبية - جولة ريماس',
-        nameEn: 'Libyan Embassy - Rimas R/A',
-        category: inferCategory('السفارة الليبية'),
-        location: const GeoPoint(15.330776, 44.198951),
-        status: RecordStatus.ACTIVE,
-        createdAt: now,
-        updatedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      LandmarkModel(
-        landmarkId: 'land_014',
-        cityId: defaultCityId,
-        nameAr: 'نهاية شارع حدة',
-        nameEn: 'Hadda Street End',
-        category: inferCategory('محطة نهاية شارع حدة'),
-        location: const GeoPoint(15.328800, 44.188300),
-        status: RecordStatus.ACTIVE,
-        createdAt: now,
-        updatedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-    ];
+    // 5. Extract & spatially deduplicate landmarks from the 194 routes
+    final List<_TerminalCluster> clusters = <_TerminalCluster>[];
+    for (final RawSanaaRouteEntry entry in kSanaaRawRoutes) {
+      final List<String> parts = entry.routeName
+          .split('⟵')
+          .map((String s) => s.trim())
+          .where((String s) => s.isNotEmpty)
+          .toList();
+      final String startName = parts.isNotEmpty ? parts.first : entry.routeName;
+      final String endName = parts.isNotEmpty ? parts.last : entry.headsign;
 
-    final Map<String, LandmarkModel> landmarkById = {
-      for (final LandmarkModel lm in landmarks) lm.landmarkId: lm,
-    };
+      _addToCluster(clusters, entry.startLat, entry.startLon, startName);
+      _addToCluster(clusters, entry.endLat, entry.endLon, endName);
+    }
 
-    // 6. bus_lines (line_sna1 .. line_sna5)
-    final List<BusLineModel> busLines = [
-      BusLineModel(
-        lineId: 'line_sna1',
-        lineCode: 'SNA1',
-        cityId: defaultCityId,
-        nameAr: 'ميدان التحرير - باب اليمن',
-        nameEn: 'Al-Tahrir Square - Bab Al-Yaman',
-        routeColor: '#E53935',
-        status: RecordStatus.ACTIVE,
-        versionId: defaultVersionId,
-        createdAt: now,
-        updatedAt: now,
-        publishedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      BusLineModel(
-        lineId: 'line_sna2',
-        lineCode: 'SNA2',
-        cityId: defaultCityId,
-        nameAr: 'شارع حدة - جولة السبعين',
-        nameEn: 'Hadda Street - Al-Sabeen R/A',
-        routeColor: '#1E88E5',
-        status: RecordStatus.ACTIVE,
-        versionId: defaultVersionId,
-        createdAt: now,
-        updatedAt: now,
-        publishedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      BusLineModel(
-        lineId: 'line_sna3',
-        lineCode: 'SNA3',
-        cityId: defaultCityId,
-        nameAr: 'سيتي مارت - الرويشان',
-        nameEn: 'City Mart - Al-Ruwishan',
-        routeColor: '#43A047',
-        status: RecordStatus.ACTIVE,
-        versionId: defaultVersionId,
-        createdAt: now,
-        updatedAt: now,
-        publishedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      BusLineModel(
-        lineId: 'line_sna4',
-        lineCode: 'SNA4',
-        cityId: defaultCityId,
-        nameAr: 'جامعة صنعاء - باب اليمن',
-        nameEn: 'Sanaa University - Bab Al-Yaman',
-        routeColor: '#FB8C00',
-        status: RecordStatus.ACTIVE,
-        versionId: defaultVersionId,
-        createdAt: now,
-        updatedAt: now,
-        publishedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-      BusLineModel(
-        lineId: 'line_sna5',
-        lineCode: 'SNA5',
-        cityId: defaultCityId,
-        nameAr: 'شارع الزبيري - جولة ريماس',
-        nameEn: 'Al-Zubairi St - Rimas R/A',
-        routeColor: '#8E24AA',
-        status: RecordStatus.ACTIVE,
-        versionId: defaultVersionId,
-        createdAt: now,
-        updatedAt: now,
-        publishedAt: now,
-        createdBy: defaultAdminUid,
-        updatedBy: defaultAdminUid,
-      ),
-    ];
-
-    // 7. route_directions (GO & BACK for each bus line with encodedPolyline)
-    final List<RouteDirectionModel> routeDirections = [];
-
-    void addLineDirections({
-      required BusLineModel line,
-      required List<LatLng> goPoints,
-      required List<String> goLandmarkIds,
-      required String goDisplayAr,
-      required String goDisplayEn,
-      required String backDisplayAr,
-      required String backDisplayEn,
-    }) {
-      final List<LatLng> backPoints = goPoints.reversed.toList();
-      final List<String> backLandmarkIds = goLandmarkIds.reversed.toList();
-
-      final double distanceKm = _calculateDistanceKm(goPoints);
-      final int estimatedMinutes = max(5, (distanceKm / 0.35).round()); // ~21 km/h city speed
-      const FareModel fare = FareModel(amount: 100, currency: 'YER');
-
-      routeDirections.add(
-        RouteDirectionModel(
-          directionId: 'dir_${line.lineCode.toLowerCase()}_go',
-          lineId: line.lineId,
+    final List<LandmarkModel> landmarks = <LandmarkModel>[];
+    for (int i = 0; i < clusters.length; i++) {
+      final _TerminalCluster cluster = clusters[i];
+      final String nameAr = cluster.canonicalName;
+      landmarks.add(
+        LandmarkModel(
+          landmarkId: 'land_${(i + 1).toString().padLeft(3, '0')}',
           cityId: defaultCityId,
-          direction: DirectionType.GO,
-          displayNameAr: goDisplayAr,
-          displayNameEn: goDisplayEn,
-          startLandmarkId: goLandmarkIds.first,
-          endLandmarkId: goLandmarkIds.last,
-          encodedPolyline: PolylineCodec.encodePolyline(goPoints),
-          landmarkIds: goLandmarkIds,
-          fare: fare,
-          distanceKm: distanceKm,
-          estimatedMinutes: estimatedMinutes,
+          nameAr: nameAr,
+          nameEn: _toEnglishName(nameAr),
+          category: inferCategory(nameAr),
+          location: GeoPoint(
+            double.parse(cluster.centerLat.toStringAsFixed(6)),
+            double.parse(cluster.centerLng.toStringAsFixed(6)),
+          ),
           status: RecordStatus.ACTIVE,
-          versionId: defaultVersionId,
-          createdAt: now,
-          updatedAt: now,
-          createdBy: defaultAdminUid,
-          updatedBy: defaultAdminUid,
-        ),
-      );
-
-      routeDirections.add(
-        RouteDirectionModel(
-          directionId: 'dir_${line.lineCode.toLowerCase()}_back',
-          lineId: line.lineId,
-          cityId: defaultCityId,
-          direction: DirectionType.BACK,
-          displayNameAr: backDisplayAr,
-          displayNameEn: backDisplayEn,
-          startLandmarkId: backLandmarkIds.first,
-          endLandmarkId: backLandmarkIds.last,
-          encodedPolyline: PolylineCodec.encodePolyline(backPoints),
-          landmarkIds: backLandmarkIds,
-          fare: fare,
-          distanceKm: distanceKm,
-          estimatedMinutes: estimatedMinutes,
-          status: RecordStatus.ACTIVE,
-          versionId: defaultVersionId,
           createdAt: now,
           updatedAt: now,
           createdBy: defaultAdminUid,
@@ -432,87 +203,207 @@ class DatabaseSeederService {
       );
     }
 
-    // SNA1
-    addLineDirections(
-      line: busLines[0],
-      goPoints: _sna1Points,
-      goLandmarkIds: const ['land_001', 'land_002', 'land_003'],
-      goDisplayAr: 'ميدان التحرير ← باب اليمن',
-      goDisplayEn: 'Al-Tahrir Square → Bab Al-Yaman',
-      backDisplayAr: 'باب اليمن ← ميدان التحرير',
-      backDisplayEn: 'Bab Al-Yaman → Al-Tahrir Square',
-    );
+    // Add notable central Sana'a landmarks if not already within 250m of a cluster
+    const List<({String nameAr, String nameEn, double lat, double lng})>
+        extraLandmarks = <({
+      String nameAr,
+      String nameEn,
+      double lat,
+      double lng,
+    })>[
+      (
+        nameAr: 'مستشفى الكويت',
+        nameEn: 'Kuwait Hospital',
+        lat: 15.354500,
+        lng: 44.198500,
+      ),
+      (
+        nameAr: 'مستشفى لبنان',
+        nameEn: 'Lebanon Hospital',
+        lat: 15.335000,
+        lng: 44.192000,
+      ),
+      (
+        nameAr: 'سيتي مارت - الزبيري',
+        nameEn: 'City Mart - Al-Zubairi',
+        lat: 15.359880,
+        lng: 44.189150,
+      ),
+      (
+        nameAr: 'الديرة مول',
+        nameEn: 'Al-Deira Mall',
+        lat: 15.340480,
+        lng: 44.198689,
+      ),
+      (
+        nameAr: 'مول الكميم',
+        nameEn: 'Al-Kumaim Mall',
+        lat: 15.338163,
+        lng: 44.198683,
+      ),
+    ];
 
-    // SNA2
-    addLineDirections(
-      line: busLines[1],
-      goPoints: _sna2Points,
-      goLandmarkIds: const ['land_014', 'land_005', 'land_006'],
-      goDisplayAr: 'شارع حدة ← جولة السبعين',
-      goDisplayEn: 'Hadda Street → Al-Sabeen R/A',
-      backDisplayAr: 'جولة السبعين ← شارع حدة',
-      backDisplayEn: 'Al-Sabeen R/A → Hadda Street',
-    );
-
-    // SNA3
-    addLineDirections(
-      line: busLines[2],
-      goPoints: _sna3Points,
-      goLandmarkIds: const ['land_007', 'land_008', 'land_009'],
-      goDisplayAr: 'سيتي مارت ← جولة الرويشان',
-      goDisplayEn: 'City Mart → Al-Ruwishan R/A',
-      backDisplayAr: 'جولة الرويشان ← سيتي مارت',
-      backDisplayEn: 'Al-Ruwishan R/A → City Mart',
-    );
-
-    // SNA4
-    addLineDirections(
-      line: busLines[3],
-      goPoints: _sna4Points,
-      goLandmarkIds: const ['land_010', 'land_001', 'land_004', 'land_006', 'land_003'],
-      goDisplayAr: 'جامعة صنعاء ← باب اليمن',
-      goDisplayEn: 'Sanaa University → Bab Al-Yaman',
-      backDisplayAr: 'باب اليمن ← جامعة صنعاء',
-      backDisplayEn: 'Bab Al-Yaman → Sanaa University',
-    );
-
-    // SNA5
-    addLineDirections(
-      line: busLines[4],
-      goPoints: _sna5Points,
-      goLandmarkIds: const ['land_004', 'land_011', 'land_012', 'land_009', 'land_013'],
-      goDisplayAr: 'شارع الزبيري ← جولة ريماس',
-      goDisplayEn: 'Al-Zubairi St → Rimas R/A',
-      backDisplayAr: 'جولة ريماس ← شارع الزبيري',
-      backDisplayEn: 'Rimas R/A → Al-Zubairi St',
-    );
-
-    // Build Composite DTOs
-    final List<BusRouteComposite> composites = busLines.map((line) {
-      final RouteDirectionModel goDir = routeDirections.firstWhere(
-        (d) => d.lineId == line.lineId && d.direction == DirectionType.GO,
+    for (final extra in extraLandmarks) {
+      final bool nearExisting = landmarks.any(
+        (LandmarkModel lm) =>
+            GeoMath.haversineMeters(
+              extra.lat,
+              extra.lng,
+              lm.location.latitude,
+              lm.location.longitude,
+            ) <=
+            250.0,
       );
-      final RouteDirectionModel backDir = routeDirections.firstWhere(
-        (d) => d.lineId == line.lineId && d.direction == DirectionType.BACK,
+      if (!nearExisting) {
+        final int idx = landmarks.length + 1;
+        landmarks.add(
+          LandmarkModel(
+            landmarkId: 'land_${idx.toString().padLeft(3, '0')}',
+            cityId: defaultCityId,
+            nameAr: extra.nameAr,
+            nameEn: extra.nameEn,
+            category: inferCategory(extra.nameAr),
+            location: GeoPoint(extra.lat, extra.lng),
+            status: RecordStatus.ACTIVE,
+            createdAt: now,
+            updatedAt: now,
+            createdBy: defaultAdminUid,
+            updatedBy: defaultAdminUid,
+          ),
+        );
+      }
+    }
+
+    final Map<String, LandmarkModel> landmarkById = <String, LandmarkModel>{
+      for (final LandmarkModel lm in landmarks) lm.landmarkId: lm,
+    };
+
+    // 6. Pair bidirectional routes (GO + BACK) and build bus_lines + route_directions
+    final List<bool> used = List<bool>.filled(kSanaaRawRoutes.length, false);
+    final List<({RawSanaaRouteEntry go, RawSanaaRouteEntry? back})> grouped =
+        <({RawSanaaRouteEntry go, RawSanaaRouteEntry? back})>[];
+
+    for (int i = 0; i < kSanaaRawRoutes.length; i++) {
+      if (used[i]) continue;
+      final RawSanaaRouteEntry r1 = kSanaaRawRoutes[i];
+      int? bestJ;
+      double bestScore = double.infinity;
+
+      for (int j = i + 1; j < kSanaaRawRoutes.length; j++) {
+        if (used[j]) continue;
+        final RawSanaaRouteEntry r2 = kSanaaRawRoutes[j];
+        if (r1.busNumber != r2.busNumber) continue;
+
+        final double dStartEnd = GeoMath.haversineMeters(
+          r1.startLat,
+          r1.startLon,
+          r2.endLat,
+          r2.endLon,
+        );
+        final double dEndStart = GeoMath.haversineMeters(
+          r1.endLat,
+          r1.endLon,
+          r2.startLat,
+          r2.startLon,
+        );
+        final double sumDist = dStartEnd + dEndStart;
+        if (sumDist < 800.0 && (r1.distanceKm - r2.distanceKm).abs() < 2.5) {
+          if (sumDist < bestScore) {
+            bestScore = sumDist;
+            bestJ = j;
+          }
+        }
+      }
+
+      used[i] = true;
+      if (bestJ != null) {
+        used[bestJ] = true;
+        grouped.add((go: r1, back: kSanaaRawRoutes[bestJ]));
+      } else {
+        grouped.add((go: r1, back: null));
+      }
+    }
+
+    final List<BusLineModel> busLines = <BusLineModel>[];
+    final List<RouteDirectionModel> routeDirections = <RouteDirectionModel>[];
+    final List<BusRouteComposite> composites = <BusRouteComposite>[];
+
+    for (int idx = 0; idx < grouped.length; idx++) {
+      final ({RawSanaaRouteEntry go, RawSanaaRouteEntry? back}) pair =
+          grouped[idx];
+      final int lineIndex = idx + 1;
+      final String lineId = 'line_sna$lineIndex';
+      final String lineCode = 'SNA$lineIndex';
+      final String routeColor =
+          _routeColorPalette[idx % _routeColorPalette.length];
+
+      final String cleanLineNameAr = pair.go.routeName
+          .replaceAll('⟵', '-')
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim();
+
+      final BusLineModel busLine = BusLineModel(
+        lineId: lineId,
+        lineCode: lineCode,
+        cityId: defaultCityId,
+        nameAr: cleanLineNameAr,
+        nameEn: _toEnglishName(cleanLineNameAr),
+        routeColor: routeColor,
+        passengerCapacity: pair.go.busNumber,
+        status: RecordStatus.ACTIVE,
+        versionId: defaultVersionId,
+        createdAt: now,
+        updatedAt: now,
+        publishedAt: now,
+        createdBy: defaultAdminUid,
+        updatedBy: defaultAdminUid,
       );
+      busLines.add(busLine);
+
+      final RouteDirectionModel goDir = _buildDirectionModel(
+        entry: pair.go,
+        direction: DirectionType.GO,
+        lineId: lineId,
+        lineCode: lineCode,
+        landmarks: landmarks,
+        now: now,
+      );
+      routeDirections.add(goDir);
+
+      RouteDirectionModel? backDir;
+      if (pair.back != null) {
+        backDir = _buildDirectionModel(
+          entry: pair.back!,
+          direction: DirectionType.BACK,
+          lineId: lineId,
+          lineCode: lineCode,
+          landmarks: landmarks,
+          now: now,
+        );
+        routeDirections.add(backDir);
+      }
 
       final List<LandmarkModel> landmarksGo = goDir.landmarkIds
-          .map((id) => landmarkById[id])
+          .map((String id) => landmarkById[id])
           .whereType<LandmarkModel>()
           .toList();
-      final List<LandmarkModel> landmarksBack = backDir.landmarkIds
-          .map((id) => landmarkById[id])
-          .whereType<LandmarkModel>()
-          .toList();
+      final List<LandmarkModel> landmarksBack = backDir != null
+          ? backDir.landmarkIds
+              .map((String id) => landmarkById[id])
+              .whereType<LandmarkModel>()
+              .toList()
+          : const <LandmarkModel>[];
 
-      return BusRouteComposite(
-        busLine: line,
-        goDirection: goDir,
-        backDirection: backDir,
-        landmarksGo: landmarksGo,
-        landmarksBack: landmarksBack,
+      composites.add(
+        BusRouteComposite(
+          busLine: busLine,
+          goDirection: goDir,
+          backDirection: backDir,
+          landmarksGo: landmarksGo,
+          landmarksBack: landmarksBack,
+        ),
       );
-    }).toList();
+    }
 
     final SanaaSeedDataset dataset = SanaaSeedDataset(
       version: version,
@@ -531,6 +422,205 @@ class DatabaseSeederService {
     return dataset;
   }
 
+  static void _addToCluster(
+    List<_TerminalCluster> clusters,
+    double lat,
+    double lng,
+    String name,
+  ) {
+    _TerminalCluster? bestCluster;
+    double bestDist = 250.0;
+    for (final _TerminalCluster c in clusters) {
+      final double d = GeoMath.haversineMeters(
+        lat,
+        lng,
+        c.centerLat,
+        c.centerLng,
+      );
+      if (d <= bestDist) {
+        bestDist = d;
+        bestCluster = c;
+      }
+    }
+    if (bestCluster != null) {
+      bestCluster.addSample(lat, lng, name);
+    } else {
+      clusters.add(_TerminalCluster(lat, lng, name));
+    }
+  }
+
+  static RouteDirectionModel _buildDirectionModel({
+    required RawSanaaRouteEntry entry,
+    required DirectionType direction,
+    required String lineId,
+    required String lineCode,
+    required List<LandmarkModel> landmarks,
+    required DateTime now,
+  }) {
+    final List<LatLng> pts = PolylineCodec.decodePolyline(entry.encodedPolyline);
+    final List<String> landmarkIds = _linkLandmarksToPolyline(pts, landmarks);
+
+    final String displayAr = entry.routeName
+        .replaceAll('⟵', '←')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    final String displayEn = _toEnglishName(displayAr);
+    final int fareAmount = entry.distanceKm > 15.0 ? 200 : 100;
+    final int estimatedMinutes = max(5, (entry.distanceKm / 0.35).round());
+
+    return RouteDirectionModel(
+      directionId: 'dir_${lineCode.toLowerCase()}_${direction == DirectionType.GO ? 'go' : 'back'}',
+      lineId: lineId,
+      cityId: defaultCityId,
+      direction: direction,
+      displayNameAr: displayAr,
+      displayNameEn: displayEn,
+      startLandmarkId: landmarkIds.first,
+      endLandmarkId: landmarkIds.last,
+      encodedPolyline: entry.encodedPolyline,
+      landmarkIds: landmarkIds,
+      fare: FareModel(amount: fareAmount, currency: 'YER'),
+      distanceKm: entry.distanceKm,
+      estimatedMinutes: estimatedMinutes,
+      passengerCapacity: entry.busNumber,
+      status: RecordStatus.ACTIVE,
+      versionId: defaultVersionId,
+      createdAt: now,
+      updatedAt: now,
+      createdBy: defaultAdminUid,
+      updatedBy: defaultAdminUid,
+    );
+  }
+
+  static List<String> _linkLandmarksToPolyline(
+    List<LatLng> pts,
+    List<LandmarkModel> landmarks,
+  ) {
+    if (pts.isEmpty || landmarks.isEmpty) {
+      return const <String>['land_001'];
+    }
+
+    double minLat = pts.first.latitude;
+    double maxLat = pts.first.latitude;
+    double minLng = pts.first.longitude;
+    double maxLng = pts.first.longitude;
+    for (final LatLng p in pts) {
+      if (p.latitude < minLat) minLat = p.latitude;
+      if (p.latitude > maxLat) maxLat = p.latitude;
+      if (p.longitude < minLng) minLng = p.longitude;
+      if (p.longitude > maxLng) maxLng = p.longitude;
+    }
+    const double padDeg = 0.002; // ~220 m
+
+    final List<_ProjectedStop> matched = <_ProjectedStop>[];
+    for (final LandmarkModel lm in landmarks) {
+      final double lat = lm.location.latitude;
+      final double lng = lm.location.longitude;
+      if (lat < minLat - padDeg ||
+          lat > maxLat + padDeg ||
+          lng < minLng - padDeg ||
+          lng > maxLng + padDeg) {
+        continue;
+      }
+
+      final ({double distanceMeters, double progress}) proj =
+          _projectOntoPolyline(lm.latLng, pts);
+      if (proj.distanceMeters <= 150.0) {
+        matched.add(_ProjectedStop(lm.landmarkId, proj.progress));
+      }
+    }
+
+    matched.sort((a, b) => a.progress.compareTo(b.progress));
+
+    final String startId = _nearestLandmarkId(pts.first, landmarks);
+    final String endId = _nearestLandmarkId(pts.last, landmarks);
+
+    final List<String> ordered = <String>[
+      startId,
+      ...matched.map((e) => e.landmarkId),
+      endId,
+    ];
+
+    final List<String> deduped = <String>[];
+    for (final String id in ordered) {
+      if (deduped.isEmpty || deduped.last != id) {
+        deduped.add(id);
+      }
+    }
+    if (deduped.length == 1) {
+      deduped.add(endId);
+    }
+    return deduped;
+  }
+
+  static String _nearestLandmarkId(
+    LatLng point,
+    List<LandmarkModel> landmarks,
+  ) {
+    LandmarkModel best = landmarks.first;
+    double bestDist = double.infinity;
+    for (final LandmarkModel lm in landmarks) {
+      final double d = GeoMath.haversineMeters(
+        point.latitude,
+        point.longitude,
+        lm.location.latitude,
+        lm.location.longitude,
+      );
+      if (d < bestDist) {
+        bestDist = d;
+        best = lm;
+      }
+    }
+    return best.landmarkId;
+  }
+
+  static ({double distanceMeters, double progress}) _projectOntoPolyline(
+    LatLng location,
+    List<LatLng> polyline,
+  ) {
+    if (polyline.length == 1) {
+      return (
+        distanceMeters: GeoMath.haversineMeters(
+          location.latitude,
+          location.longitude,
+          polyline.first.latitude,
+          polyline.first.longitude,
+        ),
+        progress: 0.0,
+      );
+    }
+
+    double minDist = double.infinity;
+    double bestProgress = 0.0;
+    for (int i = 0; i < polyline.length - 1; i++) {
+      final LatLng v = polyline[i];
+      final LatLng w = polyline[i + 1];
+      final double dx = w.latitude - v.latitude;
+      final double dy = w.longitude - v.longitude;
+      final double lenSq = dx * dx + dy * dy;
+      double t = 0.0;
+      if (lenSq > 0) {
+        t = (((location.latitude - v.latitude) * dx) +
+                ((location.longitude - v.longitude) * dy)) /
+            lenSq;
+        t = t.clamp(0.0, 1.0);
+      }
+      final double cLat = v.latitude + t * dx;
+      final double cLng = v.longitude + t * dy;
+      final double dist = GeoMath.haversineMeters(
+        location.latitude,
+        location.longitude,
+        cLat,
+        cLng,
+      );
+      if (dist < minDist) {
+        minDist = dist;
+        bestProgress = i + t;
+      }
+    }
+    return (distanceMeters: minDist, progress: bestProgress);
+  }
+
   /// Intelligently infers [LandmarkCategory] from Arabic/English landmark names.
   static LandmarkCategory inferCategory(String name) {
     final String lower = name.toLowerCase();
@@ -538,6 +628,7 @@ class DatabaseSeederService {
         lower.contains('مدرسة') ||
         lower.contains('معهد') ||
         lower.contains('كلية') ||
+        lower.contains('الكلية') ||
         lower.contains('university') ||
         lower.contains('school') ||
         lower.contains('seeds')) {
@@ -545,6 +636,7 @@ class DatabaseSeederService {
     }
     if (lower.contains('مستشفى') ||
         lower.contains('طبي') ||
+        lower.contains('مجمع طبي') ||
         lower.contains('عيادة') ||
         lower.contains('hospital')) {
       return LandmarkCategory.HOSPITAL;
@@ -553,18 +645,24 @@ class DatabaseSeederService {
         lower.contains('وزارة') ||
         lower.contains('حكوم') ||
         lower.contains('أمانة') ||
+        lower.contains('البريد') ||
+        lower.contains('بريد') ||
+        lower.contains('القيادة') ||
         lower.contains('embassy')) {
       return LandmarkCategory.GOVERNMENT;
     }
     if (lower.contains('مول') ||
         lower.contains('مارت') ||
         lower.contains('سنتر') ||
+        lower.contains('هايبر') ||
+        lower.contains('الهايبر') ||
         lower.contains('mall') ||
         lower.contains('mart')) {
       return LandmarkCategory.MALL;
     }
     if (lower.contains('سوق') ||
         lower.contains('باب اليمن') ||
+        lower.contains('الخضار') ||
         lower.contains('market')) {
       return LandmarkCategory.MARKET;
     }
@@ -577,30 +675,142 @@ class DatabaseSeederService {
     if (lower.contains('محطة') ||
         lower.contains('جولة') ||
         lower.contains('فرزة') ||
+        lower.contains('دوار') ||
+        lower.contains('جسر') ||
         lower.contains('موقف') ||
         lower.contains('شارع') ||
+        lower.contains('خط') ||
+        lower.contains('المطار') ||
         lower.contains('station')) {
       return LandmarkCategory.STATION;
     }
     return LandmarkCategory.OTHER;
   }
 
-  static double _calculateDistanceKm(List<LatLng> points) {
-    if (points.length < 2) return 0.0;
-    double totalMeters = 0.0;
-    for (int i = 0; i < points.length - 1; i++) {
-      totalMeters += Geolocator.distanceBetween(
-        points[i].latitude,
-        points[i].longitude,
-        points[i + 1].latitude,
-        points[i + 1].longitude,
-      );
+  static const Map<String, String> _knownTokensEn = <String, String>{
+    'التحرير': 'Al-Tahrir',
+    'باب اليمن': 'Bab Al-Yaman',
+    'الجامعة الجديدة': 'New University',
+    'الجامعة القديمة': 'Old University',
+    'الجامعة': 'Sanaa University',
+    'الرويشان': 'Al-Ruwishan',
+    'المصباحي': 'Al-Misbahi',
+    'الحصبة': 'Al-Hasaba',
+    'بيت بوس': 'Bayt Baws',
+    'شميلة': 'Shamila',
+    'حده': 'Hadda',
+    'عصر': 'Asr',
+    'جدر': 'Jader',
+    'الحثيلي': 'Al-Hutayli',
+    'سعوان': 'Sawan',
+    'شعوب': 'Shuub',
+    'مذبح': 'Madhbah',
+    'دار سلم': 'Dar Salm',
+    'جولة عمران': 'Amran R/A',
+    'جولة اية': 'Ayah R/A',
+    'جولة الساعة': 'Clock R/A',
+    'جولة 45': '45 R/A',
+    'جولة 48': '48 R/A',
+    'جولة تعز': 'Taiz R/A',
+    'الصافية': 'Al-Safiyah',
+    'هايل': 'Hayel',
+    'بغداد': 'Baghdad',
+    'الدائري': 'Ring Rd',
+    'الستين': '60th St',
+    'الخمسين': '50th St',
+    'الاربعين': '40th St',
+    'الثلاثين': '30th St',
+    'الصباحة': 'Al-Sabaha',
+    'حزيز': 'Hizyaz',
+    'نقم': 'Nuqum',
+    'ارتل': 'Artal',
+    'الجمنة': 'Al-Jumna',
+    'الروضة': 'Al-Rawda',
+    'دارس': 'Daris',
+    'صرف': 'Sarf',
+    'المشهد': 'Al-Mashhad',
+    'الامجاد': 'Al-Amjad',
+    'ريماس': 'Rimas',
+    'الكميم': 'Al-Kumaim',
+    'فج عطان': 'Faj Attan',
+    'العشاش': 'Al-Ashash',
+    'قاع القيضي': 'Qaa Al-Qaydi',
+    'جامعة ارحب': 'Arhab University',
+    'المطار': 'Airport',
+    'وادي ظهر': 'Wadi Dhahr',
+    'شملان': 'Shamlan',
+    'كلية المجتمع': 'Community College',
+    'خط عمران': 'Amran Rd',
+    'مازدا': 'Mazda',
+    'الحتارش': 'Al-Hatarish',
+    'بينون': 'Baynun',
+    'ضبوة': 'Dhabwa',
+    'هيلانة': 'Haylana',
+    'العرة': 'Al-Arra',
+    'العميري': 'Al-Umayri',
+  };
+
+  static const Map<String, String> _arabicCharMap = <String, String>{
+    'ا': 'a',
+    'أ': 'a',
+    'إ': 'i',
+    'آ': 'a',
+    'ب': 'b',
+    'ت': 't',
+    'ث': 'th',
+    'ج': 'j',
+    'ح': 'h',
+    'خ': 'kh',
+    'د': 'd',
+    'ذ': 'dh',
+    'ر': 'r',
+    'ز': 'z',
+    'س': 's',
+    'ش': 'sh',
+    'ص': 's',
+    'ض': 'd',
+    'ط': 't',
+    'ظ': 'z',
+    'ع': 'a',
+    'غ': 'gh',
+    'ف': 'f',
+    'ق': 'q',
+    'ك': 'k',
+    'ل': 'l',
+    'م': 'm',
+    'ن': 'n',
+    'ه': 'h',
+    'ة': 'a',
+    'و': 'w',
+    'ي': 'y',
+    'ى': 'a',
+    'ئ': 'y',
+    'ؤ': 'w',
+    'ء': '',
+    '←': '->',
+  };
+
+  static String _toEnglishName(String arabic) {
+    String out = arabic;
+    final List<String> sortedKeys = _knownTokensEn.keys.toList()
+      ..sort((String a, String b) => b.length.compareTo(a.length));
+    for (final String key in sortedKeys) {
+      if (out.contains(key)) {
+        out = out.replaceAll(key, _knownTokensEn[key]!);
+      }
     }
-    return double.parse((totalMeters / 1000.0).toStringAsFixed(2));
+
+    final StringBuffer sb = StringBuffer();
+    for (int i = 0; i < out.length; i++) {
+      final String ch = out[i];
+      sb.write(_arabicCharMap[ch] ?? ch);
+    }
+    return sb.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
   }
 
-  /// Seeds all 7 physical collections in Firestore using a single atomic [WriteBatch].
-  /// If [forceReseed] is false, checks whether `route_directions` already has active documents.
+  /// Seeds all 7 physical collections in Firestore using chunked [WriteBatch]
+  /// operations (`<= 400` writes per batch to stay well under Firestore's 500 limit).
+  /// If [forceReseed] is false, skips only if `transport_versions/v2` already exists.
   static Future<bool> seedSanaaTransportData({
     FirebaseFirestore? firestore,
     bool forceReseed = false,
@@ -609,312 +819,140 @@ class DatabaseSeederService {
       final FirebaseFirestore db = firestore ?? FirebaseFirestore.instance;
 
       if (!forceReseed) {
-        final QuerySnapshot existing = await db
-            .collection(TransportRepository.routeDirectionsCollection)
-            .limit(1)
+        final DocumentSnapshot<Map<String, dynamic>> v2Doc = await db
+            .collection(TransportRepository.transportVersionsCollection)
+            .doc(defaultVersionId)
             .get();
-        if (existing.docs.isNotEmpty) {
-          debugPrint('Firestore already contains route_directions; skipping seed.');
+        if (v2Doc.exists) {
+          debugPrint(
+            'Firestore already contains transport_versions/$defaultVersionId; skipping seed.',
+          );
           return false;
         }
       }
 
       final SanaaSeedDataset dataset = buildSanaaDataset();
-      final WriteBatch batch = db.batch();
+      final List<_BatchWriteOp> ops = <_BatchWriteOp>[];
+
+      // Enforce Single Published Version invariant on existing versions
+      final QuerySnapshot<Map<String, dynamic>> publishedVersions = await db
+          .collection(TransportRepository.transportVersionsCollection)
+          .where('published', isEqualTo: true)
+          .get();
+      for (final QueryDocumentSnapshot<Map<String, dynamic>> doc
+          in publishedVersions.docs) {
+        if (doc.id != dataset.version.versionId) {
+          ops.add(_BatchWriteOp.update(doc.reference, {'published': false}));
+        }
+      }
 
       // 1. transport_versions
-      batch.set(
-        db
-            .collection(TransportRepository.transportVersionsCollection)
-            .doc(dataset.version.versionId),
-        dataset.version.toFirestore(),
+      ops.add(
+        _BatchWriteOp.set(
+          db
+              .collection(TransportRepository.transportVersionsCollection)
+              .doc(dataset.version.versionId),
+          dataset.version.toFirestore(),
+        ),
       );
 
       // 2. settings/general
-      batch.set(
-        db
-            .collection(TransportRepository.settingsCollection)
-            .doc(TransportRepository.settingsGeneralDoc),
-        dataset.settings.toFirestore(),
+      ops.add(
+        _BatchWriteOp.set(
+          db
+              .collection(TransportRepository.settingsCollection)
+              .doc(TransportRepository.settingsGeneralDoc),
+          dataset.settings.toFirestore(),
+        ),
       );
 
       // 3. cities/sanaa
-      batch.set(
-        db
-            .collection(TransportRepository.citiesCollection)
-            .doc(dataset.city.cityId),
-        dataset.city.toFirestore(),
+      ops.add(
+        _BatchWriteOp.set(
+          db
+              .collection(TransportRepository.citiesCollection)
+              .doc(dataset.city.cityId),
+          dataset.city.toFirestore(),
+        ),
       );
 
       // 4. admins/admin001
-      batch.set(
-        db
-            .collection(TransportRepository.adminsCollection)
-            .doc(dataset.admin.uid),
-        dataset.admin.toFirestore(),
+      ops.add(
+        _BatchWriteOp.set(
+          db
+              .collection(TransportRepository.adminsCollection)
+              .doc(dataset.admin.uid),
+          dataset.admin.toFirestore(),
+        ),
       );
 
       // 5. landmarks
       for (final LandmarkModel landmark in dataset.landmarks) {
-        batch.set(
-          db
-              .collection(TransportRepository.landmarksCollection)
-              .doc(landmark.landmarkId),
-          landmark.toFirestore(),
+        ops.add(
+          _BatchWriteOp.set(
+            db
+                .collection(TransportRepository.landmarksCollection)
+                .doc(landmark.landmarkId),
+            landmark.toFirestore(),
+          ),
         );
       }
 
       // 6. bus_lines
       for (final BusLineModel busLine in dataset.busLines) {
-        batch.set(
-          db
-              .collection(TransportRepository.busLinesCollection)
-              .doc(busLine.lineId),
-          busLine.toFirestore(),
+        ops.add(
+          _BatchWriteOp.set(
+            db
+                .collection(TransportRepository.busLinesCollection)
+                .doc(busLine.lineId),
+            busLine.toFirestore(),
+          ),
         );
       }
 
       // 7. route_directions
       for (final RouteDirectionModel direction in dataset.routeDirections) {
-        batch.set(
-          db
-              .collection(TransportRepository.routeDirectionsCollection)
-              .doc(direction.directionId),
-          direction.toFirestore(),
+        ops.add(
+          _BatchWriteOp.set(
+            db
+                .collection(TransportRepository.routeDirectionsCollection)
+                .doc(direction.directionId),
+            direction.toFirestore(),
+          ),
         );
       }
 
-      await batch.commit();
+      // Commit in chunks of <= 400 writes per batch
+      for (int i = 0; i < ops.length; i += _firestoreBatchLimit) {
+        final int end = min(i + _firestoreBatchLimit, ops.length);
+        final WriteBatch batch = db.batch();
+        for (final _BatchWriteOp op in ops.sublist(i, end)) {
+          if (op.isUpdate) {
+            batch.update(op.ref, op.data);
+          } else {
+            batch.set(op.ref, op.data);
+          }
+        }
+        await batch.commit();
+      }
+
       TransportRepository.instance.primeCacheWithDataset(dataset);
       TransportRepository.instance.clearCache();
       debugPrint(
-        'Successfully seeded Mwasalati v1.1 collections: '
+        'Successfully seeded Mwasalati $defaultVersionId collections: '
         '${dataset.busLines.length} lines, '
         '${dataset.routeDirections.length} directions, '
         '${dataset.landmarks.length} landmarks.',
       );
       return true;
     } catch (e) {
-      debugPrint('Error seeding Sanaa transport data to Firestore (local dataset primed): $e');
+      debugPrint(
+        'Error seeding Sanaa transport data to Firestore (local dataset primed): $e',
+      );
       final SanaaSeedDataset dataset = buildSanaaDataset();
       TransportRepository.instance.primeCacheWithDataset(dataset);
       TransportRepository.instance.clearCache();
       return false;
     }
   }
-
-  // ---------------------------------------------------------------------------
-  // Raw Polylines for Sana'a Bus Lines (SNA1 .. SNA5)
-  // ---------------------------------------------------------------------------
-
-  static const List<LatLng> _sna1Points = [
-    LatLng(15.35220, 44.19170),
-    LatLng(15.35450, 44.19850),
-    LatLng(15.35600, 44.20400),
-    LatLng(15.35041, 44.21497),
-  ];
-
-  static const List<LatLng> _sna2Points = [
-    LatLng(15.32880, 44.18830),
-    LatLng(15.33500, 44.19200),
-    LatLng(15.34200, 44.19700),
-    LatLng(15.34550, 44.20450),
-  ];
-
-  static const List<LatLng> _sna3Points = [
-    LatLng(15.35988, 44.18915),
-    LatLng(15.35913, 44.18912),
-    LatLng(15.35895, 44.18912),
-    LatLng(15.35805, 44.18910),
-    LatLng(15.35802, 44.18909),
-    LatLng(15.35746, 44.18907),
-    LatLng(15.35730, 44.18906),
-    LatLng(15.35728, 44.18906),
-    LatLng(15.35674, 44.18904),
-    LatLng(15.35664, 44.18904),
-    LatLng(15.35569, 44.18901),
-    LatLng(15.35550, 44.18901),
-    LatLng(15.35525, 44.18901),
-    LatLng(15.35471, 44.18899),
-    LatLng(15.35443, 44.18899),
-    LatLng(15.35380, 44.18898),
-    LatLng(15.35329, 44.18897),
-    LatLng(15.35275, 44.18895),
-    LatLng(15.35271, 44.18895),
-    LatLng(15.35179, 44.18893),
-    LatLng(15.35134, 44.18892),
-    LatLng(15.35119, 44.18892),
-    LatLng(15.35095, 44.18893),
-    LatLng(15.35089, 44.18893),
-    LatLng(15.35077, 44.18894),
-    LatLng(15.35045, 44.18900),
-    LatLng(15.35036, 44.18901),
-    LatLng(15.34998, 44.18908),
-    LatLng(15.34948, 44.18919),
-    LatLng(15.34898, 44.18930),
-    LatLng(15.34881, 44.18933),
-    LatLng(15.34845, 44.18940),
-    LatLng(15.34828, 44.18943),
-    LatLng(15.34739, 44.18959),
-    LatLng(15.34721, 44.18963),
-    LatLng(15.34719, 44.18954),
-    LatLng(15.34693, 44.18958),
-    LatLng(15.34673, 44.18963),
-    LatLng(15.34626, 44.18975),
-    LatLng(15.34586, 44.18989),
-    LatLng(15.34533, 44.19006),
-    LatLng(15.34521, 44.19010),
-    LatLng(15.34508, 44.19014),
-    LatLng(15.34469, 44.19025),
-    LatLng(15.34450, 44.19025),
-    LatLng(15.34418, 44.19035),
-    LatLng(15.34415, 44.19035),
-    LatLng(15.34411, 44.19037),
-    LatLng(15.34408, 44.19038),
-    LatLng(15.34404, 44.19039),
-    LatLng(15.34398, 44.19042),
-    LatLng(15.34381, 44.19047),
-    LatLng(15.34330, 44.19064),
-    LatLng(15.34296, 44.19076),
-    LatLng(15.34220, 44.19101),
-    LatLng(15.34190, 44.19112),
-    LatLng(15.34144, 44.19131),
-    LatLng(15.34114, 44.19142),
-    LatLng(15.34111, 44.19143),
-    LatLng(15.34060, 44.19161),
-    LatLng(15.34014, 44.19174),
-    LatLng(15.33965, 44.19189),
-    LatLng(15.33945, 44.19195),
-    LatLng(15.33851, 44.19228),
-    LatLng(15.33809, 44.19246),
-    LatLng(15.33750, 44.19265),
-    LatLng(15.33746, 44.19266),
-    LatLng(15.33686, 44.19287),
-    LatLng(15.33664, 44.19294),
-    LatLng(15.33661, 44.19295),
-    LatLng(15.33610, 44.19314),
-    LatLng(15.33567, 44.19328),
-    LatLng(15.33536, 44.19340),
-    LatLng(15.33517, 44.19345),
-    LatLng(15.33505, 44.19352),
-    LatLng(15.33493, 44.19361),
-    LatLng(15.33492, 44.19372),
-    LatLng(15.33490, 44.19410),
-    LatLng(15.33490, 44.19416),
-    LatLng(15.33486, 44.19482),
-    LatLng(15.33484, 44.19536),
-    LatLng(15.33484, 44.19547),
-    LatLng(15.33481, 44.19603),
-    LatLng(15.33480, 44.19626),
-    LatLng(15.33478, 44.19678),
-    LatLng(15.33477, 44.19682),
-    LatLng(15.33474, 44.19752),
-    LatLng(15.33474, 44.19756),
-    LatLng(15.33473, 44.19784),
-    LatLng(15.33472, 44.19803),
-    LatLng(15.33471, 44.19822),
-    LatLng(15.33470, 44.19845),
-  ];
-
-  static const List<LatLng> _sna4Points = [
-    LatLng(15.36480, 44.18944),
-    LatLng(15.36456, 44.18984),
-    LatLng(15.36383, 44.19100),
-    LatLng(15.36335, 44.19187),
-    LatLng(15.36241, 44.19188),
-    LatLng(15.36135, 44.19196),
-    LatLng(15.36055, 44.19203),
-    LatLng(15.35960, 44.19236),
-    LatLng(15.35861, 44.19270),
-    LatLng(15.35768, 44.19302),
-    LatLng(15.35680, 44.19328),
-    LatLng(15.35600, 44.19345),
-    LatLng(15.35518, 44.19330),
-    LatLng(15.35448, 44.19313),
-    LatLng(15.35358, 44.19278),
-    LatLng(15.35283, 44.19243),
-    LatLng(15.35196, 44.19234),
-    LatLng(15.35114, 44.19229),
-    LatLng(15.35036, 44.19217),
-    LatLng(15.34965, 44.19172),
-    LatLng(15.34867, 44.19179),
-    LatLng(15.34742, 44.19191),
-    LatLng(15.34732, 44.19263),
-    LatLng(15.34756, 44.19352),
-    LatLng(15.34799, 44.19455),
-    LatLng(15.34859, 44.19576),
-    LatLng(15.34878, 44.19639),
-    LatLng(15.34837, 44.19687),
-    LatLng(15.34773, 44.19730),
-    LatLng(15.34706, 44.19744),
-    LatLng(15.34641, 44.19742),
-    LatLng(15.34675, 44.19824),
-    LatLng(15.34704, 44.19890),
-    LatLng(15.34614, 44.19915),
-    LatLng(15.34545, 44.19876),
-    LatLng(15.34507, 44.19790),
-    LatLng(15.34528, 44.19888),
-    LatLng(15.34571, 44.19983),
-    LatLng(15.34627, 44.20142),
-    LatLng(15.34663, 44.20226),
-    LatLng(15.34695, 44.20309),
-    LatLng(15.34705, 44.20334),
-    LatLng(15.34715, 44.20360),
-    LatLng(15.34747, 44.20441),
-    LatLng(15.34806, 44.20589),
-    LatLng(15.34869, 44.20758),
-    LatLng(15.34912, 44.20883),
-    LatLng(15.34937, 44.20990),
-    LatLng(15.34964, 44.21107),
-    LatLng(15.35003, 44.21277),
-    LatLng(15.35034, 44.21423),
-    LatLng(15.35041, 44.21497),
-  ];
-
-  static const List<LatLng> _sna5Points = [
-    LatLng(15.34478, 44.19769),
-    LatLng(15.34461, 44.19774),
-    LatLng(15.34404, 44.19789),
-    LatLng(15.34352, 44.19802),
-    LatLng(15.34331, 44.19808),
-    LatLng(15.34283, 44.19821),
-    LatLng(15.34227, 44.19836),
-    LatLng(15.34175, 44.19850),
-    LatLng(15.34150, 44.19856),
-    LatLng(15.34122, 44.19860),
-    LatLng(15.34068, 44.19868),
-    LatLng(15.34046, 44.19871),
-    LatLng(15.34026, 44.19874),
-    LatLng(15.34022, 44.19874),
-    LatLng(15.34006, 44.19875),
-    LatLng(15.33971, 44.19875),
-    LatLng(15.33950, 44.19874),
-    LatLng(15.33881, 44.19872),
-    LatLng(15.33813, 44.19868),
-    LatLng(15.33777, 44.19867),
-    LatLng(15.33667, 44.19861),
-    LatLng(15.33631, 44.19859),
-    LatLng(15.33559, 44.19855),
-    LatLng(15.33552, 44.19855),
-    LatLng(15.33509, 44.19853),
-    LatLng(15.33479, 44.19852),
-    LatLng(15.33470, 44.19851),
-    LatLng(15.33446, 44.19851),
-    LatLng(15.33392, 44.19850),
-    LatLng(15.33374, 44.19851),
-    LatLng(15.33313, 44.19856),
-    LatLng(15.33296, 44.19860),
-    LatLng(15.33223, 44.19868),
-    LatLng(15.33157, 44.19875),
-    LatLng(15.33117, 44.19878),
-    LatLng(15.33045, 44.19883),
-    LatLng(15.32925, 44.19896),
-    LatLng(15.32858, 44.19901),
-    LatLng(15.32850, 44.19901),
-    LatLng(15.32837, 44.19902),
-    LatLng(15.32816, 44.19905),
-    LatLng(15.32779, 44.19910),
-    LatLng(15.32769, 44.19911),
-    LatLng(15.32754, 44.19911),
-  ];
 }

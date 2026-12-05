@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../../core/constants.dart';
 import '../../../core/models/models.dart';
+import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/trip_details_widget.dart';
 
 /// Interactive Dialog for creating or editing a [LandmarkModel]
@@ -125,35 +126,43 @@ class _LandmarkEditorDialogState extends State<LandmarkEditorDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final TextTheme textTheme = Theme.of(context).textTheme;
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Dialog(
-        insetPadding: const EdgeInsets.all(16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        insetPadding: const EdgeInsets.all(AppSpace.lg),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.card),
+        ),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 680, maxHeight: 700),
           child: Column(
             children: [
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: AppSpace.lg,
+                  vertical: AppSpace.md,
+                ),
                 decoration: BoxDecoration(
-                  color: Colors.orange.withValues(alpha: 0.12),
-                  borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(18)),
+                  color: scheme.secondaryContainer.withValues(alpha: 0.45),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(AppRadius.card),
+                  ),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.place, color: Colors.orange),
-                    const SizedBox(width: 8),
+                    Icon(Icons.place, color: scheme.secondary),
+                    const SizedBox(width: AppSpace.sm),
                     Expanded(
                       child: Text(
                         widget.existing == null
                             ? 'إضافة معلم أو موقف جديد (Landmark)'
                             : 'تعديل المعلم (${widget.existing!.nameAr})',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
+                        style: textTheme.titleMedium?.copyWith(
+                          color: scheme.onSurface,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
                     ),
@@ -166,7 +175,7 @@ class _LandmarkEditorDialogState extends State<LandmarkEditorDialog> {
               ),
               Expanded(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsetsDirectional.all(AppSpace.lg),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -178,7 +187,6 @@ class _LandmarkEditorDialogState extends State<LandmarkEditorDialog> {
                               readOnly: widget.existing != null,
                               decoration: const InputDecoration(
                                 labelText: 'معرف المعلم (landmarkId)',
-                                border: OutlineInputBorder(),
                                 isDense: true,
                               ),
                             ),
@@ -189,7 +197,6 @@ class _LandmarkEditorDialogState extends State<LandmarkEditorDialog> {
                               value: _selectedCityId,
                               decoration: const InputDecoration(
                                 labelText: 'المدينة (cityId)',
-                                border: OutlineInputBorder(),
                                 isDense: true,
                               ),
                               items: widget.cities.map((c) {
@@ -215,7 +222,6 @@ class _LandmarkEditorDialogState extends State<LandmarkEditorDialog> {
                               controller: _nameArCtrl,
                               decoration: const InputDecoration(
                                 labelText: 'الاسم بالعربية (nameAr)',
-                                border: OutlineInputBorder(),
                                 isDense: true,
                               ),
                             ),
@@ -226,7 +232,6 @@ class _LandmarkEditorDialogState extends State<LandmarkEditorDialog> {
                               controller: _nameEnCtrl,
                               decoration: const InputDecoration(
                                 labelText: 'الاسم بالإنجليزية (nameEn)',
-                                border: OutlineInputBorder(),
                                 isDense: true,
                               ),
                             ),
@@ -241,7 +246,6 @@ class _LandmarkEditorDialogState extends State<LandmarkEditorDialog> {
                               value: _selectedCategory,
                               decoration: const InputDecoration(
                                 labelText: 'الفئة (category)',
-                                border: OutlineInputBorder(),
                                 isDense: true,
                               ),
                               items: LandmarkCategory.values.map((cat) {
@@ -252,7 +256,7 @@ class _LandmarkEditorDialogState extends State<LandmarkEditorDialog> {
                                       Icon(
                                         LandmarkCategoryUiHelper.iconFor(cat),
                                         size: 16,
-                                        color: Colors.blueGrey,
+                                        color: scheme.onSurfaceVariant,
                                       ),
                                       const SizedBox(width: 6),
                                       Text(
@@ -276,7 +280,6 @@ class _LandmarkEditorDialogState extends State<LandmarkEditorDialog> {
                               value: _selectedStatus,
                               decoration: const InputDecoration(
                                 labelText: 'الحالة (status)',
-                                border: OutlineInputBorder(),
                                 isDense: true,
                               ),
                               items: const [
@@ -299,16 +302,16 @@ class _LandmarkEditorDialogState extends State<LandmarkEditorDialog> {
                         ],
                       ),
                       const SizedBox(height: 14),
-                      const Text(
+                      Text(
                         'انقر على الخريطة المصغرة لتحديد موقع المعلم بدقة (GeoPoint location):',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
+                        style: textTheme.labelLarge?.copyWith(
+                          color: scheme.onSurface,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       const SizedBox(height: 8),
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(AppRadius.input),
                         child: SizedBox(
                           height: 220,
                           width: double.infinity,
@@ -343,7 +346,6 @@ class _LandmarkEditorDialogState extends State<LandmarkEditorDialog> {
                               keyboardType: TextInputType.number,
                               decoration: const InputDecoration(
                                 labelText: 'خط العرض (Latitude)',
-                                border: OutlineInputBorder(),
                                 isDense: true,
                               ),
                             ),
@@ -355,7 +357,6 @@ class _LandmarkEditorDialogState extends State<LandmarkEditorDialog> {
                               keyboardType: TextInputType.number,
                               decoration: const InputDecoration(
                                 labelText: 'خط الطول (Longitude)',
-                                border: OutlineInputBorder(),
                                 isDense: true,
                               ),
                             ),
@@ -367,8 +368,10 @@ class _LandmarkEditorDialogState extends State<LandmarkEditorDialog> {
                 ),
               ),
               Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: AppSpace.lg,
+                  vertical: AppSpace.md,
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -377,21 +380,14 @@ class _LandmarkEditorDialogState extends State<LandmarkEditorDialog> {
                       child: const Text('إلغاء'),
                     ),
                     const SizedBox(width: 8),
-                    ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.orange[800],
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 12,
-                        ),
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: scheme.secondary,
+                        foregroundColor: scheme.onSecondary,
                       ),
                       onPressed: _submit,
-                      icon: const Icon(Icons.save),
-                      label: const Text(
-                        'حفظ المعلم',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
+                      icon: const Icon(Icons.save_outlined),
+                      label: const Text('حفظ المعلم'),
                     ),
                   ],
                 ),

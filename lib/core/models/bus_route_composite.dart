@@ -39,6 +39,9 @@ class BusRouteComposite {
   String get nameAr => busLine.nameAr;
   String get nameEn => busLine.nameEn;
   String get routeColor => busLine.routeColor;
+  String get passengerCapacity => busLine.passengerCapacity;
+  bool get hasBackDirection =>
+      backDirection != null && backDirection!.encodedPolyline.isNotEmpty;
 
   /// Primary decoded polyline (defaults to GO direction, falls back to BACK).
   List<LatLng> get primaryPolyline {

@@ -115,3 +115,26 @@ class FirestoreTimestampParser {
     return null;
   }
 }
+
+/// Formatting and filtering helpers for bus passenger capacity (`7`, `14`, `24`, `7/14`).
+abstract final class PassengerCapacityFormatter {
+  static String format(String capacity) {
+    final String trimmed = capacity.trim();
+    if (trimmed.isEmpty) return 'غير محدد';
+    final int? numeric = int.tryParse(trimmed);
+    if (numeric != null && numeric >= 3 && numeric <= 10) {
+      return '$trimmed ركاب';
+    }
+    return '$trimmed راكب';
+  }
+
+  static bool matchesFilter(String lineCapacity, String? filterValue) {
+    if (filterValue == null || filterValue.isEmpty) return true;
+    final List<String> parts = lineCapacity
+        .split('/')
+        .map((String e) => e.trim())
+        .where((String e) => e.isNotEmpty)
+        .toList();
+    return parts.contains(filterValue.trim());
+  }
+}

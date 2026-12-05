@@ -3,6 +3,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../models/models.dart';
 import '../repositories/transport_repository.dart';
+import '../utils/arabic_normalizer.dart';
+import '../utils/geo_math.dart';
 import '../widgets/trip_details_widget.dart';
 import 'maps_service.dart';
 
@@ -28,6 +30,8 @@ class BusLine {
   String get nameAr => composite.nameAr;
   String get nameEn => composite.nameEn;
   String get routeColor => composite.routeColor;
+  String get passengerCapacity => composite.passengerCapacity;
+  bool get hasBackDirection => composite.hasBackDirection;
   bool get active => composite.busLine.status == RecordStatus.ACTIVE;
   DateTime get createdAt => composite.busLine.createdAt;
 
@@ -170,14 +174,14 @@ class FirestoreService {
     final List<BusRouteComposite> composites =
         await _repository.getCompositeBusRoutes(cityId: cityId);
 
-    final String normalizedQuery = query.trim().toLowerCase();
+    final String normalizedQuery = ArabicNormalizer.normalize(query);
 
     final List<LandmarkModel> matched = allLandmarks.where((lm) {
       if (lm.status != RecordStatus.ACTIVE) return false;
       if (category != null && lm.category != category) return false;
       if (normalizedQuery.isEmpty) return true;
-      return lm.nameAr.toLowerCase().contains(normalizedQuery) ||
-          lm.nameEn.toLowerCase().contains(normalizedQuery);
+      return ArabicNormalizer.normalize(lm.nameAr).contains(normalizedQuery) ||
+          ArabicNormalizer.normalize(lm.nameEn).contains(normalizedQuery);
     }).toList();
 
     return matched.map((lm) {
@@ -223,28 +227,38 @@ class FirestoreService {
           threshold ?? settings.walkingThreshold.toDouble();
 
       final List<BusLine> allBusLines = await getAllBusLines(cityId: cityId);
-      final List<BusLine> nearbyBusLines = [];
+      final LatLng userLatLng =
+          LatLng(userLocation.latitude, userLocation.longitude);
+      final List<({BusLine line, double distance})> nearbyScored =
+          <({BusLine line, double distance})>[];
 
       for (final BusLine busLine in allBusLines) {
-        final bool isGoNearby = busLine.polylineGo.isNotEmpty &&
-            MapsService.isBusLineNearby(
-              userLocation,
-              busLine.polylineGo,
-              threshold: effectiveThreshold,
-            );
-        final bool isBackNearby = busLine.polylineBack.isNotEmpty &&
-            MapsService.isBusLineNearby(
-              userLocation,
-              busLine.polylineBack,
-              threshold: effectiveThreshold,
-            );
+        final double distGo = busLine.polylineGo.isNotEmpty
+            ? GeoMath.calculateLatLngDistanceToPolyline(
+                userLatLng,
+                busLine.polylineGo,
+              )
+            : double.infinity;
+        final double distBack = busLine.polylineBack.isNotEmpty
+            ? GeoMath.calculateLatLngDistanceToPolyline(
+                userLatLng,
+                busLine.polylineBack,
+              )
+            : double.infinity;
+        final double minDist = distGo < distBack ? distGo : distBack;
 
-        if (isGoNearby || isBackNearby) {
-          nearbyBusLines.add(busLine);
+        if (minDist <= effectiveThreshold) {
+          nearbyScored.add((line: busLine, distance: minDist));
         }
       }
 
-      return nearbyBusLines;
+      nearbyScored.sort((a, b) {
+        final int cmp = a.distance.compareTo(b.distance);
+        if (cmp != 0) return cmp;
+        return a.line.lineId.compareTo(b.line.lineId);
+      });
+
+      return nearbyScored.map((e) => e.line).toList();
     } catch (e) {
       debugPrint('Error fetching nearby bus lines: $e');
       return [];
