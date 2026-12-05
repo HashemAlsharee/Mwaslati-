@@ -1,0 +1,3504 @@
+{
+  "source": {
+    "name": "Trufi Association - Sana'a Offline GTFS (OpenStreetMap Community Mapped)",
+    "repository_url": "https://github.com/trufi-association/trufi-sanaa",
+    "gtfs_url": "https://raw.githubusercontent.com/trufi-association/trufi-sanaa/main/assets/routing/sanaa.gtfs.zip",
+    "license": "Data © OpenStreetMap contributors (ODbL); Repository GPL-3.0",
+    "polyline_format": "Google Encoded Polyline Algorithm (precision 5, 1e5)"
+  },
+  "total_routes": 194,
+  "routes": [
+    {
+      "route_id": "20078905",
+      "bus_number": "7",
+      "route_name": "ارتل ⟵ بيت بوس",
+      "headsign": "بيت بوس",
+      "points_count": 99,
+      "distance_km": 5.29,
+      "start_point": {
+        "lat": 15.241727,
+        "lon": 44.202437
+      },
+      "end_point": {
+        "lat": 15.276741,
+        "lon": 44.219769
+      },
+      "encoded_polyline": "y{_|AghxlG{A[iCm@iDy@aBa@aB[c@Eg@DaBN}@J_ABc@Cg@YWUWQUMo@M}ASq@McAc@{@m@m@eAi@uAg@_BMYQQQGSBSBa@HW?KEQOIOU]Me@Kc@UgAu@oBk@yAMa@s@kAwB}DcE_I_@{@YcAeAuDCGc@sBO{@GeA@wCDaC?e@Dq@Z?@y@M?[?_AAq@?{D?wDA{@@}D?]?}@?yGG]AmEWy@MeC[w@SgD{@eHeB{@U{CeAaE_AcD}@OMg@p@m@h@eAfAmA~@qDtBqAqA{CyBgD{BOSOJ_EdDgIhGiA}AeCwD{AwBmA{Aq@aAgAyAcAoA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20078905"
+    },
+    {
+      "route_id": "20051589",
+      "bus_number": "7",
+      "route_name": "الاربعين (البريد) ⟵ سعوان (محطة ظفار)",
+      "headsign": "سعوان (محطة ظفار)",
+      "points_count": 31,
+      "distance_km": 1.65,
+      "start_point": {
+        "lat": 15.370605,
+        "lon": 44.245233
+      },
+      "end_point": {
+        "lat": 15.378863,
+        "lon": 44.239991
+      },
+      "encoded_polyline": "gay|Aus`mGDYc@Mg@K_@Em@GsA@sDj@mFn@kGp@G?kFBw@?aGAwB?a@?y@F[@I@}A^c@Lg@NyAZQBJVd@dALXhA`EhA|DbApDfArD",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051589"
+    },
+    {
+      "route_id": "20046668",
+      "bus_number": "7",
+      "route_name": "الامجاد ⟵ المشهد",
+      "headsign": "المشهد",
+      "points_count": 62,
+      "distance_km": 4.89,
+      "start_point": {
+        "lat": 15.394698,
+        "lon": 44.21321
+      },
+      "end_point": {
+        "lat": 15.362205,
+        "lon": 44.219081
+      },
+      "encoded_polyline": "{w}|AqkzlGNwJDoABUHUpCmFrAkCb@mAXkArAyFnAqEnAqE\\gA~@iDVs@Xq@vBgDzDlBtH|BrF`CjGfCxBjAjFrDVRlDdCrBxAl@b@fBjArAt@d@VdAb@h@TvCbAfDjA~@VfD^rB?tA@|RBjQh@V@xFNfEBrBB~DDvABrADbET|E`@fAAD{B`AuAP[dAeAHK?[FcCCUAU?E?G@O",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046668"
+    },
+    {
+      "route_id": "20051602",
+      "bus_number": "7",
+      "route_name": "الامجاد ⟵ شعوب",
+      "headsign": "شعوب",
+      "points_count": 57,
+      "distance_km": 4.97,
+      "start_point": {
+        "lat": 15.394698,
+        "lon": 44.21321
+      },
+      "end_point": {
+        "lat": 15.359636,
+        "lon": 44.215028
+      },
+      "encoded_polyline": "{w}|AqkzlGNwJDoABUHUpCmFrAkCb@mAXkArAyFnAqEnAqE\\gA~@iDVs@Xq@vBgDzDlBtH|BrF`CjGfCxBjAjFrDVRlDdCrBxAl@b@fBjArAt@d@VdAb@h@TvCbAfDjA~@VfD^rB?tA@|RBjQh@V@xFNfEBrBB~DDvABrADbET|E`@fAA~ANbBb@rCt@bAXjBp@bAZ`Bl@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051602"
+    },
+    {
+      "route_id": "19954598",
+      "bus_number": "7",
+      "route_name": "التحرير ⟵ الجامعة الجديدة",
+      "headsign": "الجامعة الجديدة",
+      "points_count": 47,
+      "distance_km": 2.45,
+      "start_point": {
+        "lat": 15.354377,
+        "lon": 44.205805
+      },
+      "end_point": {
+        "lat": 15.364824,
+        "lon": 44.189646
+      },
+      "encoded_polyline": "{{u|Ag}xlGmAjAk@zAaGE_D?oDFw@EVe@iHp@Q@g@FIrBGr@Mt@IXMb@Gb@El@Ir@MhAOjAs@dDk@rCGzEAtAEpAEt@G^[lBWbASv@}@pCUn@y@vCYjAc@~AELYhA_@nA_@pA]hAcA|CGLaBbD{@~A{ArCS^",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19954598"
+    },
+    {
+      "route_id": "20022759",
+      "bus_number": "7",
+      "route_name": "التحرير ⟵ باب اليمن",
+      "headsign": "باب اليمن",
+      "points_count": 49,
+      "distance_km": 2.06,
+      "start_point": {
+        "lat": 15.3542,
+        "lon": 44.206372
+      },
+      "end_point": {
+        "lat": 15.348407,
+        "lon": 44.217363
+      },
+      "encoded_polyline": "wzu|Ay`ylGlCVTBl@F^Bn@D~BNl@@p@AdDa@z@ODBFBD?L?TAbA?`D@~@@|AFJSLSUs@uAyEACECECq@wCG_@kAeIM{@]oBaAmHOqAoAsJ[iBBM?MIo@Cg@HSLKXS`FmCh@[`@K`@Gl@CN?",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20022759"
+    },
+    {
+      "route_id": "19986050",
+      "bus_number": "7",
+      "route_name": "التحرير ⟵ جولة الحباري (الحصبة)",
+      "headsign": "جولة الحباري (الحصبة)",
+      "points_count": 68,
+      "distance_km": 3.88,
+      "start_point": {
+        "lat": 15.351626,
+        "lon": 44.206192
+      },
+      "end_point": {
+        "lat": 15.379625,
+        "lon": 44.214197
+      },
+      "encoded_polyline": "uju|Au_ylGo@@k@@cCOwAKG?_@C_D[aAKSAi@G_AC}B?wA?e@Ak@G}FiAsDs@yBc@a@Iq@Mk@O_@KECECE?E?YBUDkE^iBLiGf@kBPG@kBLcH~@sFt@sBVeFh@iGr@_Fh@gFh@a@BqCRiAHi@De@BoBJmCFcGHYcECEACCEEACCC{B[yBUSgA}E{@}Ds@oCYgAi@sB_AsDsAqF[{A]eA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19986050"
+    },
+    {
+      "route_id": "19954695",
+      "bus_number": "7",
+      "route_name": "التحرير ⟵ جولة الرويشان ⟵ المصباحي",
+      "headsign": "المصباحي",
+      "points_count": 65,
+      "distance_km": 4.22,
+      "start_point": {
+        "lat": 15.351579,
+        "lon": 44.205601
+      },
+      "end_point": {
+        "lat": 15.320533,
+        "lon": 44.198772
+      },
+      "encoded_polyline": "kju|A_|xlGFvADpAt@lIz@OBAD?DAnB_@`AUhB[v@On@K|CtE~@nAP`@\\rCj@rEf@dER|AxCu@`@GPAzAOZdAVfAThAJl@Hd@?@BP`@ITC^IrB]tF}@nBg@vCg@j@GpBMvAInCApCDfCF`AB~Lb@zADv@DT?j@GpHQnCM`CKjFSzEShH[V?rAC`CExB@bEJjIVhFDrFLzAF",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19954695"
+    },
+    {
+      "route_id": "19986052",
+      "bus_number": "7",
+      "route_name": "التحرير ⟵ جولة الساعة",
+      "headsign": "جولة الساعة",
+      "points_count": 76,
+      "distance_km": 3.89,
+      "start_point": {
+        "lat": 15.351626,
+        "lon": 44.206192
+      },
+      "end_point": {
+        "lat": 15.383554,
+        "lon": 44.210624
+      },
+      "encoded_polyline": "uju|Au_ylGo@@k@@cCOwAKG?_@C_D[aAKSAi@G_AC}B?wA?e@Ak@G}FiAsDs@yBc@a@Iq@Mk@O_@KECECE?E?YBUDkE^iBLiGf@kBPG@kBLcH~@sFt@sBVeFh@iGr@_Fh@gFh@a@BqCRiAHi@De@BoBJmCFcGHkABk@?Y@gCBoABq@BW?YAYEe@IQGUKSO]]yAsBy@sAsDaGk@w@yBkDIKEY_A{A_@m@i@}@[g@s@aA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19986052"
+    },
+    {
+      "route_id": "20082763",
+      "bus_number": "7",
+      "route_name": "التحرير ⟵ عصر",
+      "headsign": "عصر",
+      "points_count": 73,
+      "distance_km": 5.23,
+      "start_point": {
+        "lat": 15.356667,
+        "lon": 44.206564
+      },
+      "end_point": {
+        "lat": 15.341371,
+        "lon": 44.167109
+      },
+      "encoded_polyline": "ejv|A_bylGl@FP?F@bBA`C?z@B|@JdALlCVTBl@F^Bn@D~BNl@@p@AdDa@z@ODBFBD?L?TAbA?`D@~@@|AFfC~IJLJHBJPl@tAxEfBjGRv@bAnDfAnDTz@z@`D\\~AZrBVfCXrGn@lJb@tIz@xOb@vHh@~JZ`F?DB\\JtBJhBVpDr@xLTpDVdEj@~JPvCv@tMBZz@pOPbCDv@?D?D@R@H@^@FBd@h@~I",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20082763"
+    },
+    {
+      "route_id": "19993320",
+      "bus_number": "7",
+      "route_name": "التحرير ⟵ مازدا",
+      "headsign": "مازدا",
+      "points_count": 108,
+      "distance_km": 4.74,
+      "start_point": {
+        "lat": 15.351626,
+        "lon": 44.206192
+      },
+      "end_point": {
+        "lat": 15.38754,
+        "lon": 44.207466
+      },
+      "encoded_polyline": "uju|Au_ylGo@@k@@cCOwAKG?_@C_D[aAKSAi@G_AC}B?wA?e@Ak@G}FiAsDs@yBc@a@Iq@Mk@O_@KECECE?E?YBUDkE^iBLiGf@kBPG@kBLcH~@sFt@sBVeFh@iGr@_Fh@gFh@a@BqCRiAHi@De@BoBJmCFcGHkABk@?Y@gCBoABIDAB?B?B@BHBnACHlCDzDiCLaBPoDLv@aE\\sC@M@K?GAEAGCEKOKCKAyEFmD?_ACkAD}ABuB@mBB{@BM?gACs@?aD_@CEACACCKAGGSOs@KSIOIIs@q@QSOSKOGMUa@aAaB_@k@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19993320"
+    },
+    {
+      "route_id": "20107545",
+      "bus_number": "7",
+      "route_name": "الثلاثين اللكمة ⟵ بيت بوس",
+      "headsign": "بيت بوس",
+      "points_count": 94,
+      "distance_km": 6.29,
+      "start_point": {
+        "lat": 15.267491,
+        "lon": 44.249309
+      },
+      "end_point": {
+        "lat": 15.277393,
+        "lon": 44.219889
+      },
+      "encoded_polyline": "y|d|AemamGVz@jDhMhCfJzAdGDRbAdEDHJHJv@Hv@Fv@Dv@@rAFrAJpALpAFr@HvCD`B?TBVBVBVDTBZ?ZEZC^D|@AZFf@Hj@NlABf@B|@Dl@J~@Jl@D~ALnEGNRhIAhA?tAShDaA`HYjBoBdMy@~Fc@zCI`@mAxH[hBgA`GgAvCaAhBg@p@m@h@eAfAmA~@qDtBqAqA{CyBgD{BOSOJ_EdDgIhGiA}AeCwD{AwBmA{Aq@aAgAyAcAoAcB`D_B~CeAhBeBhDyAhC|AvBqAhA_BlA{AkAe@YGME]?[rDcHtF{JHMd@e@pAeC",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107545"
+    },
+    {
+      "route_id": "19993323",
+      "bus_number": "7",
+      "route_name": "الثلاثين ⟵ سوق علي محسن",
+      "headsign": "سوق علي محسن",
+      "points_count": 47,
+      "distance_km": 2.98,
+      "start_point": {
+        "lat": 15.396415,
+        "lon": 44.2051
+      },
+      "end_point": {
+        "lat": 15.398952,
+        "lon": 44.178512
+      },
+      "encoded_polyline": "sb~|A{xxlGDdANrD@^PlG@bAAdAC|@OnAYfBi@lCkBlLSvAIzB?nAJ`DNjBZdDXhDJjALhABl@Db@Fr@ZhENnCJdDDtD@XF`HFjAL~BNzB@lAGvBIvBOrBWzBUhAQt@EPu@fC[z@{BzB]v@cC`CwAnA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19993323"
+    },
+    {
+      "route_id": "20080676",
+      "bus_number": "7",
+      "route_name": "الجامعة الجديدة ⟵ مذبح (تكاسي)",
+      "headsign": "مذبح (تكاسي)",
+      "points_count": 73,
+      "distance_km": 1.85,
+      "start_point": {
+        "lat": 15.364853,
+        "lon": 44.189404
+      },
+      "end_point": {
+        "lat": 15.37289,
+        "lon": 44.17868
+      },
+      "encoded_polyline": "i}w|AwvulGSAk@?}BEmCAoCImFE]?MAOAOAMEGCEASEGAG?E?E@E@QHAH?HAJCHETAJAL?L?L@l@?XBtBExAAJK`A]bAe@bAwCxGk@pAmA`CsAlBkEhH{AzB[f@Sd@ENEPEPMf@CZCTAR?T?T?T@TBTD^Pz@Rx@HPHRHPHJFBB?DADCBCBC@E@G",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20080676"
+    },
+    {
+      "route_id": "19980095",
+      "bus_number": "7",
+      "route_name": "الجمنة ⟵ جولة عمران",
+      "headsign": "جولة عمران",
+      "points_count": 36,
+      "distance_km": 2.4,
+      "start_point": {
+        "lat": 15.420889,
+        "lon": 44.213611
+      },
+      "end_point": {
+        "lat": 15.422105,
+        "lon": 44.191713
+      },
+      "encoded_polyline": "q{b}AanzlGDh@HlAVzEZdFLrBHnAN`B@RFdALvA@PHdC@\\?tBEzDAXGtDGlD?NYdBeCtKABiBbIcBtH[tAS`A}@jEObAAp@?h@TdFD~@VjE\\~Cp@bC",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19980095"
+    },
+    {
+      "route_id": "19980029",
+      "bus_number": "7",
+      "route_name": "الجمنة ⟵ جولة مصعب ⟵ صرف",
+      "headsign": "صرف",
+      "points_count": 109,
+      "distance_km": 7.04,
+      "start_point": {
+        "lat": 15.421114,
+        "lon": 44.214488
+      },
+      "end_point": {
+        "lat": 15.437186,
+        "lon": 44.255295
+      },
+      "encoded_polyline": "}|b}AqszlGu@NwALeAF}@FiCTe@P_CVaEf@aJ|@cLpAqCLM?yBAeCUyBa@_AWcIkB{@ScBc@wKuCqGyAyCy@qA]cAWeAUOEs@OsBg@{F}@_NeBWQEECGEIAEAGEc@De@BW?O@QASASCg@i@kICWC[CIEO]iHMyBAsAMmNAaJDW@[@{A?_@?{A?SAs@GkFAkAGeE?wDBmI@{C@sE@wD?iB@yC@aA?iF@cF@wC@oB@qE@mC?Q@[@sCFk@Fk@Nq@La@Nc@BITa@@CV_@nAeBRYLQrC{D\\c@HK`AsAXa@hDsEfBaC~B_DXa@JOlDyE`B}BpCoDn@y@zB}C",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19980029"
+    },
+    {
+      "route_id": "19985806",
+      "bus_number": "7",
+      "route_name": "الجمنة ⟵ شرق الكلية الحربية ⟵ الروضة",
+      "headsign": "شرق الكلية الحربية ⟵ الروضة",
+      "points_count": 75,
+      "distance_km": 3.6,
+      "start_point": {
+        "lat": 15.419252,
+        "lon": 44.214901
+      },
+      "end_point": {
+        "lat": 15.444639,
+        "lon": 44.228197
+      },
+      "encoded_polyline": "iqb}AcvzlGEOCOAUAUAYa@wKk@aMCu@@c@Fa@Pk@JGFMBQCQKMOIG?C?OKy@]c@Mm@E{AKoBEsEUa@CeCY{CU_Dc@uEg@w@IeAKq@Kg@QQ[i@g@e@WgA_@cA[eEcA[IcBYKCo@MME_B[}@Ma@WaAo@}B}AUWo@m@qEqB_@QqBq@mC_AGAa@Io@OiCeAGAc@IuEe@_F{@UE}@Es@?g@EoFeAaB_@kBMaIKaGI",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19985806"
+    },
+    {
+      "route_id": "20078951",
+      "bus_number": "7",
+      "route_name": "الجولة العقارية ارتل ⟵ جولة 48",
+      "headsign": "جولة 48",
+      "points_count": 82,
+      "distance_km": 7.77,
+      "start_point": {
+        "lat": 15.267252,
+        "lon": 44.218103
+      },
+      "end_point": {
+        "lat": 15.248846,
+        "lon": 44.253806
+      },
+      "encoded_polyline": "i{d|Acj{lGXC|DfAtDhAlBf@lBh@~HxBfCp@~@VpAPlBVlEZdA@~FDx@?h@?dF?nG@hF?Z?xL@pEWvBUbMoBp^oGbEs@z@OxB_@`X}C\\IZUF_@BKKcEUcGQmFScFc@sMi@kP[gMIkEO_H?qC@kAA}@?_DY_CaCcLs@oAkAaBaJsHKIkGeFs@k@kFcEeCkCmE}Fa@y@[{@[_AOiAKeAEeA?MC{@AsAHy@H{A@uAAY?CG[Wk@wAyBo@gAqA{AGIkAq@_CeAi@s@aC}Ec@s@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20078951"
+    },
+    {
+      "route_id": "19980041",
+      "bus_number": "7",
+      "route_name": "الحتارش ⟵ صرف ⟵ جولة اية",
+      "headsign": "جولة اية",
+      "points_count": 109,
+      "distance_km": 10.43,
+      "start_point": {
+        "lat": 15.473074,
+        "lon": 44.282361
+      },
+      "end_point": {
+        "lat": 15.397355,
+        "lon": 44.227998
+      },
+      "encoded_polyline": "uam}Aw{gmGvTrT|PtPrKlKjSjSnClCrPnPZ\\vAfBrWpWJJ~BhB~B|AbClAlBr@tBn@jBd@hATpO~C|KvBxDz@bCx@v@`@f@XzDrB|B~@vMfEb@LxDlAxAd@`Bf@dDbAbIhChChAd@RvElCz@h@nElC~BxAvIlFnAv@VNdEhCd@X^VjBhA`UfNjA`AfBlC`AlAn@x@LPdCfBvBbAbCn@zAPvEb@z@HhBV`BXXJVL\\TLFNDVD^Nx@ZpBz@|@^\\N`@TzCzAjAj@dB`AfAt@lAdArAbAh@b@^\\`B|AbG|EfCpB^ZlDxCvBlB~ExDx@|@\\^hAbBvAvBhDhGd@t@`AdB~@xA|@nAbAz@dAp@h@TfAXrC|@bCt@jBt@dDrAv@^LFTJ^Nb@N",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19980041"
+    },
+    {
+      "route_id": "18800489",
+      "bus_number": "7",
+      "route_name": "الحثيلي ⟵ باب اليمن",
+      "headsign": "باب اليمن",
+      "points_count": 86,
+      "distance_km": 9.5,
+      "start_point": {
+        "lat": 15.283425,
+        "lon": 44.270394
+      },
+      "end_point": {
+        "lat": 15.35162,
+        "lon": 44.219516
+      },
+      "encoded_polyline": "k`h|A}pemGm@bAoDnEyBpCe@h@}KdN_KdLaH|GoG~FmHvHiBjBgCpC_@^gJnJuIbJsDzDgKnKoAtAgLpMuA`BcBzAeDhCWRs@`@wCnBQNmCbC_GjFSPyCzBgBpAOL_L`Iu@h@eBtAYRkGhFMJ_IdG}DjDwEvEIJCNcLvLmCtCy@`@eC|@mKxD{C`AoDjB}DrAeFdBeHtBuCz@sEvA_B^IFg@Va@PmC|@sEbBqEbBcA^cAd@eFhBgHzBmHrCgHnCg@RaAb@uAp@UJIBcA^aHvB{@VmHpB{Af@eBd@uAb@}Ar@cBd@yF|A}HpBiAXIB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/18800489"
+    },
+    {
+      "route_id": "20046723",
+      "bus_number": "7",
+      "route_name": "الحثيلي ⟵ دار سلم ⟵ بيت بوس",
+      "headsign": "دار سلم ⟵ بيت بوس",
+      "points_count": 96,
+      "distance_km": 5.62,
+      "start_point": {
+        "lat": 15.283179,
+        "lon": 44.269908
+      },
+      "end_point": {
+        "lat": 15.277879,
+        "lon": 44.219676
+      },
+      "encoded_polyline": "{~g|A}memGZXPRHNDV@NFZDvABf@H`ANzATpAXlA?Rd@jBlA|ErChLNl@VdAz@nDb@fB`ArDv@zCVvADTN|ADhB?r@KtAQbCKvACb@GfBKpCAZIfBMjAAD]xCqAdKC\\Q|AEb@ExBARCv@GpBEpBLvDGp@PdDPpBJjAFlBEJAHAH@F@HBFDFFDJD\\vAFTrA`F|@bDZp@^lBhAnFXtAjAtGN~@bAxFP|@`AjE`ClM|BjLl@hD`@jDT~C@`E@lAAnCOrCKzAQjB[zB[rB}@bCc@rAo@dB_ArBeB|CYd@CN",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046723"
+    },
+    {
+      "route_id": "18800583",
+      "bus_number": "7",
+      "route_name": "الحثيلي ⟵ شميلة",
+      "headsign": "شميلة",
+      "points_count": 51,
+      "distance_km": 5.51,
+      "start_point": {
+        "lat": 15.283425,
+        "lon": 44.270394
+      },
+      "end_point": {
+        "lat": 15.306903,
+        "lon": 44.234494
+      },
+      "encoded_polyline": "k`h|A}pemGm@bAoDnEyBpCe@h@}KdN_KdLaH|GoG~FmHvHiBjBgCpC_@^gJnJuIbJsDzDgKnKoAtAgLpMuA`BcBzAeDhCWRVb@rAvBnAyA`A{@d@|Bd@bC`@dBp@jCh@tBb@jBXfAFZb@dB`@lB{JrDmCbA{NtFMDDRZpDJhAVjE@FXpAv@vCHVTz@d@lB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/18800583"
+    },
+    {
+      "route_id": "20082772",
+      "bus_number": "7",
+      "route_name": "الحثيلي ⟵ ضبوة",
+      "headsign": "ضبوة",
+      "points_count": 30,
+      "distance_km": 3.21,
+      "start_point": {
+        "lat": 15.282388,
+        "lon": 44.270992
+      },
+      "end_point": {
+        "lat": 15.265411,
+        "lon": 44.282245
+      },
+      "encoded_polyline": "}yg|AutemGBExBwDnCuD`@k@|HcKfNuQX_@tAiBdCcDTWrBkCnFiHjGkIxJoM`FwGt@aA|C_Ez@lAd@~@b@z@lE~EDt@lAhFPn@xA|F\\|BJ`ABZ?L",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20082772"
+    },
+    {
+      "route_id": "20107520",
+      "bus_number": "7",
+      "route_name": "الحثيلي ⟵ هيلانة",
+      "headsign": "هيلانة",
+      "points_count": 20,
+      "distance_km": 1.49,
+      "start_point": {
+        "lat": 15.283148,
+        "lon": 44.284906
+      },
+      "end_point": {
+        "lat": 15.283007,
+        "lon": 44.271371
+      },
+      "encoded_polyline": "u~g|AukhmGDn@H|BPjFPtEh@dPNjECbAUvAEHmBlHw@rCMjAIfADjABZPtBx@xDb@`BPz@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107520"
+    },
+    {
+      "route_id": "20083001",
+      "bus_number": "7",
+      "route_name": "الحصبة ⟵ باب اليمن",
+      "headsign": "باب اليمن",
+      "points_count": 245,
+      "distance_km": 5.77,
+      "start_point": {
+        "lat": 15.380959,
+        "lon": 44.213335
+      },
+      "end_point": {
+        "lat": 15.34919,
+        "lon": 44.216174
+      },
+      "encoded_polyline": "_b{|AklzlGvAgA\\Y~@c@bA_@`@vAXdArApFz@~D^|AZ`Bn@nCbAtDVI{@}DxFwAdDo@BEFEJCfA_@LEHKHKJM\\KZIrCo@\\KZKXI^O~CoANGNENCPAN?P@R@NBp@NtA^NDNFNHPJLJJLJLHNFNFPDNBR@P@T@lB@~A@P?RBPDPFPFNJNJLLLNLNLRLRLRL??TJTHRHVF|@RvCp@VDTBV@V?VAPA`@ErAQPCJELEJEJIHGJMHMFKFSDMhA{DFQFQHOHOJOLMJGNINIPGPGPCRCP?R?j@A`BAjBAl@?L?J?L?L?z@BvHN\\@\\?T@p@@T?R?TARAZAvAIPARA\\C^Ab@CVATAV@TDVDTHbAb@l@\\NHVFVBlBLbE\\d@F\\DTDr@Ld@Hb@@\\@n@Al@C\\C^Al@I`@E`@G^K\\Q^]\\c@JQn@y@TUPMZOXI\\EPCPAX?\\@^DZDx@LDDDBD@v@PF@H?\\BbAIVCHEHGl@Cj@?P@h@@d@DXD\\@\\@VAV?B?XEXKZQXURYN]HUTwAFYB[@SPsDBUBMBODMHMHKl@g@JGJGLGr@QbAa@m@U]MoAc@SEIBSMQKkAW}AUaCe@aAYy@]SQMkE",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20083001"
+    },
+    {
+      "route_id": "19954487",
+      "bus_number": "7",
+      "route_name": "الحصبة ⟵ دوار الاربعين",
+      "headsign": "دوار الاربعين",
+      "points_count": 109,
+      "distance_km": 3.9,
+      "start_point": {
+        "lat": 15.380959,
+        "lon": 44.213335
+      },
+      "end_point": {
+        "lat": 15.385013,
+        "lon": 44.242891
+      },
+      "encoded_polyline": "_b{|AklzlGvAgA\\Y~@c@bA_@PEGYi@qCMw@M]Ua@OWq@gAo@mA_@gAEs@FuANuAHMFEHCH?FAL?J?h@TvCbAFUiA_@oAa@o@[EGCGEGAIAGAI?G?I@IXcAJy@D}@CwAWoAi@{@k@{@o@iAsAyBy@qBK]I[m@wDESo@gF]sCNgEJwC@w@?w@Cs@Is@[}DYyD@W@[BOzBUpAO?MCI_@Dm@FcAHu@FWDY{DCMAKAKCIEKEK?M?YAWAWC[EYGYGYAC@K?KAQe@_IE{@OmBSuBQaBIkACm@Cg@WgBw@kFw@mFKo@_@_C{@aG",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19954487"
+    },
+    {
+      "route_id": "19954505",
+      "bus_number": "7",
+      "route_name": "الحصبة ⟵ سعوان",
+      "headsign": "سعوان",
+      "points_count": 83,
+      "distance_km": 3.16,
+      "start_point": {
+        "lat": 15.380959,
+        "lon": 44.213335
+      },
+      "end_point": {
+        "lat": 15.379595,
+        "lon": 44.235104
+      },
+      "encoded_polyline": "_b{|AklzlGvAgA\\Y~@c@bA_@PEGYi@qCMw@M]Ua@OWq@gAo@mA_@gAEs@FuANuAHMFEHCH?FAL?J?h@TvCbAFUiA_@oAa@o@[EGCGEGAIAGAI?G?I@IXcAJy@D}@CwAWoAi@{@k@{@o@iAsAyBy@qBK]I[m@wDESo@gF]sCNgEJwC@w@?w@Cs@Is@[}DYyD@W@[BOzBUpAO?MCIC]pGq@nBOAOEe@[aDn@kAXg@pA{BVe@r@sA}CmB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19954505"
+    },
+    {
+      "route_id": "19953995",
+      "bus_number": "7",
+      "route_name": "الحصبة ⟵ شارع التلفزيون ⟵ جولة عمران ⟵ جدر",
+      "headsign": "جدر",
+      "points_count": 105,
+      "distance_km": 10.41,
+      "start_point": {
+        "lat": 15.380992,
+        "lon": 44.213441
+      },
+      "end_point": {
+        "lat": 15.460928,
+        "lon": 44.165676
+      },
+      "encoded_polyline": "eb{|A_mzlGgAz@KH_CnB}HnGe@\\UREDu@j@eD|BoDxCuB`B{EfEEDIFUP_B|@uAh@sBf@oANkFp@eC\\qH`AaSpC]DgEj@sARwAj@aAj@A@wFfESR{FdEgAj@_AXoE~@gEz@_GjAYFq@NkDv@uDx@gJtCUHwHbCcErAiBl@}@`@aAl@cBjAsKzHQJsN|JyCxB]JoD~BkD`CYRa@NGDKDYJQES?e@F_@VUr@?RORW^STwIhGOXsAx@YReE~CqGhEc@ZYTmCnBoI~F{@l@y@l@oI`GgIzFib@hYoGjEm@`@yLhI{DjC{I|FeExC}IlFKDiAh@sD`AuFbBqDdAiIhCoO|EoKhD}@\\aE`ByCnAeCbA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19953995"
+    },
+    {
+      "route_id": "19954398",
+      "bus_number": "7",
+      "route_name": "الحصبة ⟵ شعوب",
+      "headsign": "شعوب",
+      "points_count": 63,
+      "distance_km": 2.42,
+      "start_point": {
+        "lat": 15.380959,
+        "lon": 44.213335
+      },
+      "end_point": {
+        "lat": 15.359579,
+        "lon": 44.214927
+      },
+      "encoded_polyline": "_b{|AklzlGvAgA\\Y~@c@bA_@PEZEp@Er@CbCGrDKnAEX?XAXCXEbGFrFH|@F`AL|Cb@`Cb@PBT@d@Al@Ed@EJ?H?J?J?TAdAERC~@INAXGREnIm@pBGT?V@T@V@^BTBXBhBJFBF@H@F@H?PBV@fAAtEYpE[bEOnD[pEe@v@EbAE",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19954398"
+    },
+    {
+      "route_id": "19985805",
+      "bus_number": "7",
+      "route_name": "الروضة ⟵ شرق الكلية الحربية ⟵ الجمنة",
+      "headsign": "شرق الكلية الحربية ⟵ الجمنة",
+      "points_count": 69,
+      "distance_km": 3.56,
+      "start_point": {
+        "lat": 15.444641,
+        "lon": 44.228048
+      },
+      "end_point": {
+        "lat": 15.419424,
+        "lon": 44.214802
+      },
+      "encoded_polyline": "_pg}Aih}lGzNFtCH~BRnFdAf@Dr@?|@DTD~Ez@tEd@b@HF@hCdAn@N`@HF@lC~@pBp@^PpEpBn@l@TV|B|A`An@`@V|@L~AZLDn@LJBbBXZHdEbAbAZfA^d@Vh@f@PZf@Pp@JdAJv@HtEf@~Cb@zCTdCX`@BrETlBVzAHZB\\LXLPTNX?PDNDjAXlGR|E@TDj@b@vK@\\?\\AVCRAN",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19985805"
+    },
+    {
+      "route_id": "20023009",
+      "bus_number": "7",
+      "route_name": "الرويشان ⟵ حده المدينة",
+      "headsign": "حده المدينة",
+      "points_count": 64,
+      "distance_km": 4.02,
+      "start_point": {
+        "lat": 15.320533,
+        "lon": 44.198772
+      },
+      "end_point": {
+        "lat": 15.29729,
+        "lon": 44.19389
+      },
+      "encoded_polyline": "iho|AiqwlGL@L@ZHRBTAb@GPEZChA?tAEvA?`AA~@@h@@|@N|@R^LjBv@nAn@fAj@v@f@`C|A~ExDvF`FJTbG`FdAxIaAnDOr@kA~BiAfBuApBe@t@NLh@w@rCuEt@mAh@uAjCsJFSJQJMLKvCkCrBoBpDqDlBsBlDiEf@ZfCx@xEzAhExAzDpAlHbCPDhA\\|Ez@rAPv@Nt@Dh@@lBBVC",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20023009"
+    },
+    {
+      "route_id": "20022987",
+      "bus_number": "7",
+      "route_name": "الرويشان ⟵ حده ⟵ عصر",
+      "headsign": "حده ⟵ عصر",
+      "points_count": 43,
+      "distance_km": 4.15,
+      "start_point": {
+        "lat": 15.335108,
+        "lon": 44.198591
+      },
+      "end_point": {
+        "lat": 15.341669,
+        "lon": 44.169749
+      },
+      "encoded_polyline": "mcr|AepwlGgAGwBM{FK_DIgCCsCEoC@kEVi@HyCd@qBh@mANcDh@kDl@a@D?@BPHf@\\xD@HXzEH?n@lJb@tIz@xOb@vHh@~JZ`F?DB\\JtBJhBVpDr@xLTpDVdEj@~JPvCv@tMBZz@pOPbC",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20022987"
+    },
+    {
+      "route_id": "20078842",
+      "bus_number": "7",
+      "route_name": "الستين ⟵ السنينة شارع 24",
+      "headsign": "السنينة شارع 24",
+      "points_count": 47,
+      "distance_km": 2.2,
+      "start_point": {
+        "lat": 15.359044,
+        "lon": 44.173953
+      },
+      "end_point": {
+        "lat": 15.352758,
+        "lon": 44.160626
+      },
+      "encoded_polyline": "_yv|AevrlGlAOpAGzDWzAGjIc@hF]RDJHNRFNBPBV?XIXQ`@QXkBhEsB|EkAtC{@~BEd@A`@@|@@f@Bd@FXFVHVpBzEv@~Br@dBvAhDp@nBJTDPFLVp@Lh@BHFb@@HJt@D\\b@`E~@pJHH",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20078842"
+    },
+    {
+      "route_id": "20078841",
+      "bus_number": "7",
+      "route_name": "السنينة شارع 24 ⟵ الستين",
+      "headsign": "الستين",
+      "points_count": 61,
+      "distance_km": 2.63,
+      "start_point": {
+        "lat": 15.352758,
+        "lon": 44.160626
+      },
+      "end_point": {
+        "lat": 15.359044,
+        "lon": 44.173953
+      },
+      "encoded_polyline": "wqu|A}bplGBKO_BIw@]kDGo@Iy@MiAKaAEUAIIi@Ei@ACE_@Ok@KUQc@GQGMKYOa@q@gBu@mBw@iBk@{AIU_@gA{@qBO]M[ISIYCUC]Ai@?q@Bw@DYb@kA`@eAj@uAr@gBv@gBn@wAv@kBVi@Vi@MGQXkBhEsB|EkAtC{@~BaDBsENk@}BsBqIi@wBe@aBq@{B",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20078841"
+    },
+    {
+      "route_id": "20107685",
+      "bus_number": "7",
+      "route_name": "الصباحة ⟵ العشاش",
+      "headsign": "العشاش",
+      "points_count": 138,
+      "distance_km": 7.51,
+      "start_point": {
+        "lat": 15.338091,
+        "lon": 44.119981
+      },
+      "end_point": {
+        "lat": 15.30129,
+        "lon": 44.160372
+      },
+      "encoded_polyline": "avr|A{dhlGTCVEh@O`@O`Bi@PGxAa@`A[zAk@zC_AhCi@xBg@b@IbF}@pBm@pBs@`F{Bj@Qr@U`@I`AW`A_@hAi@zFoCnGaDjJcFjJaExAi@vH}AjEiAt@Uv@c@TUBAn@o@p@}@Xi@Nk@Nk@Ho@Fm@Bk@BkC@a@JuFLcB`@uAn@yAv@kATYTQjAs@nAm@tUoMZQZUb@]NOTYZm@fAmCp@sAdA}At@o@r@e@nAa@`@O\\OVULOJQJa@Dq@MkHYyFJ{HSoEYqIIiGDs@Xi@XO`@E^HtD~B\\ZXf@Vd@N\\RZf@f@VJ\\Lp@D`@@NC^Gd@I^O`@WXYPUNWN[FWDU@C@W?}BAgDG_@IOOYOOOOSIgIiBeBm@gAa@QOKQM[CW?WD_@Pc@~@iBxBaExAcCz@iAhAeAhA_AlKyFpC}BrFwE`Au@Q_@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107685"
+    },
+    {
+      "route_id": "20051616",
+      "bus_number": "7",
+      "route_name": "الصباحة ⟵ عصر",
+      "headsign": "عصر",
+      "points_count": 153,
+      "distance_km": 6.52,
+      "start_point": {
+        "lat": 15.339224,
+        "lon": 44.114609
+      },
+      "end_point": {
+        "lat": 15.340159,
+        "lon": 44.159782
+      },
+      "encoded_polyline": "c}r|AicglGFwBNoBpDeTDWH_AFkAB_@D{@NaGHyBJuBH_HFaEG{@Ga@CUESMi@c@qAsAaEuAuCaBiCeEyDeAqAc@y@Wg@So@Q{@MaAg@mF[oCq@aGOqAQqBA[@[@YD[FWJYJWLUp@eAJSHUJ[FYD[rAkMb@gBh@aBvCgFdBaDtAcAdCmAzCoBnB{A~@uAt@gCd@mC@YGWSUSCQ@IBIDIDGFSb@Uj@KROP[X_@VsBrAo@^s@Nc@Aa@UOOKQEOCQCY@M@KHs@v@oCPYNc@Ts@Do@Iw@OiCDa@LUNM^Mh@Q`Ce@b@OTUN]D[Ea@c@kA]_AaB{B_AqAy@[wBS}@E_@QSUGOKo@Gi@Iq@_@iDGcA@u@Dg@Jq@X_BDu@Ai@Ww@}CwCUMQGSE[A]Bm@\\}BrAWHU@a@OMOIWBe@P[POdFeCbBeAdAk@h@{@Da@Ce@Ie@Yq@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051616"
+    },
+    {
+      "route_id": "19961478",
+      "bus_number": "7",
+      "route_name": "العرة ⟵ جدر",
+      "headsign": "جدر",
+      "points_count": 60,
+      "distance_km": 6.95,
+      "start_point": {
+        "lat": 15.500908,
+        "lon": 44.178062
+      },
+      "end_point": {
+        "lat": 15.460892,
+        "lon": 44.165559
+      },
+      "encoded_polyline": "uor}A{oslGr@z@jCdHN`@rCjIJZrClMJ^Vd@PJp@Vp@ZxRtNjOjIp@h@^j@PXrFpJLTn@t@n@f@p@^xD`BfGnCjC`AnBv@`Ad@bB`Ar@f@rGrGt@`AtKhVR`@FT@V@TCVCTeIfEcGlDuDrCRXvDuC~FkDhHeDZOlCiAjD{A~@_@pJ_E|KiF|BaAxEuBn\\mN|EuBjR_IpCkAzAo@`Aa@xJeE",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19961478"
+    },
+    {
+      "route_id": "20107686",
+      "bus_number": "7",
+      "route_name": "العشاش ⟵ الصباحة",
+      "headsign": "الصباحة",
+      "points_count": 123,
+      "distance_km": 7.48,
+      "start_point": {
+        "lat": 15.30129,
+        "lon": 44.160372
+      },
+      "end_point": {
+        "lat": 15.338072,
+        "lon": 44.120141
+      },
+      "encoded_polyline": "apk|AiaplGuCbC_DpCA?{CzByKlGmC~BiAzA_AdB}BrEkAxBI\\Ef@D`@FVFPNVb@Zx@Z~Bt@dH`BZRZTRd@Hf@?`CE`CCZGXIXOXQRURUTm@Ra@Fc@Dk@AYC[K_@Y_@a@u@uAQ_@UYeEeCe@Om@?YHa@d@Uh@Ep@J`HRhIPfEEbI\\vFHtGEp@Mh@QTSPg@Pc@Lc@Li@Xc@Zy@t@kA|As@bBk@zAWp@e@l@QPCBw@h@k@ZmUnMyCdB]ZUXw@lA]l@Uf@Sp@Mj@Kn@En@EbBI~DAz@?fACl@Gp@WrAi@lAm@v@cAdA{At@sEhA{H|A{Aj@iJbEmJbF{GbDsCtAmFzB}Af@}A`@iCdAgEhBoBj@cGjAyBb@qEdAqA`@yAh@wFpB]JQFIBe@Lk@H",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107686"
+    },
+    {
+      "route_id": "20107642",
+      "bus_number": "7",
+      "route_name": "العشاش ⟵ حده",
+      "headsign": "حده",
+      "points_count": 50,
+      "distance_km": 1.95,
+      "start_point": {
+        "lat": 15.30129,
+        "lon": 44.160372
+      },
+      "end_point": {
+        "lat": 15.297446,
+        "lon": 44.175205
+      },
+      "encoded_polyline": "apk|AiaplGP^~AiA`E_Cd@_@`@c@\\o@~BoFhAeClAaCtAmB\\g@Xg@jAuBfAoC|@aCHUJ[NWNS^c@bBwBV_@DKBKDOm@MGCGEECEGCE]q@GSQ}Ag@oDGg@a@aDEYGWOg@EIa@cAc@cASw@Om@IUsAqEg@cBGS",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107642"
+    },
+    {
+      "route_id": "20051402",
+      "bus_number": "7",
+      "route_name": "العشة ⟵ سعوان",
+      "headsign": "سعوان",
+      "points_count": 78,
+      "distance_km": 3.54,
+      "start_point": {
+        "lat": 15.389134,
+        "lon": 44.263935
+      },
+      "end_point": {
+        "lat": 15.379595,
+        "lon": 44.235104
+      },
+      "encoded_polyline": "au||AshdmGDPFrBG~AGbAKdBWnFKn@Uj@}@tAWz@AVFV\\j@vAxAhA`A|A`BdBpBrAjBNRtAnBnAjCb@v@f@|@JPDFr@jAPh@HXt@tDf@dB`CzDXv@DHRb@t@zAl@fA~@bBDH`@|@Zz@f@~Ab@zAtAvEr@~A`CrDbCzD\\z@JVJVd@dALXhA`EhA|DbApDfArD?J?JAHAJCJEHEHGFGHa@HBJH|ADnCDbE@bA?F@x@a@r@s@pA}@vAMVt@l@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051402"
+    },
+    {
+      "route_id": "19961524",
+      "bus_number": "7",
+      "route_name": "العميري ⟵ جدر",
+      "headsign": "جدر",
+      "points_count": 76,
+      "distance_km": 4.5,
+      "start_point": {
+        "lat": 15.489518,
+        "lon": 44.185854
+      },
+      "end_point": {
+        "lat": 15.460892,
+        "lon": 44.165559
+      },
+      "encoded_polyline": "ohp}Aq`ulGlC`BnEhBtAb@|@|B^Z|@rAb@dB^xA`BfBNPDDr@pAdA|@h@hAZp@pCtERh@bAdC~@dC`AjCf@lAPPNFRBRCl@OFAb@BlBx@\\Nl@Vh@RpBbCn@x@hC~C~@bAvAdBv@v@tCfDJJlApAdAhAj@f@FDb@Xd@Jf@@jBQPAT@NDLJp@x@bArA^t@n@tAx@dBfI|PP^`@x@f@`ATZh@r@z@h@tChBhIrFjBbAf@`@r@rALXjR_IpCkAzAo@`Aa@xJeE",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19961524"
+    },
+    {
+      "route_id": "19978787",
+      "bus_number": "7",
+      "route_name": "القرية (قرية القابل) ⟵ جدر",
+      "headsign": "جدر",
+      "points_count": 65,
+      "distance_km": 4.89,
+      "start_point": {
+        "lat": 15.447449,
+        "lon": 44.127036
+      },
+      "end_point": {
+        "lat": 15.460892,
+        "lon": 44.165559
+      },
+      "encoded_polyline": "qah}A_qilG{@eAmAy@OGYG_BKw@E_@OGQASHq@Ns@Vw@?{@I_Aa@kJMgC_@mCI_@uAaC{CeEyBaCMMwAqCoB_Dm@kAo@qAwAaDKUiAaCQc@Wq@kAoFaAiDyDuJm@{DwCmJYm@aFyGmBaCaA}@o@m@eEoDk@e@aAy@wA}AqCgEiAiBs@{ASuAIe@MsBG_CK_GQcKCwAUgJEy@MkDYmNNcAJULWZ_@xJeE",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19978787"
+    },
+    {
+      "route_id": "20107690",
+      "bus_number": "7",
+      "route_name": "القرية ⟵ حده",
+      "headsign": "حده",
+      "points_count": 53,
+      "distance_km": 1.54,
+      "start_point": {
+        "lat": 15.293307,
+        "lon": 44.163272
+      },
+      "end_point": {
+        "lat": 15.297446,
+        "lon": 44.175205
+      },
+      "encoded_polyline": "e~i|AmsplG{@i@gBs@eA_@y@i@m@u@We@Og@BYL]h@o@b@m@d@kAt@}AJgADqBHeCC[Ke@[i@g@_@GCGCIEKEICIAKCKCm@MGCGEECEGCE]q@GSQ}Ag@oDGg@a@aDEYGWOg@EIa@cAc@cASw@Om@IUsAqEg@cBGS",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107690"
+    },
+    {
+      "route_id": "19993321",
+      "bus_number": "7",
+      "route_name": "القيادة ⟵ مازدا ⟵ التلفزيون ⟵ جولة عمران ⟵ جدر",
+      "headsign": "مازدا ⟵ التلفزيون ⟵ جولة عمران ⟵ جدر",
+      "points_count": 157,
+      "distance_km": 11.84,
+      "start_point": {
+        "lat": 15.37721,
+        "lon": 44.205123
+      },
+      "end_point": {
+        "lat": 15.460928,
+        "lon": 44.165676
+      },
+      "encoded_polyline": "qjz|A_yxlGk@?Y@gCBoABIDAB?B?B@BHBnACHlCDzDiCLaBPoDLv@aE\\sC@M@K?GAEAGCEKOKCKAyEFmD?_ACkAD}ABuB@mBB{@BM?gACs@?aD_@CEACACCKAGGSOs@KSIOIIs@q@QSOSKOGMUa@aAaB_@k@OWhA}@~AwArDyCO_@uB`B{EfEEDIFUP_B|@uAh@sBf@oANkFp@eC\\qH`AaSpC]DgEj@sARwAj@aAj@A@wFfESR{FdEgAj@_AXoE~@gEz@_GjAYFq@NkDv@uDx@gJtCUHwHbCcErAiBl@}@`@aAl@cBjAsKzHQJsN|JyCxB]JoD~BkD`CYRa@NGDKDYJQES?e@F_@VUr@?RORW^STwIhGOXsAx@YReE~CqGhEc@ZYTmCnBoI~F{@l@y@l@oI`GgIzFib@hYoGjEm@`@yLhI{DjC{I|FeExC}IlFKDiAh@sD`AuFbBqDdAiIhCoO|EoKhD}@\\aE`ByCnAeCbA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19993321"
+    },
+    {
+      "route_id": "20107602",
+      "bus_number": "7",
+      "route_name": "الكهرباء الفروسية ⟵ جولة 48",
+      "headsign": "جولة 48",
+      "points_count": 36,
+      "distance_km": 1.89,
+      "start_point": {
+        "lat": 15.245861,
+        "lon": 44.270006
+      },
+      "end_point": {
+        "lat": 15.246286,
+        "lon": 44.25455
+      },
+      "encoded_polyline": "su`|AqnemGAJh@~@x@pAjM`SHLb@p@Zl@PZN`AAvAM|@m@pBc@jAo@~AaAvAe@h@qAxAe@h@g@t@e@pAe@`A}@lBm@|AK`@CJIZ_@rBQ~@SzAKtACtE@`BG|@]lBIbA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107602"
+    },
+    {
+      "route_id": "19978827",
+      "bus_number": "7",
+      "route_name": "المجمع الطبي ⟵ جدر",
+      "headsign": "جدر",
+      "points_count": 40,
+      "distance_km": 1.91,
+      "start_point": {
+        "lat": 15.463297,
+        "lon": 44.176546
+      },
+      "end_point": {
+        "lat": 15.460892,
+        "lon": 44.165559
+      },
+      "encoded_polyline": "sdk}AmfslGQnAInBJJBlDEPIBOBFjABnBFrBBv@@n@B|@FlFAhBGl@CT@n@LhBBRJj@n@hBNlABL@fD@xASzA_@bAQl@CrA?`AJt@F^oF~BHVpCkAzAo@`Aa@xJeE",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19978827"
+    },
+    {
+      "route_id": "20148400",
+      "bus_number": "7",
+      "route_name": "المدينة الجوية ⟵ شارع الثلاثين",
+      "headsign": "شارع الثلاثين",
+      "points_count": 60,
+      "distance_km": 2.98,
+      "start_point": {
+        "lat": 15.411405,
+        "lon": 44.170422
+      },
+      "end_point": {
+        "lat": 15.396398,
+        "lon": 44.173683
+      },
+      "encoded_polyline": "i`a}Ac`rlG`AiARa@ZUPOj@YTKJGPILMnCz@bATfAl@HPXTz@ZdA\\|Bh@`CnA`@PpAh@g@hCg@~@OX{@p@gAjAy@|@u@t@c@b@IZKj@ZH`@Jt@PbAXbAV`B`@RD~@XTHd@w@R]|ErI|CkDhD_DlAiAPE\\a@jDoD~CuCPQr@w@nAwAdCqCd@k@dCqCbCeEhEoHh@y@QK",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20148400"
+    },
+    {
+      "route_id": "20046676",
+      "bus_number": "7",
+      "route_name": "المشهد شارع مارب ⟵ جولة اية",
+      "headsign": "جولة اية",
+      "points_count": 72,
+      "distance_km": 4.47,
+      "start_point": {
+        "lat": 15.362205,
+        "lon": 44.219081
+      },
+      "end_point": {
+        "lat": 15.397313,
+        "lon": 44.22817
+      },
+      "encoded_polyline": "wlw|Agp{lGAN?F?D@TBTGbC?ZIJeAdAQZaAtAEzBaE_@aBOWCcGYqBEaDIeDCgD?gFSWCgBEi@A{LY{LAgGAuBEkBQwAYKCeEsAiA_@oAa@o@[i@WUKk@[eAq@gBiAw@k@yCwB{AgAcAu@eFgDuBkA}Ao@iAg@oGuCyAo@oDeAgA]yA_@_Ai@eAm@[SQIkJoEkEsBKEcCcA_MgF}@e@WQMUGMIKOCM?ODIH",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046676"
+    },
+    {
+      "route_id": "20046669",
+      "bus_number": "7",
+      "route_name": "المشهد ⟵ الامجاد",
+      "headsign": "الامجاد",
+      "points_count": 74,
+      "distance_km": 4.93,
+      "start_point": {
+        "lat": 15.362205,
+        "lon": 44.219081
+      },
+      "end_point": {
+        "lat": 15.394857,
+        "lon": 44.213215
+      },
+      "encoded_polyline": "wlw|Agp{lGAN?F?D@TBTGbC?ZIJeAdAQZaAtAEzBaE_@aBOWCcGYqBEaDIeDCgD?gFSWCgBEi@A{LY{LAgGAuBEkBQwAYKCeEsAiA_@oAa@o@[i@WUKk@[eAq@gBiAw@k@yCwB{AgAcAu@eFgDuBkA}Ao@iAg@oGuCyAo@oDeAgA]yA_@_Ai@eAm@[SS^qB|C]r@Qj@a@~A}@hDiAtEoApEwAfF}@xCe@~@]r@gDlGGTEXItASvJ",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046669"
+    },
+    {
+      "route_id": "20078753",
+      "bus_number": "7",
+      "route_name": "المشهد ⟵ باب اليمن",
+      "headsign": "باب اليمن",
+      "points_count": 44,
+      "distance_km": 1.54,
+      "start_point": {
+        "lat": 15.362205,
+        "lon": 44.219081
+      },
+      "end_point": {
+        "lat": 15.351611,
+        "lon": 44.219385
+      },
+      "encoded_polyline": "wlw|Agp{lG?BBBDBD@H?|@OFCDE@G^WpAaAVOrD}AzAs@r@]bCgAnD}Aj@[ZUhAs@d@_@p@i@zAeAh@SpEeA|@MdBJnA\\ZLzAbAn@h@n@l@PVFJT\\P^JZbApEp@vCF\\@J?F?D",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20078753"
+    },
+    {
+      "route_id": "20046784",
+      "bus_number": "7",
+      "route_name": "المصباحي ⟵ (جولة تعز) جولة جسر العمري",
+      "headsign": "(جولة تعز) جولة جسر العمري",
+      "points_count": 72,
+      "distance_km": 4.42,
+      "start_point": {
+        "lat": 15.320541,
+        "lon": 44.19888
+      },
+      "end_point": {
+        "lat": 15.338089,
+        "lon": 44.224697
+      },
+      "encoded_polyline": "kho|A_rwlGQ?W?m@?_CEsBIiEI{JUwDIuBEaCDwA@W?sFVoG\\mELmDN_CHyGNYIIGGGGIEICQDaIHeF?aCDoAI_J?WKqFCc@Ci@ASAUGwAOyBCi@OsCGsAOiCMqCK_BKeBUyC]sFSkDUsCEs@KuB_@eGWiD?MOyBKmBYuEUqDAOEq@AQCUEKEKGKi@oAi@yAmAeDoBaGCAGBAB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046784"
+    },
+    {
+      "route_id": "19954694",
+      "bus_number": "7",
+      "route_name": "المصباحي ⟵ الرويشان ⟵ التحرير",
+      "headsign": "التحرير",
+      "points_count": 67,
+      "distance_km": 4.12,
+      "start_point": {
+        "lat": 15.320541,
+        "lon": 44.19888
+      },
+      "end_point": {
+        "lat": 15.351626,
+        "lon": 44.206192
+      },
+      "encoded_polyline": "kho|A_rwlGQ?W?m@?_CEsBIiEI{JUwDIuBEaCDwA@W?sFVoG\\mELmDN_CHyGNcAFUA{@AgAGwBM{FK_DIgCCsCEoC@kEVi@HyCd@qBh@mANcDh@kDl@Ii@Ku@Qw@{@aDY}@}@{CiAcEk@iBGAWcAw@iCq@_Cw@mC@Q?KiBoGSs@GWOi@k@Co@EoAAaCCoA@mAFE@CBAD}@HmBRs@H",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19954694"
+    },
+    {
+      "route_id": "20080675",
+      "bus_number": "7",
+      "route_name": "المصباحي ⟵ الرويشان ⟵ باب اليمن",
+      "headsign": "الرويشان ⟵ باب اليمن",
+      "points_count": 86,
+      "distance_km": 5.42,
+      "start_point": {
+        "lat": 15.320541,
+        "lon": 44.19888
+      },
+      "end_point": {
+        "lat": 15.349594,
+        "lon": 44.220125
+      },
+      "encoded_polyline": "kho|A_rwlGQ?W?m@?_CEsBIiEI{JUwDIuBEaCDwA@W?sFVoG\\mELmDN_CHyGNcAFUA{@AgAGwBM{FK_DIgCCsCEoC@kEVi@HyCd@qBh@mANcDh@kDl@Ii@Ku@Qw@{@aDY}@}@{CiAcEk@iBGAWcAw@iCq@_Cw@mCMc@{@}C}@eD_@qA}AkFGWq@wCG_@kAeIM{@]oBaAmHOqAoAsJ[iBBM?MIo@Cg@HSLKXS`FmCh@[`@K`@Gl@CN?GUQi@e@y@MW}@}BEQo@yC[qAMY",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20080675"
+    },
+    {
+      "route_id": "20022760",
+      "bus_number": "7",
+      "route_name": "باب اليمن ⟵ التحرير",
+      "headsign": "التحرير",
+      "points_count": 51,
+      "distance_km": 2.02,
+      "start_point": {
+        "lat": 15.348533,
+        "lon": 44.217452
+      },
+      "end_point": {
+        "lat": 15.354187,
+        "lon": 44.206472
+      },
+      "encoded_polyline": "iwt|Aaf{lGg@B]Fi@No@\\{ElCc@Ve@\\SPEDEH@JTZJRRdAXpAtAnLVxBlApHHz@Fb@lAdHF\\VdA@DVdAEL@HBJjAbECFGJEFKHoAAaCCoA@mAFE@CBAD}@HmBRs@Ho@@k@@cCOwAKG?_@C_D[",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20022760"
+    },
+    {
+      "route_id": "18800658",
+      "bus_number": "7",
+      "route_name": "باب اليمن ⟵ الحثيلي",
+      "headsign": "الحثيلي",
+      "points_count": 109,
+      "distance_km": 9.52,
+      "start_point": {
+        "lat": 15.351611,
+        "lon": 44.219385
+      },
+      "end_point": {
+        "lat": 15.283179,
+        "lon": 44.269908
+      },
+      "encoded_polyline": "qju|Aer{lGHCnA[~Bk@xDeAfJ_C`Bk@rGuBdMsDtAc@xDsALIdCkA`Ac@dHwCjHsCdH{BfFiBhA_@PGjDqArBu@nAc@|CiAvAe@ZGd@CFBH@LCHIDKLMNQRM`FuAd@O`FyAnDgA`FcBnAc@lC}@pCuA|CgAzFqBxCiAdC_Aj@[vAwAVYlMyMLFR?\\MBSX{@~D{DdG_FjEmDLKhMyJnFiEnDaCNMfBwAjDeCjB}AfA_ARUjAkAz@}@^WdCoBnBmAJGjDyCfCsBvB}BtCkDvEoFlCoCtG_HjGwGnH_IHKrJyJpBwBFGTY\\_@z@}@z@}@`D}C|D}Dz@{@xBqBdHaHlBmBvBiClCiDjCaDrBgCbFgGzAiBjCgDRQTM\\G`@I",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/18800658"
+    },
+    {
+      "route_id": "20133982",
+      "bus_number": "7",
+      "route_name": "باب اليمن ⟵ الحصبة",
+      "headsign": "الحصبة",
+      "points_count": 247,
+      "distance_km": 5.5,
+      "start_point": {
+        "lat": 15.34919,
+        "lon": 44.216174
+      },
+      "end_point": {
+        "lat": 15.380992,
+        "lon": 44.213441
+      },
+      "encoded_polyline": "m{t|Aa~zlGLjERPx@\\`AX`Cd@|ATjAVPJRLFPDDJDnAf@BBDB@F@DANs@PMFKFKFm@f@IJILELCNCLCTQrDARCZGXUvAITO\\SXYT[PYJYDC?W?W@]A]AYEe@Ei@AQAk@?m@BMCEAM@S?kAFQ?{@MEAE@E?G@y@M[E_@E]AY?Q@QB]DYH[NQLUTo@x@KP]b@_@\\]P_@Ja@Fa@Dm@H_@@]Bm@Bo@@]Ac@Ae@Is@MUE]Ee@GcE]mBMWCWGOIm@]cAc@UIWEUEWAU@W@c@B_@@]BS@Q@wAH[@S@U@S?U?q@AUA]?]AwHO{@CM?M?K?M?m@?kB@aB@k@@S?Q?SBQBQFQFOHOHKFMLKNININGPGPiAzDELGRGJILKLIFKHKDMDKDQBsAPa@DQ@W@W?WAUCWEwCq@}@SWGSIUIUK??SMSMSMOMOMMMKMKOGOGQEQCQ?SAQA_BAmBAUAQCSEOGQGOIOKMKMMKQKOIOGOEuA_@q@OOCSAQAO?Q@OBODOF_DnA_@NYH[J]JsCn@[H]JKLIJIJMDgA^KBGDCDeDn@yFvAs@oCYgAi@sB_AsDsAqF[{A]eAGYWFoAd@o@^i@b@gA~@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20133982"
+    },
+    {
+      "route_id": "20079047",
+      "bus_number": "7",
+      "route_name": "باب اليمن ⟵ الكميم ريماس",
+      "headsign": "الكميم ريماس",
+      "points_count": 74,
+      "distance_km": 3.85,
+      "start_point": {
+        "lat": 15.34919,
+        "lon": 44.216174
+      },
+      "end_point": {
+        "lat": 15.327827,
+        "lon": 44.199159
+      },
+      "encoded_polyline": "m{t|Aa~zlGLjERPx@\\`AX`Cd@|ATjAVPJRLHHNF|@^~@d@|Ax@j@Zf@^RPb@Vt@t@bAt@~DxClB`A\\H|@h@x@\\h@`@bBf@~@\\vAZnARzD~@AlBFbA@|BbEErA?h@?~AClCApFAJ|A@p@AJ?J@J@HP~BLtA@b@Bh@Bb@DjC@~A?VF`D@rA@jBEpAA|BIvHCdDEvAAz@AXT?j@GpHQnCM`CKjFSzEShH[AU",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20079047"
+    },
+    {
+      "route_id": "20078754",
+      "bus_number": "7",
+      "route_name": "باب اليمن ⟵ المشهد",
+      "headsign": "المشهد",
+      "points_count": 41,
+      "distance_km": 1.56,
+      "start_point": {
+        "lat": 15.351563,
+        "lon": 44.219406
+      },
+      "end_point": {
+        "lat": 15.362205,
+        "lon": 44.219081
+      },
+      "encoded_polyline": "gju|Air{lG@I?ECIG]i@cCiAmFUk@[k@GMSUgB{AuAeAYOuA]kBQk@D{FxAs@^cAt@q@h@mBtAYRk@^oDvAGBwB`Aw@d@{An@wD~AiCjAWFMBYDQBGDCDAFAF@H@B",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20078754"
+    },
+    {
+      "route_id": "20022921",
+      "bus_number": "7",
+      "route_name": "باب اليمن ⟵ شارع 45",
+      "headsign": "شارع 45",
+      "points_count": 40,
+      "distance_km": 2.79,
+      "start_point": {
+        "lat": 15.351611,
+        "lon": 44.219385
+      },
+      "end_point": {
+        "lat": 15.329872,
+        "lon": 44.224996
+      },
+      "encoded_polyline": "qju|Aer{lGHCnA[~Bk@xDeAfJ_C`Bk@rGuBdMsDtAc@xDsALIdCkA`Ac@dHwCjHsCdH{BfFiBhA_@PGjDqArBu@nAc@|CiAvAe@ZGd@CFBH@RTRRbAzAL`@^l@DF@Dh@t@bA|A`@t@t@dD",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20022921"
+    },
+    {
+      "route_id": "19961501",
+      "bus_number": "7",
+      "route_name": "باب اليمن ⟵ عصر (صغير)",
+      "headsign": "عصر",
+      "points_count": 74,
+      "distance_km": 5.73,
+      "start_point": {
+        "lat": 15.349594,
+        "lon": 44.220125
+      },
+      "end_point": {
+        "lat": 15.341669,
+        "lon": 44.169749
+      },
+      "encoded_polyline": "}}t|Awv{lG@\\\\rAXvAR~@J\\x@tBLZ^z@P^g@B]Fi@No@\\{ElCc@Ve@\\SPEDEH@JTZJRRdAXpAtAnLVxBlApHHz@Fb@lAdHF\\VdA@DVdAHZ~AhF\\pAbAfDv@xCJ\\BJPl@tAxEfBjGRv@bAnDfAnDTz@z@`D\\~AZrBVfCXrGn@lJb@tIz@xOb@vHh@~JZ`F?DB\\JtBJhBVpDr@xLTpDVdEj@~JPvCv@tMBZz@pOPbC",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19961501"
+    },
+    {
+      "route_id": "20107704",
+      "bus_number": "7",
+      "route_name": "بريد حده ⟵ فج عطان",
+      "headsign": "فج عطان",
+      "points_count": 100,
+      "distance_km": 4.49,
+      "start_point": {
+        "lat": 15.297446,
+        "lon": 44.175205
+      },
+      "end_point": {
+        "lat": 15.330466,
+        "lon": 44.183236
+      },
+      "encoded_polyline": "axj|Aa~rlGc@qAu@gCMcAQgB_@cC[wAu@kBi@_Au@{@_FaEQOUUo@e@QOq@i@WUGFCHjAbABXAXITMN_@\\eBtA{@f@cAj@_Bn@eDdBi@Rk@NWFaAFiA@eCOa@AUCOEmHkCeFoB}CkAiFsBgAc@MGkA_@o@SsBc@a@Gk@EaA?uA@kBRgD`@cCHgCDyAHyBXy@LYAQCICGCEKGIMIQCO@OFKJS\\c@b@}@\\g@Fi@DeGn@u@B}@IOC{@Oq@BuGl@i@B]AWEUG}Ae@SGSC_@?a@B_DVmBHs@?wAQ{Bg@}As@{EaEqFkF}AwA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107704"
+    },
+    {
+      "route_id": "20079004",
+      "bus_number": "7",
+      "route_name": "بيت بوس (الجامعة اليمنية) شارع الخمسين ⟵ حده",
+      "headsign": "حده",
+      "points_count": 114,
+      "distance_km": 6.86,
+      "start_point": {
+        "lat": 15.278299,
+        "lon": 44.219007
+      },
+      "end_point": {
+        "lat": 15.313205,
+        "lon": 44.187425
+      },
+      "encoded_polyline": "k`g|Ayo{lGc@z@kApBc@z@Ud@W|@U`@iCtEmAvB{FjKaG`LwAhCi@`Ae@r@eDxDkBxB}AjBwEnFo@v@uE|FKJ}BbCsDnDY^GRYh@GPQd@q@rBUt@{@jDI\\c@tBsAzFOp@}@hFq@pDMx@Qt@sAlHm@|C]~AYlBIp@Eh@Cl@C\\C`@An@a@Ak@I_@O_@WaAq@}AiAo@[e@O_@G{@Yu@_@iBw@cC}@[KYK}AAmAIqAQsAWsEo@sAa@OEiHeC}DoAaEsAkEwAWKgCs@o@OOGaBlB[`@yChDwBxBOB_@\\aCbC{ArAIJa@ZYVCJ?RODGFEHMVK`@m@vBaAnDOr@kA~BiAfBuApBe@t@aA|AqApB{A|BqChEs@fAiAhBNJ`CoDhBwC~@wA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20079004"
+    },
+    {
+      "route_id": "20079018",
+      "bus_number": "7",
+      "route_name": "بيت بوس شارع 14 ⟵ حده",
+      "headsign": "حده",
+      "points_count": 87,
+      "distance_km": 5.82,
+      "start_point": {
+        "lat": 15.278299,
+        "lon": 44.219007
+      },
+      "end_point": {
+        "lat": 15.309916,
+        "lon": 44.19328
+      },
+      "encoded_polyline": "k`g|Ayo{lGc@z@kApBc@z@Ud@W|@U`@iCtEmAvB{FjKaG`LwAhCi@`Ae@r@eDxDkBxB}AjBwEnFo@v@uE|FKJ}BbCsDnDY^GRYh@GPQd@q@rBUt@{@jDI\\c@tBsAzFOp@UVSNUHWBa@H_DYeNcAmGk@k@GUAaAKyFk@EXrGx@RRBTEl@ClBIlD?lB?jB?PE`DAZExGYK}AAmAIqAQsAWsEo@sAa@OEiHeC}DoAaEsAkEwAWKgCs@o@OOGaBlB[`@yChDwBxBOB_@\\aCbC{ArAIJa@ZYV",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20079018"
+    },
+    {
+      "route_id": "20078906",
+      "bus_number": "7",
+      "route_name": "بيت بوس ⟵ ارتل",
+      "headsign": "ارتل",
+      "points_count": 90,
+      "distance_km": 5.23,
+      "start_point": {
+        "lat": 15.276741,
+        "lon": 44.219769
+      },
+      "end_point": {
+        "lat": 15.241727,
+        "lon": 44.202437
+      },
+      "encoded_polyline": "svf|Aqt{lGbAnAfAxAp@`AlAzAzAvBdCvDhA|APTfIiG~DgDfD|BvCxBtArAFPPMlDwBzAsAvBsB|DfAtDhAlBf@lBh@~HxBfCp@~@VpAPlBVlEZdA@~FDx@?h@?dF?nG@hF?Ep@?d@E`CAvCFdANz@b@rBBFdAtDXbA^z@bE~HvB|Dr@jAL`@j@xAt@nBTfAJb@Ld@T\\HNPNJDV?`@IRCRCPFPPLXf@~Ah@tAl@dAz@l@bAb@p@L|ARn@LTLVPVTf@Xb@B~@C|@K`BOf@Eb@D`BZ`B`@hDx@hCl@zAZ",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20078906"
+    },
+    {
+      "route_id": "19985968",
+      "bus_number": "7",
+      "route_name": "بيت بوس ⟵ الاصبحي ⟵ شميلة",
+      "headsign": "الاصبحي ⟵ شميلة",
+      "points_count": 80,
+      "distance_km": 6.03,
+      "start_point": {
+        "lat": 15.278457,
+        "lon": 44.219767
+      },
+      "end_point": {
+        "lat": 15.306834,
+        "lon": 44.234521
+      },
+      "encoded_polyline": "kag|Aqt{lGJW_@AsBMkFYuDQsAGsKm@qKm@IGOUM_AAcACgH?W?cB@{F?k@@}@BOByBBqHBcFA{F?}@CUAcAA}@BQ?wB?u@AwHA}AC{@I{@q@uFKg@G{@Bi@SaCEk@GSGe@WwBKs@K[[yCc@_EIq@Iu@Aw@K}@jBi@pA[fA[VGNErEuAEQyBl@QD}JnCkD~@_Bd@}D`AoGhBe@Lo@PwHrBaBb@{GdB{JhC[J_J|BWFmL`D{GbBoA\\kIxBkNrD",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19985968"
+    },
+    {
+      "route_id": "20107546",
+      "bus_number": "7",
+      "route_name": "بيت بوس ⟵ اللكمة الثلاثين",
+      "headsign": "اللكمة الثلاثين",
+      "points_count": 81,
+      "distance_km": 5.24,
+      "start_point": {
+        "lat": 15.277393,
+        "lon": 44.219889
+      },
+      "end_point": {
+        "lat": 15.267364,
+        "lon": 44.249358
+      },
+      "encoded_polyline": "uzf|Aiu{lGpBcEfBv@wAbDbAnAfAxAp@`AlAzAzAvBdCvDhA|APTfIiG~DgDfD|BvCxBtArAFPPMlDwBzAsAvBsB\\_@nAaC~@iCv@_DXsAtAqJx@yFx@aG`AqGdA}Gz@_GFe@PkD?e@B_CCgAMsFQYMoEE_BKm@K_AEm@C}@Cg@OmAIk@Gg@@[E}@B_@D[?[C[EUCWCWCW?UEaBIwCGs@MqAKqAGsAAsAEw@Gw@Iw@Kw@?KAMaAeEESI[sAgFoAyEu@qC}DgO",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107546"
+    },
+    {
+      "route_id": "20107517",
+      "bus_number": "7",
+      "route_name": "بيت بوس ⟵ بينون",
+      "headsign": "بينون",
+      "points_count": 53,
+      "distance_km": 4.03,
+      "start_point": {
+        "lat": 15.278457,
+        "lon": 44.219767
+      },
+      "end_point": {
+        "lat": 15.305926,
+        "lon": 44.234716
+      },
+      "encoded_polyline": "kag|Aqt{lGJW_@AsBMkFYuDQsAGsKm@qKm@m@C{@GeJe@aBKcF]mDYyD[yAM_AImAMw@ICGECGCGAG?GBE@A@w@CkFe@wK}@{@IgMeAsD[qIq@wBIFeAAWEUM_CAkACe@Ao@EQSeAGUkCaKoAcFg@sB]sAwDeOkAoEeBqG",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107517"
+    },
+    {
+      "route_id": "20078928",
+      "bus_number": "7",
+      "route_name": "بيت بوس ⟵ جولة الثلاثين",
+      "headsign": "جولة الثلاثين",
+      "points_count": 59,
+      "distance_km": 4.42,
+      "start_point": {
+        "lat": 15.277879,
+        "lon": 44.219676
+      },
+      "end_point": {
+        "lat": 15.267364,
+        "lon": 44.249358
+      },
+      "encoded_polyline": "w}f|A_t{lGFNNBPKzBsEfAaCl@}AdAoDBIJa@d@iBRsA\\oDTuE@aC?SAmAA}DYuDW{Bs@iEiBcJWoA_AwFcAuESaAy@eECI]kBg@yCg@aCO}@SiARI`@WNEpHiBlAYvKmCzG}AhHaBZIB@DABABC`@K|FuA|@WDAlIuBzLsCPEESI[sAgFoAyEu@qC}DgO",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20078928"
+    },
+    {
+      "route_id": "20078826",
+      "bus_number": "7",
+      "route_name": "بيت بوس ⟵ جولة حده الخمسين (الفندق)",
+      "headsign": "جولة حده الخمسين (الفندق)",
+      "points_count": 74,
+      "distance_km": 5.47,
+      "start_point": {
+        "lat": 15.278299,
+        "lon": 44.219007
+      },
+      "end_point": {
+        "lat": 15.297521,
+        "lon": 44.175174
+      },
+      "encoded_polyline": "k`g|Ayo{lGc@z@kApBc@z@Ud@W|@U`@iCtEmAvB{FjKaG`LwAhCi@`Ae@r@eDxDkBxB}AjBwEnFo@v@uE|FKJ}BbCsDnDY^GRYh@GPQd@q@rBUt@{@jDI\\c@tBsAzFOp@}@hFq@pDMx@Qt@sAlHm@|C]~AYlBIp@Eh@Cl@C\\C`@An@EzL?x@?nGHpC@f@BnB@P@x@Ar@i@fIi@`HGdACb@GjFC`MAnGCj@Sf@YZgC~@mFpBuEdBm@Tq@VMF",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20078826"
+    },
+    {
+      "route_id": "20107563",
+      "bus_number": "7",
+      "route_name": "بيت بوس ⟵ جولة سد كمران",
+      "headsign": "جولة سد كمران",
+      "points_count": 27,
+      "distance_km": 2.23,
+      "start_point": {
+        "lat": 15.278299,
+        "lon": 44.219007
+      },
+      "end_point": {
+        "lat": 15.277297,
+        "lon": 44.206392
+      },
+      "encoded_polyline": "k`g|Ayo{lGc@z@kApBc@z@Ud@W|@U`@iCtEmAvB{FjKaG`LwAhCi@`Ae@r@eDxDZZpCyCtA`@|FjBt@RjDz@nCfAp@T|Ah@dCdB|FxDz@l@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107563"
+    },
+    {
+      "route_id": "20046722",
+      "bus_number": "7",
+      "route_name": "بيت بوس ⟵ دار سلم ⟵ الحثيلي",
+      "headsign": "دار سلم ⟵ الحثيلي",
+      "points_count": 119,
+      "distance_km": 5.9,
+      "start_point": {
+        "lat": 15.277879,
+        "lon": 44.219676
+      },
+      "end_point": {
+        "lat": 15.283179,
+        "lon": 44.269908
+      },
+      "encoded_polyline": "w}f|A_t{lGFNNBPKzBsEfAaCl@}AdAoDBIJa@d@iBRsA\\oDTuE@aC?SAmAA}DYuDW{Bs@iEiBcJWoA_AwFcAuESaAy@eECI]kBg@yCg@aCO}@SiAQw@_BaIi@oBGy@{C}KGa@?S@S@]@M?ICICGEGEEGEOg@EMCOEUIu@SkDQeCMm@AoDAKAmBVsHFe@VwCbAgHL{@XwC@IPkAFiB@_@RaGJwBXwCBe@Bu@AaCI}@QsAScAaBuGY{@c@cBqAsFcCoJk@{BsBsHOMYmAUqAO{AIaACg@EwAD[LwBHUDS@O?OC[GUIQGIIGKCK?K?OBSFMLMNITGTAZ?LDPHLLJRH",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046722"
+    },
+    {
+      "route_id": "20107510",
+      "bus_number": "7",
+      "route_name": "بينون ⟵ شميلة",
+      "headsign": "شميلة",
+      "points_count": 27,
+      "distance_km": 2.17,
+      "start_point": {
+        "lat": 15.292977,
+        "lon": 44.227173
+      },
+      "end_point": {
+        "lat": 15.305926,
+        "lon": 44.234716
+      },
+      "encoded_polyline": "c|i|Ayb}lGcFOgADeCJiBZOBUBwAPcEf@_Ff@u@@sGlBqErAsCt@y@HYK[MUSUWGUkCaKoAcFg@sB]sAwDeOkAoEeBqG",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107510"
+    },
+    {
+      "route_id": "19961479",
+      "bus_number": "7",
+      "route_name": "جدر ⟵ العرة",
+      "headsign": "العرة",
+      "points_count": 52,
+      "distance_km": 5.86,
+      "start_point": {
+        "lat": 15.460928,
+        "lon": 44.165676
+      },
+      "end_point": {
+        "lat": 15.500908,
+        "lon": 44.178062
+      },
+      "encoded_polyline": "yuj}AobqlG{LbFoF~BiPvGeAd@IDqB|@}An@iAb@oZhMmInD_LpFyJzD{@\\uEjBWGUIUMSOQQSa@uKiVu@aAsGsGs@g@cBaAaAe@oBw@kCaAgGoCyDaBq@_@o@g@o@u@MUsFqJQY_@k@q@i@kOkIyRuNq@[q@WQKWe@K_@sCmMK[sCkIOa@kCeHs@{@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19961479"
+    },
+    {
+      "route_id": "19961525",
+      "bus_number": "7",
+      "route_name": "جدر ⟵ العميري",
+      "headsign": "العميري",
+      "points_count": 74,
+      "distance_km": 4.48,
+      "start_point": {
+        "lat": 15.460928,
+        "lon": 44.165676
+      },
+      "end_point": {
+        "lat": 15.489518,
+        "lon": 44.185854
+      },
+      "encoded_polyline": "yuj}AobqlG{LbFoF~BiPvGeAd@s@sAg@a@kBcAiIsFuCiB{@i@i@s@U[g@aAa@y@Q_@gI}Py@eBo@uA_@u@cAsAq@y@MKOEUAQ@kBPg@Ae@Kc@YGEk@g@eAiAmAqAKKuCgDw@w@wAeB_AcAiC_Do@y@qBcCi@Sm@W]OmBy@c@CG@m@NSBSCOGQQg@mAaAkC_AeCcAeCSi@qCuE[q@i@iAeA}@s@qAEEOQaBgB_@yAc@eB}@sA_@[}@}BuAc@oEiBmCaB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19961525"
+    },
+    {
+      "route_id": "19978788",
+      "bus_number": "7",
+      "route_name": "جدر ⟵ القرية (قرية القابل)",
+      "headsign": "القرية",
+      "points_count": 69,
+      "distance_km": 5.16,
+      "start_point": {
+        "lat": 15.460928,
+        "lon": 44.165676
+      },
+      "end_point": {
+        "lat": 15.447449,
+        "lon": 44.127036
+      },
+      "encoded_polyline": "yuj}AobqlG{LbFoF~BHVpCkAf@BLBHF@BTj@XlNLjDDx@TfJBvAPbKJ~FF~BLrBHd@RtAr@zAhAhBpCfEvA|A`Ax@j@d@dEnDn@l@`A|@lB`C`FxGXl@vClJl@zDxDtJ`AhDjAnFVp@Pb@hA`CJTvA`Dn@pAl@jAnB~CvApCLLxB`CzCdEtA`CH^^lCLfC`@jJH~@?z@Wv@Or@Ip@@RFP^Nv@D~AJXFNFlAx@z@dA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19978788"
+    },
+    {
+      "route_id": "19978828",
+      "bus_number": "7",
+      "route_name": "جدر ⟵ المجمع الطبي",
+      "headsign": "المجمع الطبي",
+      "points_count": 35,
+      "distance_km": 1.6,
+      "start_point": {
+        "lat": 15.460928,
+        "lon": 44.165676
+      },
+      "end_point": {
+        "lat": 15.463297,
+        "lon": 44.176546
+      },
+      "encoded_polyline": "yuj}AobqlG{LbFG_@Ku@?aABsAPm@^cAR{AAyAAgDCMOmAo@iBKk@CSMiBAo@BUFm@@iBGmFC}@Ao@Cw@GsBCoBGkANCHCDQCmDKKHoBPoA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19978828"
+    },
+    {
+      "route_id": "19953994",
+      "bus_number": "7",
+      "route_name": "جدر ⟵ جولة عمران ⟵ شارع التلفزيون ⟵ الحصبة",
+      "headsign": "الحصبة",
+      "points_count": 119,
+      "distance_km": 10.42,
+      "start_point": {
+        "lat": 15.460892,
+        "lon": 44.165559
+      },
+      "end_point": {
+        "lat": 15.380959,
+        "lon": 44.213335
+      },
+      "encoded_polyline": "quj}AwaqlG`HwC|F_Chf@qOlLcDnDgAtAq@jC}AbGqDfD}BdIqFvJyGtCmBvCsBlJmGbFgDhMmIfJkGzHsFvIgGz@q@~@o@tA_A~@q@rBwAjGoE~FgELKdEwChBoAZI|B_Bp@c@jDgCZUb@Id@BVDf@G^WTc@Bg@Re@NYJOXU`GgEvAeAPQp@i@rBsAd@]f@_@jDiCnFoDPK|C{B|CuBzAkAxAiAb@Y`@Ud@STMdBk@pAc@rBq@fHyBPGVIx@YhH}BtD{@rAYvAUvIgBlKyB|@YvAu@hFuDJKfA{@`EcD`Ak@h@Uf@OpAS|AWzAQz@Md@Cv@IbBSnC]zG}@rHcAfAO~@MjFo@dASPEpBe@vAi@nBmAJGhA}@~AwArDyC`DgCn@k@rC_Cd@[VWfAy@lFkEjAaA|AqAPO~@{@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19953994"
+    },
+    {
+      "route_id": "19980069",
+      "bus_number": "7",
+      "route_name": "جسر دارس ⟵ خط عمران",
+      "headsign": "خط عمران",
+      "points_count": 42,
+      "distance_km": 3.18,
+      "start_point": {
+        "lat": 15.434159,
+        "lon": 44.214005
+      },
+      "end_point": {
+        "lat": 15.42801,
+        "lon": 44.186404
+      },
+      "encoded_polyline": "one}AqpzlGg@tBETATAVBxBArDALSnCUvC}@hGShCFxADLHRrBbGb@dAxBdFNj@Rt@TtCHjFFjEDz@bAxYF~@Nt@dA~CjArDrGlP~@tAnH`LnAlBfBxCJ\\B`@@^C`@G\\K^OZSX",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19980069"
+    },
+    {
+      "route_id": "20023046",
+      "bus_number": "7",
+      "route_name": "جولة 45 ⟵ ريماس",
+      "headsign": "ريماس",
+      "points_count": 34,
+      "distance_km": 3.16,
+      "start_point": {
+        "lat": 15.331472,
+        "lon": 44.227773
+      },
+      "end_point": {
+        "lat": 15.327827,
+        "lon": 44.199159
+      },
+      "encoded_polyline": "ulq|Aqf}lGbAzAVTnDlFXt@h@hC`@rBbCzOTzBAdAHvDd@nLJf@FnBVjF^lHZpGARHjAfAjSLp@x@~NNfG?~BAlCElAKhA[t@Kx@Y`BYtBOzB?rBLvD",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20023046"
+    },
+    {
+      "route_id": "20078950",
+      "bus_number": "7",
+      "route_name": "جولة 48 ⟵ الجولة العقارية ارتل",
+      "headsign": "الجولة العقارية ارتل",
+      "points_count": 99,
+      "distance_km": 7.72,
+      "start_point": {
+        "lat": 15.248846,
+        "lon": 44.253806
+      },
+      "end_point": {
+        "lat": 15.267252,
+        "lon": 44.218103
+      },
+      "encoded_polyline": "iha|AiibmGb@r@`C|Eh@r@~BdAjAp@FHpAzAn@fAvAxBVj@FZ?B@XAtAIzAIx@@rABz@?LDdAJdANhAZ~@Zz@`@x@lE|FdCjCjFbEr@j@jGdFJH`JrHjA`Br@nA`CbLX~B?~C@|@AjA?pCCfEGhCEpDJfEPnFFjBRbGFnBPfGHnCNbE@JDrANfFJrCB|@LrDBh@@RWr@_@d@{W`DeBVwAZiDn@}RhD_MrB}Fz@uCf@qAPS@}DLkD@gGBM?[?_AAq@?{D?wDA{@@}D?]?}@?yGG]AmEWy@MeC[w@SgD{@eHeB{@U{CeAaE_AcD}@OMg@p@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20078950"
+    },
+    {
+      "route_id": "20107603",
+      "bus_number": "7",
+      "route_name": "جولة 48 ⟵ الفروسية الكهرباء",
+      "headsign": "الفروسية الكهرباء",
+      "points_count": 39,
+      "distance_km": 1.9,
+      "start_point": {
+        "lat": 15.246286,
+        "lon": 44.25455
+      },
+      "end_point": {
+        "lat": 15.245861,
+        "lon": 44.270006
+      },
+      "encoded_polyline": "ix`|A}mbmGHcA\\mBF}@AaBBuEJuAR{AP_A^sBH[BKJa@l@}A|@mBd@aA`BiCpAuAZa@jBcC`AsBd@aB`@eBLeBC[Ca@Qo@MUSa@i@_AOU}AiCy@_Bw@mAiA{AkBsCkC}D[e@I@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107603"
+    },
+    {
+      "route_id": "20078927",
+      "bus_number": "7",
+      "route_name": "جولة الثلاثين ⟵ بيت بوس",
+      "headsign": "بيت بوس",
+      "points_count": 50,
+      "distance_km": 4.41,
+      "start_point": {
+        "lat": 15.267491,
+        "lon": 44.249309
+      },
+      "end_point": {
+        "lat": 15.277879,
+        "lon": 44.219676
+      },
+      "encoded_polyline": "y|d|AemamGVz@jDhMhCfJzAdG{HlB_Cf@aInBkIrBc@FEAE@C@CB[JwI|BiFhAwA`@aIhBiAVsHhBSD_@A_@A[HjAtGN~@bAxFP|@`AjE`ClM|BjLl@hD`@jDT~C@`E@lAAnCOrCKzAQjB[zB[rB}@bCc@rAo@dB_ArBeB|CYd@CN",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20078927"
+    },
+    {
+      "route_id": "19986049",
+      "bus_number": "7",
+      "route_name": "جولة الحباري (الحصبة) ⟵ التحرير",
+      "headsign": "التحرير",
+      "points_count": 75,
+      "distance_km": 4.24,
+      "start_point": {
+        "lat": 15.379713,
+        "lon": 44.214171
+      },
+      "end_point": {
+        "lat": 15.351631,
+        "lon": 44.206065
+      },
+      "encoded_polyline": "ezz|AqqzlG`@vAXdArApFz@~D^|AZ`Bn@nCbAtDhA~EDj@R`BDjBC~AA|@CZLXHLk@?Y@gCBoABIDAB?B?B@BHBnAC|CGn@Ar@A`ACvEGpCO~BIbCKvAObBOPArEk@fNaBdFe@xDa@nDi@zBWjGq@R?~AOvQoAT?DBB@D?DAH@xB\\tOtCr@Nl@FP?F@bBA`C?z@B|@JdALlCVTBl@F^Bn@D~BNl@@p@A",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19986049"
+    },
+    {
+      "route_id": "19986051",
+      "bus_number": "7",
+      "route_name": "جولة الساعة ⟵ التحرير",
+      "headsign": "التحرير",
+      "points_count": 59,
+      "distance_km": 3.9,
+      "start_point": {
+        "lat": 15.38369,
+        "lon": 44.210508
+      },
+      "end_point": {
+        "lat": 15.351631,
+        "lon": 44.206065
+      },
+      "encoded_polyline": "as{|AuzylGjB`DfBnCRZVLlMjSb@j@x@l@z@Pn@Bd@@r@?nAC|CGn@Ar@A`ACvEGpCO~BIbCKvAObBOPArEk@fNaBdFe@xDa@nDi@zBWjGq@R?~AOvQoAT?DBB@D?DAH@xB\\tOtCr@Nl@FP?F@bBA`C?z@B|@JdALlCVTBl@F^Bn@D~BNl@@p@A",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19986051"
+    },
+    {
+      "route_id": "18895345",
+      "bus_number": "7",
+      "route_name": "جولة المصباحي ⟵ حده الفندق (جولة حده الخمسين)",
+      "headsign": "حده الفندق",
+      "points_count": 55,
+      "distance_km": 3.78,
+      "start_point": {
+        "lat": 15.320533,
+        "lon": 44.198772
+      },
+      "end_point": {
+        "lat": 15.297521,
+        "lon": 44.175174
+      },
+      "encoded_polyline": "iho|AiqwlGL@L@ZHRBTAb@GPEZChA?tAEvA?`AA~@@h@@|@N|@R^LjBv@nAn@fAj@v@f@`C|A~ExDvF`FjDlCfAz@jA`AbAbAlBlCxH~KxFdIzBnDdAdBbJpNzAdCzBxDrEzH^n@j@v@lA~@jAbAfAz@t@n@tD`DbAdAhAvBd@`BH`@P`AHz@TpBJv@lAvDRh@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/18895345"
+    },
+    {
+      "route_id": "20107777",
+      "bus_number": "7",
+      "route_name": "جولة النصر ⟵ جولة اية",
+      "headsign": "جولة اية",
+      "points_count": 45,
+      "distance_km": 1.84,
+      "start_point": {
+        "lat": 15.382703,
+        "lon": 44.23102
+      },
+      "end_point": {
+        "lat": 15.397355,
+        "lon": 44.227998
+      },
+      "encoded_polyline": "{l{|A{z}lGWDWBkALmAFO@M@iGd@eABm@@_B?gBIUAyAMUEaBY{Dw@oGoAIAm@IqBS{AMkC?_@@gBF}CZSFgCj@oBp@[RiAr@UROLs@n@gAvAw@zAw@hCWz@KTMRODIHEHCJ?J",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107777"
+    },
+    {
+      "route_id": "20051600",
+      "bus_number": "7",
+      "route_name": "جولة اية شارع مارب ⟵ شعوب",
+      "headsign": "شعوب",
+      "points_count": 56,
+      "distance_km": 4.54,
+      "start_point": {
+        "lat": 15.397355,
+        "lon": 44.227998
+      },
+      "end_point": {
+        "lat": 15.359636,
+        "lon": 44.215028
+      },
+      "encoded_polyline": "oh~|A_h}lG@DFNLHNDNAXAXD~@\\tFdC~CpAlD|ARJtHvDbGxCXLzDlBtH|BrF`CjGfCxBjAjFrDVRlDdCrBxAl@b@fBjArAt@d@VdAb@h@TvCbAfDjA~@VfD^rB?tA@|RBjQh@V@xFNfEBrBB~DDvABrADbET|E`@fAA~ANbBb@rCt@bAXjBp@bAZ`Bl@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051600"
+    },
+    {
+      "route_id": "20046675",
+      "bus_number": "7",
+      "route_name": "جولة اية ⟵ المشهد شارع مارب",
+      "headsign": "المشهد شارع مارب",
+      "points_count": 64,
+      "distance_km": 4.48,
+      "start_point": {
+        "lat": 15.397313,
+        "lon": 44.22817
+      },
+      "end_point": {
+        "lat": 15.362205,
+        "lon": 44.219081
+      },
+      "encoded_polyline": "eh~|Aai}lGEHCJ?J@DFNLHNDNAXAXD~@\\tFdC~CpAlD|ARJtHvDbGxCXLzDlBtH|BrF`CjGfCxBjAjFrDVRlDdCrBxAl@b@fBjArAt@d@VdAb@h@TvCbAfDjA~@VfD^rB?tA@|RBjQh@V@xFNfEBrBB~DDvABrADbET|E`@fAAD{B`AuAP[dAeAHK?[FcCCUAU?E?G@O",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046675"
+    },
+    {
+      "route_id": "20107776",
+      "bus_number": "7",
+      "route_name": "جولة اية ⟵ جولة النصر",
+      "headsign": "جولة النصر",
+      "points_count": 47,
+      "distance_km": 1.83,
+      "start_point": {
+        "lat": 15.39708,
+        "lon": 44.227821
+      },
+      "end_point": {
+        "lat": 15.382707,
+        "lon": 44.230869
+      },
+      "encoded_polyline": "wf~|A{f}lGLGJMBQAOE_@?_@D]Pi@Ng@r@eBT_@T]`AiAz@}@JKvAaAJErAq@vBo@dBYlBUtBK|BAxBHrBTr@NxCj@bCd@~AZ`APPDRBpBZJ@lCNdCHx@CjAEf@ClF]L?RCbAGrAMXANC",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107776"
+    },
+    {
+      "route_id": "19980197",
+      "bus_number": "7",
+      "route_name": "جولة اية ⟵ خط عمران",
+      "headsign": "خط عمران",
+      "points_count": 55,
+      "distance_km": 3.97,
+      "start_point": {
+        "lat": 15.397355,
+        "lon": 44.227998
+      },
+      "end_point": {
+        "lat": 15.409322,
+        "lon": 44.199628
+      },
+      "encoded_polyline": "oh~|A_h}lG@b@G^_@`AqDrJgArCs@bAy@t@kAf@sATgCXeGl@wAPaAL_Mf@u@Fq@Ji@Le@Ne@Pa@Rc@Tg@^OVqE|FoCvDwAzBuG|ICFADSf@Md@Kp@K~A_@lHW~FEp@Cr@Ar@Dh@Fj@XtAd@nBHz@@|@E~@G~@g@`HGxDIjEOtH?^rDfPxAlG|A|G",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19980197"
+    },
+    {
+      "route_id": "19980042",
+      "bus_number": "7",
+      "route_name": "جولة اية ⟵ صرف ⟵ الحتارش",
+      "headsign": "الحتارش",
+      "points_count": 98,
+      "distance_km": 10.43,
+      "start_point": {
+        "lat": 15.397313,
+        "lon": 44.22817
+      },
+      "end_point": {
+        "lat": 15.473074,
+        "lon": 44.282361
+      },
+      "encoded_polyline": "eh~|Aai}lGa@Mi@Q[M{@]}CsAoB{@mCw@cCw@}@UaA_@y@e@w@q@u@aAo@cA_AaB_A_BuBwDm@iAu@mAa@q@u@kA[]cB}A[WkEqDkB}AcBwAmB}A{BmBsEyDqAiAcAu@kCyBUQuAgA{AgAaDaB_EqBeBw@iD{AcC{@wBa@qCYmFe@{BYcBg@wBeA_BiAcBgB{@kAcAkB[e@o@m@a@Y{TeNoBeAa@SsIuFmBkAUMsEoCaCwAiG{DmEoC]OcAe@yAk@cPcF{HcCc@OuMgEuBw@_Bs@aBaAcBy@cC}@{D}@iHyA}Be@}H_BmGoAqBe@qBm@oBs@{BkA}BwAiC{BmHgHmNeNeBqA[]sPoPoCmCkSkSsKmK}PuPwTsT",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19980042"
+    },
+    {
+      "route_id": "20046762",
+      "bus_number": "7",
+      "route_name": "جولة تعز ⟵ نقم حديقة برلين",
+      "headsign": "نقم حديقة برلين",
+      "points_count": 99,
+      "distance_km": 3.82,
+      "start_point": {
+        "lat": 15.336369,
+        "lon": 44.220155
+      },
+      "end_point": {
+        "lat": 15.35988,
+        "lon": 44.232221
+      },
+      "encoded_polyline": "ikr|A_w{lGUqDAOEq@AQCUEKEKGKi@oAi@yAmAeDoBaGK[KWBOFMNKj@QSo@QFQBQ@OAKGIMIOc@{BMo@Ok@Me@Uc@W_@a@]]Uc@Og@Kg@EeAAcGBqJBI?mFBgEFa@@_@@[BiALq@JaANwAP]@YE[KQKQSy@{AsBcGYi@cA_AkAk@e@OIEcB_@GA}@CE?c@Bi@DcAVMF[LQHa@XSLm@f@EFm@v@aDlFk@h@i@Tu@HsCIcEIE?gB?sDA_AEw@Ws@g@m@}@wAuC[s@_@yAW}AQqAe@gDWgASg@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046762"
+    },
+    {
+      "route_id": "20046785",
+      "bus_number": "7",
+      "route_name": "جولة جسر العمري (جولة تعز) ⟵ المصباحي",
+      "headsign": "المصباحي",
+      "points_count": 71,
+      "distance_km": 4.46,
+      "start_point": {
+        "lat": 15.338089,
+        "lon": 44.224697
+      },
+      "end_point": {
+        "lat": 15.320533,
+        "lon": 44.198772
+      },
+      "encoded_polyline": "avr|Aks|lGfB|FpArDf@tAZx@LZDNFTFXFp@Dj@NfCFfAFzANr@JvBJpB\\fFJzAPdCF`BD`AFbA^lFZpETjEL~ALbBLpCX~EJ|A@p@AJ?J@J@HP~BLtA@b@Bh@Bb@DjC@~A?VF`D@rA@jBEpAA|BIvHCdDEvAAz@AXT?j@GpHQnCM`CKjFSzEShH[V?rAC`CExB@bEJjIVhFDrFLzAF",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046785"
+    },
+    {
+      "route_id": "20078825",
+      "bus_number": "7",
+      "route_name": "جولة حده الخمسين (الفندق) ⟵ بيت بوس",
+      "headsign": "بيت بوس",
+      "points_count": 87,
+      "distance_km": 5.57,
+      "start_point": {
+        "lat": 15.297521,
+        "lon": 44.175174
+      },
+      "end_point": {
+        "lat": 15.278299,
+        "lon": 44.219007
+      },
+      "encoded_polyline": "oxj|Ay}rlGFRLGNEZMf@QxB{@nA_@lHuCxBw@PQHON_@?O?_@?sI@sE@uID_A@{@n@uIh@sH@o@?k@As@AQCuAKeEAqG?eABgL@u@Bw@Fy@Hu@VaBh@iCvC_OPw@Jg@dAeFb@gBXsAFQ~@cFh@wBJa@Jc@\\{AV{@Ro@Vq@J]Xm@P]L[T_@b@m@Z_@d@k@tA{AnBaCJMhG}GlFiGnAaBhBuBpCyCPWj@iAh@_AtAiCtB{DjBoDf@}@dEyHhAmBrDcHtF{J@[?ICIICI?GBGPMR",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20078825"
+    },
+    {
+      "route_id": "20107562",
+      "bus_number": "7",
+      "route_name": "جولة سد كمران ⟵ بيت بوس",
+      "headsign": "بيت بوس",
+      "points_count": 27,
+      "distance_km": 2.04,
+      "start_point": {
+        "lat": 15.277218,
+        "lon": 44.206486
+      },
+      "end_point": {
+        "lat": 15.278299,
+        "lon": 44.219007
+      },
+      "encoded_polyline": "syf|AqaylGc@c@US}J}GwCaAqCiAcEgAgCw@eFuAj@iAh@_AtAiCtB{DjBoDf@}@dEyHhAmBrDcHtF{J@[?ICIICI?GBGPMR",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107562"
+    },
+    {
+      "route_id": "19980096",
+      "bus_number": "7",
+      "route_name": "جولة عمران ⟵ الجمنة",
+      "headsign": "الجمنة",
+      "points_count": 30,
+      "distance_km": 2.41,
+      "start_point": {
+        "lat": 15.421688,
+        "lon": 44.191983
+      },
+      "end_point": {
+        "lat": 15.420539,
+        "lon": 44.213876
+      },
+      "encoded_polyline": "q`c}A{fvlG[a@EI[kAUiBScBMmC[{F@sAPwATcAJe@H]Jg@tDyOhAcFNs@~BaKLo@F_@DgALmI@[@_@A[D}Hc@eHwAcUU{DCY",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19980096"
+    },
+    {
+      "route_id": "19980137",
+      "bus_number": "7",
+      "route_name": "جولة عمران ⟵ عصر",
+      "headsign": "عصر",
+      "points_count": 181,
+      "distance_km": 9.98,
+      "start_point": {
+        "lat": 15.421529,
+        "lon": 44.190784
+      },
+      "end_point": {
+        "lat": 15.341966,
+        "lon": 44.169113
+      },
+      "encoded_polyline": "q_c}Ak_vlGp@\\RTlBbDtCvEn@v@z@l@z@h@zBtAHDp@\\|@^~@X~@TfAXf@F|BTvBR~BTfBPbE`@tALlD\\zMrAnARlA\\zBx@hAf@zCfBzAz@`Aj@tAr@|@d@tBdA~Av@r@`@DBdFrCrBdA~@l@LJf@b@vBhBXXf@b@bAhAhBfBdBfB`FjF|CzCTTtCxCvA|Ax@z@dB`Bb@b@VVDBDF\\\\RRRRpBtBx@v@n@h@t@l@`Ab@VFjB`@TBvAFjBIrA[|Ak@jBq@nAc@tE_BpG}BnBk@xAk@`GwBt@Wt@U~@W|@SvG{AhDs@j@Mt@OhHmAlBg@pB_@bBa@|@GfGuAdAUtBe@JCJC^I|A]t@Cr@Df@H`@LNFZJ`@RLHNL@JBJFHFFFDJDH@JAB?jAt@VLPJbFzCj@b@tA|@p@Z`@P^N~@^hAZXFxBn@pBh@rCp@zBh@vEfAz@TTFnCl@tAPH?d@BvA?`AGbBKjHe@hDOh@EjBGlAOpAGzDWzAGjIc@hF]`COj@GpCQlAEvBJbAXhAf@hAr@~DjDjGrFlAhArBbBNLVTVXl@d@rAt@pAf@jDv@D@hARpCh@tAXpCj@|A\\RB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19980137"
+    },
+    {
+      "route_id": "20051623",
+      "bus_number": "7",
+      "route_name": "جولة فلسطين (المصباحي) ⟵ عصر",
+      "headsign": "عصر",
+      "points_count": 69,
+      "distance_km": 4.1,
+      "start_point": {
+        "lat": 15.320349,
+        "lon": 44.198125
+      },
+      "end_point": {
+        "lat": 15.341179,
+        "lon": 44.169365
+      },
+      "encoded_polyline": "ego|AgmwlGFWJWBG?IAGEEECGAG@GBGFi@~@UPuAzBwAvBu@jAsD`G[d@cAfBk@|@i@|@[d@uAxBaC~DKPKP]j@_GvJ_CvDS`@oB|CqArBk@`Ac@r@c@t@_BlCeCbE_DvFKPu@hBo@dBGPIP}@~BoAfDyAhD{@|BcAhCoB`FmBrF}@rC}AxEiAxDyBdHqAdEm@fAc@h@k@f@o@`@m@Vi@JcAPmDVq@FgALQB}F`@i@F",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051623"
+    },
+    {
+      "route_id": "20051335",
+      "bus_number": "7",
+      "route_name": "جولة مذبح ⟵ وادي ظهر جولة شملان",
+      "headsign": "وادي ظهر جولة شملان",
+      "points_count": 55,
+      "distance_km": 5.26,
+      "start_point": {
+        "lat": 15.374399,
+        "lon": 44.176077
+      },
+      "end_point": {
+        "lat": 15.411164,
+        "lon": 44.146923
+      },
+      "encoded_polyline": "_yy|AocslGQZcErGqBdDSZg@|@qLnRy@xAaD~DuA|AoB~Bc@d@w@`Aa@h@cGlHmAzA}AnAwDhBmAl@mGrEkAlAqDvDgEdEy@x@mEjEMJgC`C{@x@_Ah@qCz@wS~GqJvCoBh@eD|@sF|BqO|HmKtFuAp@QNWVY`@KTuAfCOVUTUNYN}Ar@}D`B{Bn@eDz@wCdAg@PgCnA_DrB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051335"
+    },
+    {
+      "route_id": "20079024",
+      "bus_number": "7",
+      "route_name": "حارة الدقيق شارع الاربعين ⟵ مذبح",
+      "headsign": "مذبح",
+      "points_count": 21,
+      "distance_km": 1.13,
+      "start_point": {
+        "lat": 15.374937,
+        "lon": 44.17511
+      },
+      "end_point": {
+        "lat": 15.372241,
+        "lon": 44.165469
+      },
+      "encoded_polyline": "k|y|Am}rlGtCbBVVL^`AhDrAvEPn@b@|A^nAj@jDJj@VdB\\nBJ^X`AJ^Z~CLrCc@`Ck@tCEN",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20079024"
+    },
+    {
+      "route_id": "18895344",
+      "bus_number": "7",
+      "route_name": "حده الفندق (جولة حده الخمسين) ⟵ جولة المصباحي",
+      "headsign": "الزبيري",
+      "points_count": 59,
+      "distance_km": 3.8,
+      "start_point": {
+        "lat": 15.297446,
+        "lon": 44.175205
+      },
+      "end_point": {
+        "lat": 15.320541,
+        "lon": 44.19888
+      },
+      "encoded_polyline": "axj|Aa~rlGc@qAu@gCMcAQgB_@cC[wAu@kBi@_Au@{@_FaEQOUUo@e@QOq@i@WU{@u@q@w@a@q@yE}H{ByDsA}BgE{G}CcF_AyAsByCOUa@k@qC}DcCeDiGwIkBkCeAeAiAaAgA_AiDqC}FmF}EoDuDgCyC}AkBq@[Mi@M{A[m@Aw@?eA@eABmB@u@?M@_@C[CQEOAO@S@u@H",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/18895344"
+    },
+    {
+      "route_id": "20023008",
+      "bus_number": "7",
+      "route_name": "حده المدينة ⟵ الرويشان",
+      "headsign": "الرويشان",
+      "points_count": 60,
+      "distance_km": 3.02,
+      "start_point": {
+        "lat": 15.29729,
+        "lon": 44.19389
+      },
+      "end_point": {
+        "lat": 15.320541,
+        "lon": 44.19888
+      },
+      "encoded_polyline": "awj|AyrvlGYK}AAmAIqAQsAWsEo@sAa@OEiHeC}DoAaEsAkEwAWKgCs@o@OOGaBlB[`@yChDwBxBOB_@\\aCbC{ArAIJa@ZYVG?E?ECSYCEuCiCcA{@mC_CSOM@}FmF}EoDuDgCyC}AkBq@[Mi@M{A[m@Aw@?eA@eABmB@u@?M@_@C[CQEOAO@S@u@H",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20023008"
+    },
+    {
+      "route_id": "20107643",
+      "bus_number": "7",
+      "route_name": "حده ⟵ العشاش",
+      "headsign": "العشاش",
+      "points_count": 45,
+      "distance_km": 1.89,
+      "start_point": {
+        "lat": 15.297521,
+        "lon": 44.175174
+      },
+      "end_point": {
+        "lat": 15.30129,
+        "lon": 44.160372
+      },
+      "encoded_polyline": "oxj|Ay}rlGFR~BjIL`@^lAb@v@`@bABHNh@FVBT^~CHf@NjA^lDDRLXXf@HJFHFFHFDB?F@H?HAHAHCJaBvB_@h@KL[h@Q^kCpG}AnCe@l@u@bAy@vA{@vA{BjFmAdCe@t@w@x@yGbE",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107643"
+    },
+    {
+      "route_id": "20107691",
+      "bus_number": "7",
+      "route_name": "حده ⟵ القرية",
+      "headsign": "القرية",
+      "points_count": 53,
+      "distance_km": 1.55,
+      "start_point": {
+        "lat": 15.297521,
+        "lon": 44.175174
+      },
+      "end_point": {
+        "lat": 15.293307,
+        "lon": 44.163272
+      },
+      "encoded_polyline": "oxj|Ay}rlGFR~BjIL`@^lAb@v@`@bABHNh@FVBT^~CHf@NjA^lDDRLXXf@HJFHFFHFDBFDLDLBH@h@DF?H@J@FBFBf@^Zh@Jd@BZIdCEpBKfAu@|Ae@jAc@l@i@n@M\\CXNf@Vd@l@t@x@h@dA^fBr@z@h@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107691"
+    },
+    {
+      "route_id": "20079005",
+      "bus_number": "7",
+      "route_name": "حده ⟵ بيت بوس (الجامعة اليمنية) شارع الخمسين",
+      "headsign": "بيت بوس (الجامعة اليمنية) شارع الخمسين",
+      "points_count": 118,
+      "distance_km": 6.9,
+      "start_point": {
+        "lat": 15.313205,
+        "lon": 44.187425
+      },
+      "end_point": {
+        "lat": 15.278299,
+        "lon": 44.219007
+      },
+      "encoded_polyline": "qzm|AkjulGrCkE~@{Ah@w@rCuEt@mALILUNYFWPo@^mA|@aDPw@FUDU@YJADADCx@m@fBeBxAwAJKHUpDqDlBsBlDiEf@ZfCx@xEzAhExAzDpAlHbCPDhA\\|Ez@rAPv@Nt@Dh@@lBBVCZJbC|@hBv@t@^z@X^Fd@Nn@Z|AhA`Ap@^V^Nj@H`@@EzL?x@P??eABgL@u@Bw@Fy@Hu@VaBh@iCvC_OPw@Jg@dAeFb@gBXsAFQ~@cFh@wBJa@Jc@\\{AV{@Ro@Vq@J]Xm@P]L[T_@b@m@Z_@d@k@tA{AnBaCJMhG}GlFiGnAaBhBuBpCyCPWj@iAh@_AtAiCtB{DjBoDf@}@dEyHhAmBrDcHtF{J@[?ICIICI?GBGPMR",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20079005"
+    },
+    {
+      "route_id": "20079019",
+      "bus_number": "7",
+      "route_name": "حده ⟵ بيت بوس شارع 14",
+      "headsign": "بيت بوس شارع 14",
+      "points_count": 99,
+      "distance_km": 5.88,
+      "start_point": {
+        "lat": 15.309848,
+        "lon": 44.19314
+      },
+      "end_point": {
+        "lat": 15.278299,
+        "lon": 44.219007
+      },
+      "encoded_polyline": "qem|AcnvlGDCx@m@fBeBxAwAJKHUpDqDlBsBlDiEf@ZfCx@xEzAhExAzDpAlHbCPDhA\\|Ez@rAPv@Nt@Dh@@lBBVCDyG@[DaD?Q?kB?mBHmDJiAFqAJOTOhBL|@JzBP`E\\|Ed@|Fd@PPLTJXBXHd@q@pDFHF@JAJg@dAeFb@gBXsAFQ~@cFh@wBJa@Jc@\\{AV{@Ro@Vq@J]Xm@P]L[T_@b@m@Z_@d@k@tA{AnBaCJMhG}GlFiGnAaBhBuBpCyCPWj@iAh@_AtAiCtB{DjBoDf@}@dEyHhAmBrDcHtF{J@[?ICIICI?GBGPMR",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20079019"
+    },
+    {
+      "route_id": "20078948",
+      "bus_number": "7",
+      "route_name": "حزيز ⟵ دار سلم",
+      "headsign": "دار سلم",
+      "points_count": 85,
+      "distance_km": 5.86,
+      "start_point": {
+        "lat": 15.229962,
+        "lon": 44.251596
+      },
+      "end_point": {
+        "lat": 15.280519,
+        "lon": 44.244499
+      },
+      "encoded_polyline": "gr}{Ao{amGBWoGu@sC[gMyAm@IgQqB_BQgAOeCYaHy@]E_Fk@qJcAgE]yDIaDDkDT_CPkDRUBY@S@gCHgA@gC?c@AcACm@AkDG}BEeACoFAyAJkAJiBT]Fk@Js@T_JlCI@GBwEtAgCv@ODuAd@qIdC[J{Bn@ODuC|@_FvAi@NyDbA{FbBEBKBGBC@eCn@[J{JvCoErA[FiCr@QDgSbGkBj@aEjAk@P]JoBf@o@HaI|Ba@J[DYBICG?I?I@GBGBEFCB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20078948"
+    },
+    {
+      "route_id": "20107627",
+      "bus_number": "7",
+      "route_name": "حزيز ⟵ قاع القيضي",
+      "headsign": "قاع القيضي",
+      "points_count": 92,
+      "distance_km": 6.66,
+      "start_point": {
+        "lat": 15.229962,
+        "lon": 44.251596
+      },
+      "end_point": {
+        "lat": 15.172534,
+        "lon": 44.249425
+      },
+      "encoded_polyline": "gr}{Ao{amGlEh@xH|@~IdAn@HL@d@F|@JlFn@z@JpEh@TBD@L@b@DvGv@lC\\hM`BhCZv@NFBnBf@xBhARJpBnAxClBfAp@lAr@zA^`ABpAKfAYXQp@a@lB}BdBuBf@]JGdAc@tAYb@GbAEnA@|AZx@XXNxGhD~Ah@nEbAlB`@hATt@Hr@Fz@FF?vADvHTt@BpDLV@pENpDFjBCnH?nE?rAAvBUdAUdMqDzB[|AMj@CvA?~ADzKx@tCNjFWv@ElAInKk@dEWbE_@fDk@bIuBlAShAMtCI~@?vBA`DQrBYpDm@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107627"
+    },
+    {
+      "route_id": "20053159",
+      "bus_number": "7",
+      "route_name": "حي الصحة ⟵ مدينة سبأ ⟵ سوق الخضار",
+      "headsign": "سوق الخضار",
+      "points_count": 69,
+      "distance_km": 4.5,
+      "start_point": {
+        "lat": 15.37979,
+        "lon": 44.204791
+      },
+      "end_point": {
+        "lat": 15.397035,
+        "lon": 44.176795
+      },
+      "encoded_polyline": "uzz|A}vxlG]rCw@`E_@nBe@zBkAvG]dB}Cm@]|Ak@hFaAvGeBxGBhCDlFNxR@fA@rB}DBc@@kB??RhB?PjIBd@CHEDcB`@QXKl@W`AYdATpCcGF?dB@tCwB?}B@wB?yDMsCGQAUhAWfAYfAWz@Un@GBGDKBIBI@G?E@iAYoHcBc@vBi@hBeAlDW\\gA~AuBtCeBxBa@h@a@h@cChD}AxB}@`AMNkAnA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20053159"
+    },
+    {
+      "route_id": "19980070",
+      "bus_number": "7",
+      "route_name": "خط عمران ⟵ جسر دارس",
+      "headsign": "جسر دارس",
+      "points_count": 39,
+      "distance_km": 3.11,
+      "start_point": {
+        "lat": 15.427169,
+        "lon": 44.187066
+      },
+      "end_point": {
+        "lat": 15.434021,
+        "lon": 44.213957
+      },
+      "encoded_polyline": "ybd}AehulGmE_Hw@mAU_@oFgIaA{A}@sA{B{FqCkHaCcHUs@Ou@GaAe@kM]_KE{@U{MQ_CIYEQSu@yBeFa@_AyBuGCGIeBPqBF[p@iFVwBBg@R{CAuD?Q?qB@W@SDSd@eB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19980070"
+    },
+    {
+      "route_id": "19980198",
+      "bus_number": "7",
+      "route_name": "خط عمران ⟵ جولة اية",
+      "headsign": "جولة اية",
+      "points_count": 59,
+      "distance_km": 3.96,
+      "start_point": {
+        "lat": 15.409206,
+        "lon": 44.19968
+      },
+      "end_point": {
+        "lat": 15.39708,
+        "lon": 44.227821
+      },
+      "encoded_polyline": "qr`}A_wwlG_ByGwAoGoDqOASA[LsHFkEJyDd@}GF{@DkAA{@Iy@e@wBESKm@SuAAy@Dy@Bo@HqAJyBD{@`@eHJ_BJo@F[Pa@DIBGnGcJnAqBl@y@j@u@JOn@cAvE_GJOd@[b@Wb@SdA]vASl@EnIa@vBI~@?VEfMwAdBWdAc@fAaAl@cApCaH|BqGRc@NURS",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19980198"
+    },
+    {
+      "route_id": "20078949",
+      "bus_number": "7",
+      "route_name": "دار سلم ⟵ حزيز",
+      "headsign": "حزيز",
+      "points_count": 65,
+      "distance_km": 5.8,
+      "start_point": {
+        "lat": 15.280067,
+        "lon": 44.244281
+      },
+      "end_point": {
+        "lat": 15.229962,
+        "lon": 44.251596
+      },
+      "encoded_polyline": "mkg|Awm`mGRMZMPGjIgCx@_@tBm@p@SnCy@vCy@bMkDdEqA~C}@fHkBhNcEHCNElHyBhCu@lBk@f@OfGiBLEhA]~KaDlFaB~EwAHC`KqC|@UbCa@bD_@lF@rHLt@@zCHfCBdEGx@G`CQrFc@vBM~CEvDHfADj@FD?XDt@HbJ`AD?tEh@LBtGt@h@HnHz@`Eh@`KhAxBVnFn@h@FxAPF?`KlAb@D",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20078949"
+    },
+    {
+      "route_id": "19985848",
+      "bus_number": "7",
+      "route_name": "دار سلم ⟵ شميلة",
+      "headsign": "شميلة",
+      "points_count": 32,
+      "distance_km": 3.12,
+      "start_point": {
+        "lat": 15.280519,
+        "lon": 44.244499
+      },
+      "end_point": {
+        "lat": 15.306834,
+        "lon": 44.234521
+      },
+      "encoded_polyline": "gng|Aco`mGWT]T_AXcBf@cCp@yAd@e@XwCt@cBh@aBh@yBl@QD}JnCkD~@_Bd@}D`AoGhBe@Lo@PwHrBaBb@{GdB{JhC[J_J|BWFmL`D{GbBoA\\kIxBkNrD",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19985848"
+    },
+    {
+      "route_id": "20051586",
+      "bus_number": "7",
+      "route_name": "دارس ⟵ وادي احمد",
+      "headsign": "وادي احمد",
+      "points_count": 91,
+      "distance_km": 3.05,
+      "start_point": {
+        "lat": 15.434159,
+        "lon": 44.214005
+      },
+      "end_point": {
+        "lat": 15.453772,
+        "lon": 44.198294
+      },
+      "encoded_polyline": "one}AqpzlGg@tBMFMHKLqBbDCDm@t@cAz@m@h@c@d@_AdBwAfA_Ab@yAn@KFg@PwAd@uAz@MJo@HkBFuAGkA]Op@p@rGEh@_A|@GR\\pAIP_AvAe@nAG\\Mt@yA|B_Az@g@^_AZuAp@cAz@CB]ZGFWb@YHOFOFqBj@IB}@RY@YDC?YBo@Va@Nu@ReBb@_@N]VYb@[l@a@Zy@j@}@^g@Li@?GAk@GyBPyAVOJMHIHW\\EPCZ?LCLGFuAb@_Bh@aDfAgBz@mAz@}@h@aAh@C@eAb@k@J",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051586"
+    },
+    {
+      "route_id": "19954486",
+      "bus_number": "7",
+      "route_name": "دوار الاربعين ⟵ الحصبة",
+      "headsign": "الحصبة",
+      "points_count": 110,
+      "distance_km": 3.76,
+      "start_point": {
+        "lat": 15.385154,
+        "lon": 44.242854
+      },
+      "end_point": {
+        "lat": 15.380992,
+        "lon": 44.213441
+      },
+      "encoded_polyline": "e|{|Ayd`mGx@xFj@zD\\zBv@hFp@rEBh@@j@N~At@tHv@zJ@FDLDJ@BFXFXDXBZ@V@V?X?LALALAL@L?LLlAE`AGRKNa@ZmAF?DAD@D@BBBbAGZ?TFLHLJPRTlD^hEHfB?pBGrCQhEZ|C@HBVl@zDPfARhBF\\Pn@N`@FLf@vAl@`Ah@|@n@bAp@bAXh@L`@Lj@HrAEz@Mx@Y~@GLIBKBI@I?GCG?eAq@gBiAC?CBCBAB?D?DfBjArAt@DJBFBDBJ?JAZWzAGrABv@Pr@T`@j@bAl@jAd@|@f@nBb@rBoAd@o@^i@b@gA~@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19954486"
+    },
+    {
+      "route_id": "20079048",
+      "bus_number": "7",
+      "route_name": "ريماس الكميم ⟵ باب اليمن",
+      "headsign": "باب اليمن",
+      "points_count": 85,
+      "distance_km": 4.38,
+      "start_point": {
+        "lat": 15.327827,
+        "lon": 44.199159
+      },
+      "end_point": {
+        "lat": 15.34919,
+        "lon": 44.216174
+      },
+      "encoded_polyline": "}up|AwswlGsFVoG\\mELmDN_CHyGNcAFUA{@AgAGwBM{FK_DI?WAcD@cJAu@b@}B`@uB`@gCb@{C`@qCD_@?_CdAE`@HvDBrBAFCDC@C?E?ICECCIC{@?s@?wD@g@Ha@?[DIwBEKKeCQsD?Gi@?sA?cEDA}BGcA@mB{D_AoASwA[_A]cBg@i@a@y@]}@i@]ImBaA_EyCcAu@u@u@Y[YUg@_@i@[}Ay@_Ae@aA_@MEMCSMQKkAW}AUaCe@aAYy@]SQMkE",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20079048"
+    },
+    {
+      "route_id": "20023045",
+      "bus_number": "7",
+      "route_name": "ريماس ⟵ جولة 45",
+      "headsign": "جولة 45",
+      "points_count": 44,
+      "distance_km": 3.19,
+      "start_point": {
+        "lat": 15.327827,
+        "lon": 44.199159
+      },
+      "end_point": {
+        "lat": 15.331472,
+        "lon": 44.227773
+      },
+      "encoded_polyline": "}up|AwswlGV?EkE?}ANwBXwBXwA@MHi@D_@Fs@Hw@BiA@qBAeDMgGa@aGUwF?g@GsAgAgQGaACa@[eGQgDQsDQcECk@BYQ}EEq@MkCW_HIyASmBeCyO_@qB_@gB_@qAo@eAgCuDMYeA_BSR",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20023045"
+    },
+    {
+      "route_id": "20051590",
+      "bus_number": "7",
+      "route_name": "سعوان (محطة ظفار) ⟵ الاربعين (البريد)",
+      "headsign": "الاربعين (البريد)",
+      "points_count": 26,
+      "distance_km": 1.56,
+      "start_point": {
+        "lat": 15.378782,
+        "lon": 44.240041
+      },
+      "end_point": {
+        "lat": 15.370605,
+        "lon": 44.245233
+      },
+      "encoded_polyline": "ktz|Ags_mGgAoDcEeOUs@@YBQHSLS\\_@pBk@dAKl@Gp@?pA?nGB\\?vBAxCAJ?bFo@|@KxFq@dC[~AOxB\\VJ",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051590"
+    },
+    {
+      "route_id": "20051403",
+      "bus_number": "7",
+      "route_name": "سعوان ⟵ العشة",
+      "headsign": "العشة",
+      "points_count": 73,
+      "distance_km": 3.56,
+      "start_point": {
+        "lat": 15.379595,
+        "lon": 44.235104
+      },
+      "end_point": {
+        "lat": 15.389134,
+        "lon": 44.263935
+      },
+      "encoded_polyline": "oyz|Akt~lGu@m@LW|@wAr@qA`@s@Ay@?GAcAEcEEoCI}ARERGPGRIPKFEFGEKWy@gAoDcEeOUs@m@sAMYM[Ys@iCeEsBcDKOs@}AuAwEc@{Ae@_BcA_CEE{@eBm@eAkA{BIMc@m@aC{Dg@eBu@uDIYQi@s@kAEGKQg@}@c@w@oAkCuAoBOSsAkBeBqB}AaBiAaAwAyA]k@GW@WV{@|@uATk@Jo@VoFJeBFcAF_BGsBEQ",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051403"
+    },
+    {
+      "route_id": "19954504",
+      "bus_number": "7",
+      "route_name": "سعوان ⟵ فرزة الحصبة",
+      "headsign": "فرزة الحصبة",
+      "points_count": 97,
+      "distance_km": 3.32,
+      "start_point": {
+        "lat": 15.379595,
+        "lon": 44.235104
+      },
+      "end_point": {
+        "lat": 15.380992,
+        "lon": 44.213441
+      },
+      "encoded_polyline": "oyz|Akt~lG|ClBs@rAWd@qAzBYf@o@jAZ`DDd@@NB^}Iv@c@F_@Dm@FcAHu@FWDWBkALmAF?DAD@D@BBBbAGZ?TFLHLJPRTlD^hEHfB?pBGrCQhEZ|C@HBVl@zDPfARhBF\\Pn@N`@FLf@vAl@`Ah@|@n@bAp@bAXh@L`@Lj@HrAEz@Mx@Y~@GLIBKBI@I?GCG?eAq@gBiAC?CBCBAB?D?DfBjArAt@DJBFBDBJ?JAZWzAGrABv@Pr@T`@j@bAl@jAd@|@f@nBb@rBoAd@o@^i@b@gA~@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19954504"
+    },
+    {
+      "route_id": "20053160",
+      "bus_number": "7",
+      "route_name": "سوق الخضار ⟵ مدينة سبأ ⟵ حي الصحة",
+      "headsign": "حي الصحة",
+      "points_count": 67,
+      "distance_km": 4.52,
+      "start_point": {
+        "lat": 15.397035,
+        "lon": 44.176795
+      },
+      "end_point": {
+        "lat": 15.37979,
+        "lon": 44.204791
+      },
+      "encoded_polyline": "of~|A_hslGjAoALO|@aA|AyBbCiD`@i@`@i@dByBtBuCfA_BV]dAmDh@iBb@wBnHbBhAXp@ZV_@DG@Gd@uANi@Nk@Je@Jg@Jg@Hc@rCFxDLvB?|BAvB?AuC?eBbGGUqCXeAVaAJm@PYbBa@DEBICe@QkIiB??SjB?b@A|DCAsBAgAOyREmFCiCdByG`AwGj@iF\\}A|Cl@\\eBjAwGd@{B^oBv@aE\\sC",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20053160"
+    },
+    {
+      "route_id": "19993322",
+      "bus_number": "7",
+      "route_name": "سوق علي محسن ⟵ الثلاثين",
+      "headsign": "شارع التلفزيون",
+      "points_count": 46,
+      "distance_km": 2.99,
+      "start_point": {
+        "lat": 15.398952,
+        "lon": 44.178512
+      },
+      "end_point": {
+        "lat": 15.396276,
+        "lon": 44.205126
+      },
+      "encoded_polyline": "mr~|AurslGvAoAbCaC`@YdCkC`AuBz@{Dt@uGLoCBw@?u@@m@CeAQwAM}BEwBEuF?YIyDIoCOoCG}@KeAOiCQgBQsBc@eFa@kFMkC?{AJyBPaBn@qD`AmFt@eEF]DWDW@SB[HkA?sAK_DEoAEoAW}G",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19993322"
+    },
+    {
+      "route_id": "20023089",
+      "bus_number": "7",
+      "route_name": "شارع 24 ⟵ شميلة",
+      "headsign": "شميلة",
+      "points_count": 39,
+      "distance_km": 2.74,
+      "start_point": {
+        "lat": 15.294087,
+        "lon": 44.252641
+      },
+      "end_point": {
+        "lat": 15.307727,
+        "lon": 44.237704
+      },
+      "encoded_polyline": "acj|A_bbmGOPSLaJnFeDjBoHdEwAx@c@VqAh@YNYVk@r@u@bAg@x@_AxAmB`C_CnD_Ar@u@`@aCyDsAnAkBzBIP`@dBp@jCh@tBb@jBXfAFZb@dB`@lB{JrDmCbA{NtFMDDRZpDJhAJA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20023089"
+    },
+    {
+      "route_id": "20022920",
+      "bus_number": "7",
+      "route_name": "شارع 45 ⟵ باب اليمن",
+      "headsign": "باب اليمن",
+      "points_count": 48,
+      "distance_km": 3.16,
+      "start_point": {
+        "lat": 15.329654,
+        "lon": 44.225104
+      },
+      "end_point": {
+        "lat": 15.35162,
+        "lon": 44.219516
+      },
+      "encoded_polyline": "iaq|A{u|lGi@aCMe@Yo@w@mAq@_AOQi@}@[SeA_BIW@[F[RM`FuAI[sEvA_B^IFg@Va@PmC|@sEbBqEbBcA^cAd@eFhBgHzBmHrCgHnCg@RaAb@uAp@UJIBcA^aHvB{@VmHpB{Af@eBd@uAb@}Ar@cBd@yF|A}HpBiAXIB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20022920"
+    },
+    {
+      "route_id": "19993324",
+      "bus_number": "7",
+      "route_name": "شارع الاربعين ⟵ نقم",
+      "headsign": "نقم",
+      "points_count": 61,
+      "distance_km": 3.88,
+      "start_point": {
+        "lat": 15.380029,
+        "lon": 44.244308
+      },
+      "end_point": {
+        "lat": 15.35708,
+        "lon": 44.224793
+      },
+      "encoded_polyline": "e|z|A}m`mGRGpBk@dAKl@Gp@?pA?nGB\\?vBAxCAJ?bFo@|@KxFq@dC[~AOxB\\VJj@RNFbBdA|ExC~FnDbFrCtA|@bC~AdChB`AbAd@x@nBpFlF`ORj@vDjJr@nBFj@Ij@IPY^OTPBdA`@dAr@|@dA^t@b@xA\\vCRdATrAH^VpA|BdFh@~@^^`@z@\\n@f@n@p@`Bn@xC^rB@nB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19993324"
+    },
+    {
+      "route_id": "20148401",
+      "bus_number": "7",
+      "route_name": "شارع الثلاثين ⟵ المدينة الجوية",
+      "headsign": "المدينة الجوية",
+      "points_count": 57,
+      "distance_km": 2.96,
+      "start_point": {
+        "lat": 15.396398,
+        "lon": 44.173683
+      },
+      "end_point": {
+        "lat": 15.411405,
+        "lon": 44.170422
+      },
+      "encoded_polyline": "ob~|AotrlGwAbC{CdFwCtEuCfD_CtCuAxAs@r@SRwFvFiBjBGVmAhAiD~C}CjD}EsIS\\e@v@UI_AYSEaBa@cAWcAYu@Qa@K[IJk@H[b@c@t@u@x@}@fAkAz@q@NYf@_Af@iCqAi@a@QaCoA}Bi@eA]{@[YUIQgAm@cAUoC{@MLQHKFUJk@XQN[TS`@aAhA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20148401"
+    },
+    {
+      "route_id": "20148404",
+      "bus_number": "7",
+      "route_name": "شارع الثلاثين ⟵ شملان الهايبر",
+      "headsign": "شملان الهايبر",
+      "points_count": 37,
+      "distance_km": 3.28,
+      "start_point": {
+        "lat": 15.396398,
+        "lon": 44.173683
+      },
+      "end_point": {
+        "lat": 15.404987,
+        "lon": 44.150698
+      },
+      "encoded_polyline": "ob~|AotrlGwAbC{CdFwCtEuCfD_CtCuAxAs@r@SRwFvFiBjBGVmAhAiD~C}CjDaBzA}@RiAT[BcDbBwCxAgMhGMJGLCL?H?FhC~HdA~ClE|MBHBJvCnIz@|B`ExKv@tBx@bC",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20148404"
+    },
+    {
+      "route_id": "20051603",
+      "bus_number": "7",
+      "route_name": "شعوب ⟵ الامجاد",
+      "headsign": "الامجاد",
+      "points_count": 69,
+      "distance_km": 5.0,
+      "start_point": {
+        "lat": 15.359636,
+        "lon": 44.215028
+      },
+      "end_point": {
+        "lat": 15.394857,
+        "lon": 44.213215
+      },
+      "encoded_polyline": "w|v|A}vzlGaBm@cA[kBq@cAYsCu@cBc@_BOaE_@aBOWCcGYqBEaDIeDCgD?gFSWCgBEi@A{LY{LAgGAuBEkBQwAYKCeEsAiA_@oAa@o@[i@WUKk@[eAq@gBiAw@k@yCwB{AgAcAu@eFgDuBkA}Ao@iAg@oGuCyAo@oDeAgA]yA_@_Ai@eAm@[SS^qB|C]r@Qj@a@~A}@hDiAtEoApEwAfF}@xCe@~@]r@gDlGGTEXItASvJ",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051603"
+    },
+    {
+      "route_id": "19954397",
+      "bus_number": "7",
+      "route_name": "شعوب ⟵ الحصبة",
+      "headsign": "الحصبة",
+      "points_count": 61,
+      "distance_km": 2.42,
+      "start_point": {
+        "lat": 15.359636,
+        "lon": 44.215028
+      },
+      "end_point": {
+        "lat": 15.380992,
+        "lon": 44.213441
+      },
+      "encoded_polyline": "w|v|A}vzlGa@@aAFeFj@gDVmBFS@q@DcDTiBLuDTaBAO?Q@M@iBKYCUC_@CWAUAWAU?qBFoIl@WCI?O?M@}@JU@cAHW@K@IBK@IDe@Dm@De@@UAQCaCc@}Cc@aAM}@GsFIcGGYAYAYA[?O@yDJyFJkAFWFoAd@o@^i@b@gA~@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19954397"
+    },
+    {
+      "route_id": "20051601",
+      "bus_number": "7",
+      "route_name": "شعوب ⟵ شارع مارب جولة اية",
+      "headsign": "شارع مارب جولة اية",
+      "points_count": 67,
+      "distance_km": 4.54,
+      "start_point": {
+        "lat": 15.359636,
+        "lon": 44.215028
+      },
+      "end_point": {
+        "lat": 15.397313,
+        "lon": 44.22817
+      },
+      "encoded_polyline": "w|v|A}vzlGaBm@cA[kBq@cAYsCu@cBc@_BOaE_@aBOWCcGYqBEaDIeDCgD?gFSWCgBEi@A{LY{LAgGAuBEkBQwAYKCeEsAiA_@oAa@o@[i@WUKk@[eAq@gBiAw@k@yCwB{AgAcAu@eFgDuBkA}Ao@iAg@oGuCyAo@oDeAgA]yA_@_Ai@eAm@[SQIkJoEkEsBKEcCcA_MgF}@e@WQMUGMIKOCM?ODIH",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051601"
+    },
+    {
+      "route_id": "20051472",
+      "bus_number": "7",
+      "route_name": "شعوب ⟵ كلية المجتمع",
+      "headsign": "كلية المجتمع",
+      "points_count": 116,
+      "distance_km": 8.15,
+      "start_point": {
+        "lat": 15.359636,
+        "lon": 44.215028
+      },
+      "end_point": {
+        "lat": 15.406533,
+        "lon": 44.248975
+      },
+      "encoded_polyline": "w|v|A}vzlGaBm@cA[kBq@cAYsCu@cBc@_BOaE_@aBOWCcGYqBEaDIeDCgD?gFSWCgBEi@A{LY{LAgGAuBEkBQwAYKCeEsAiA_@oAa@o@[i@WUKk@[eAq@gBiAw@k@yCwB{AgAcAu@eFgDuBkA}Ao@iAg@oGuCyAo@oDeAgA]yA_@_Ai@eAm@[SQIkJoEkEsBKEcCcA_MgF}@e@WQMUGMIKOCM?ODIHa@Mi@Q[M{@]}CsAoB{@mCw@cCw@}@UaA_@y@e@w@q@u@aAo@cA_AaB_A_BuBwDm@iAu@mAa@q@u@kA[]cB}A[WkEqDkB}AcBwAmB}A{BmBsEyDqAiAcAu@kCyBUQuAgAfGmGrAcArAmAjDkCXWnCuBpEsD|BS\\EtCcDpGiGoAw@aHuDkCwA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051472"
+    },
+    {
+      "route_id": "20148403",
+      "bus_number": "7",
+      "route_name": "شملان الهايبر ⟵ شارع الثلاثين",
+      "headsign": "شارع الثلاثين",
+      "points_count": 38,
+      "distance_km": 3.26,
+      "start_point": {
+        "lat": 15.404931,
+        "lon": 44.150806
+      },
+      "end_point": {
+        "lat": 15.396398,
+        "lon": 44.173683
+      },
+      "encoded_polyline": "yw_}AqenlGy@{BkBaFeEeLqCqIIUmCcImCgIqAkEe@sACM@MDKFIrOyH~@c@pDiBHShAU|@S`B{A|CkDhD_DlAiAPE\\a@jDoD~CuCPQr@w@nAwAdCqCd@k@dCqCbCeEhEoHh@y@QK",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20148403"
+    },
+    {
+      "route_id": "19955683",
+      "bus_number": "7",
+      "route_name": "شميلة (شارع خولان) ⟵ باب اليمن",
+      "headsign": "باب اليمن",
+      "points_count": 68,
+      "distance_km": 5.72,
+      "start_point": {
+        "lat": 15.307954,
+        "lon": 44.239083
+      },
+      "end_point": {
+        "lat": 15.35162,
+        "lon": 44.219516
+      },
+      "encoded_polyline": "uyl|Agm_mGwDuJOW_@w@IQMJkB`AWH{At@qG`D[Lo@VgFvBw@d@c@TcB~@Yw@i@qAWi@MJ_IdG}DjDwEvEIJCNcLvLmCtCy@`@eC|@mKxD{C`AoDjB}DrAeFdBeHtBuCz@sEvA_B^IFg@Va@PmC|@sEbBqEbBcA^cAd@eFhBgHzBmHrCgHnCg@RaAb@uAp@UJIBcA^aHvB{@VmHpB{Af@eBd@uAb@}Ar@cBd@yF|A}HpBiAXIB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19955683"
+    },
+    {
+      "route_id": "19985969",
+      "bus_number": "7",
+      "route_name": "شميلة ⟵ الاصبحي ⟵ بيت بوس",
+      "headsign": "الاصبحي ⟵ بيت بوس",
+      "points_count": 76,
+      "distance_km": 5.89,
+      "start_point": {
+        "lat": 15.306866,
+        "lon": 44.234381
+      },
+      "end_point": {
+        "lat": 15.278457,
+        "lon": 44.219767
+      },
+      "encoded_polyline": "}rl|A{o~lGzDcAjIyB|HsBlJcClLaDvJeCjGgB|A[b@MrA]rHsBzC{@pA]tHqBdBe@lEkAhGaBJ`ALn@Ht@Hp@b@~DZxC?^b@jDd@dFJf@Fz@@h@n@tFHz@Bz@?bBDnHAt@@vBDP@|@@bAET?|@?lF?L?l@C~G?PCtDCvBFPA|@?j@AzF?bB?VBfH@bA[t@ILKDOFeJe@Cb@jGZvCJtEVhG\\pJf@lDPp@Dj@N~HZLBJBTRD_@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19985969"
+    },
+    {
+      "route_id": "18800748",
+      "bus_number": "7",
+      "route_name": "شميلة ⟵ الحثيلي",
+      "headsign": "الحثيلي",
+      "points_count": 62,
+      "distance_km": 5.16,
+      "start_point": {
+        "lat": 15.306834,
+        "lon": 44.234521
+      },
+      "end_point": {
+        "lat": 15.283179,
+        "lon": 44.269908
+      },
+      "encoded_polyline": "url|Awp~lGg@iBW}@}@qDWmACKYgEImA[qDESwDuJOW_@w@IQiByC[i@w@oAfBwAjDeCjB}AfA_ARUjAkAz@}@^WdCoBnBmAJGjDyCfCsBvB}BtCkDvEoFlCoCtG_HjGwGnH_IHKrJyJpBwBFGTY\\_@z@}@z@}@`D}C|D}Dz@{@xBqBdHaHlBmBvBiClCiDjCaDrBgCbFgGzAiBjCgDRQTM\\G`@I",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/18800748"
+    },
+    {
+      "route_id": "20023104",
+      "bus_number": "7",
+      "route_name": "شميلة ⟵ بينون",
+      "headsign": "بينون",
+      "points_count": 26,
+      "distance_km": 2.19,
+      "start_point": {
+        "lat": 15.305926,
+        "lon": 44.234716
+      },
+      "end_point": {
+        "lat": 15.292977,
+        "lon": 44.227173
+      },
+      "encoded_polyline": "aml|A_r~lGdBpGjAnEvDdO\\rAf@rBnAbFjC`KFTRdADPfAQx@IrCu@pEsArGmBt@A~Eg@bEg@vAQTCNChB[dCKfAEbFN",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20023104"
+    },
+    {
+      "route_id": "19985849",
+      "bus_number": "7",
+      "route_name": "شميلة ⟵ دار سلم",
+      "headsign": "دار سلم",
+      "points_count": 33,
+      "distance_km": 3.12,
+      "start_point": {
+        "lat": 15.306866,
+        "lon": 44.234381
+      },
+      "end_point": {
+        "lat": 15.280405,
+        "lon": 44.244108
+      },
+      "encoded_polyline": "}rl|A{o~lGzDcAjIyB|HsBlJcClLaDvJeCjGgB|A[b@MrA]rHsBzC{@pA]tHqBdBe@lEkAhGaBJCjBi@pA[fA[VGNErEuAdEmAnBe@f@Oj@KxIcCf@M\\Cb@G",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19985849"
+    },
+    {
+      "route_id": "20023090",
+      "bus_number": "7",
+      "route_name": "شميلة ⟵ شارع 24",
+      "headsign": "شارع 24",
+      "points_count": 46,
+      "distance_km": 2.64,
+      "start_point": {
+        "lat": 15.307727,
+        "lon": 44.237704
+      },
+      "end_point": {
+        "lat": 15.29401,
+        "lon": 44.252549
+      },
+      "encoded_polyline": "ixl|Asd_mGnBs@PG|EeBhBo@dC}@w@sBw@oBpEgBvEeBzAe@NEK[e@kBnFqB~Aa@FEBI?KM[m@wA_AgCM[m@}A{@wBj@g@^Yb@e@`CoDlBaCdBuCv@cADE|@gAv@Yp@Yh@[jAs@tHgEnAu@tAw@zEsCxA}@t@a@TOJE",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20023090"
+    },
+    {
+      "route_id": "19980028",
+      "bus_number": "7",
+      "route_name": "صرف ⟵ جولة مصعب ⟵ الجمنة",
+      "headsign": "الجمنة",
+      "points_count": 102,
+      "distance_km": 7.1,
+      "start_point": {
+        "lat": 15.437294,
+        "lon": 44.255369
+      },
+      "end_point": {
+        "lat": 15.421121,
+        "lon": 44.214133
+      },
+      "encoded_polyline": "abf}AasbmGiDtEyDlFkGnIiA|AkBfCkE~FMNaArAW\\iF|GU\\a@l@_@l@ILWb@Wr@U|@MhAGr@AhB?\\?HErNAzCC|EAhFE~N?zDArDCjI?lA?lBFdEL`J?\\?xA?^?~A@XDT@`JLlN@rALxB\\hH?N?LBXBVf@hIBb@@V?R?NARCPIj@KZINGFEDAFAF@HDDDDDBH@FAvVlDtDx@ND`@Hn@NxG`BbInB`LtCZHf@LtJdCdAVdATjAPVDxAHbBBj@CVA`@AlBQhCYhRsB~Da@~BYn@AdCSx@G`AEt@Ch@Al@B",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19980028"
+    },
+    {
+      "route_id": "20082773",
+      "bus_number": "7",
+      "route_name": "ضبوة ⟵ الحثيلي",
+      "headsign": "الحثيلي",
+      "points_count": 30,
+      "distance_km": 3.21,
+      "start_point": {
+        "lat": 15.265411,
+        "lon": 44.282245
+      },
+      "end_point": {
+        "lat": 15.282388,
+        "lon": 44.270992
+      },
+      "encoded_polyline": "yod|A_{gmG?MC[KaA]}ByA}FQo@mAiFEu@mE_Fc@{@e@_A{@mA}C~Du@`AaFvGyJnMkGjIoFhHsBjCUVeCbDuAhBY^gNtQ}HbKa@j@oCtDyBvDCD",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20082773"
+    },
+    {
+      "route_id": "20082762",
+      "bus_number": "7",
+      "route_name": "عصر ⟵ التحرير",
+      "headsign": "التحرير",
+      "points_count": 106,
+      "distance_km": 6.17,
+      "start_point": {
+        "lat": 15.341371,
+        "lon": 44.167109
+      },
+      "end_point": {
+        "lat": 15.356632,
+        "lon": 44.20665
+      },
+      "encoded_polyline": "qjs|AmkqlGRBScEE}@K{AEq@AUAUCW?GC]O_D[aFg@_IgA{Rm@}JQmC[gFs@{Lu@qLACOsCm@sJKwAc@{HaAyOWoGk@sIOcCHAIqBO{B[oCGi@ACCACAC?W?qFx@K?IGGOM_Ag@iAw@cAKq@S}Ag@eEk@sE]sCQa@_AoA}CuEo@Jw@NiBZaAToB^E@E?C@{@Nu@mIEqAGwAI{AdDa@z@ODBFBD?L?TAbA?`D@~@@|AFJS]Wo@EoAAaCCoA@mAFE@CBAD}@HmBRs@Ho@@k@@cCOwAKG?_@C_D[aAKSAi@G_AC}B?wA?e@Ak@G",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20082762"
+    },
+    {
+      "route_id": "20051617",
+      "bus_number": "7",
+      "route_name": "عصر ⟵ الصباحة",
+      "headsign": "الصباحة",
+      "points_count": 215,
+      "distance_km": 6.97,
+      "start_point": {
+        "lat": 15.340261,
+        "lon": 44.159691
+      },
+      "end_point": {
+        "lat": 15.339224,
+        "lon": 44.114609
+      },
+      "encoded_polyline": "scs|Aa}olGVr@DZARATKXSXcAl@gBfA_FbCUJW\\Kb@@f@L^TVVNZD^A^QhC}AZKZCP@PDXL~BrBX`@HPHV@P?TGh@g@xDE~@BdARjBH`AHt@TnAJTRZVL\\L|@Hz@Fv@Jn@\\x@dA~AtBb@`AZ`AB\\APKRUPc@LiDd@]J[NUP[t@e@fBMLCP?PBNJLLHDVAn@Gt@o@nDs@vDeAhFgAzCYr@_@`@[J[?eEw@o@Eq@@cAAgDCWJY\\Kb@B^nBbHNv@B`AEd@]rBKb@Q\\UPYHuBRM@MDKDMDKFIHIJIJQVMVMXGZGt@APCNGNGLKJKJMHmBz@OHKLGPCP?PDRFNLLNFPDP?PCrHmANCLAJ@LDHHFJBJVvAFPJLPHPDP?PCNKLMFQZwBDMHKJIJCNAL?LDJHHJDJ@L?LALEJa@dBGVGTCVAVAV@V@VPlBLnAj@bGZnC^pDHdAJhATfANd@Th@d@x@jAxAfElErAjBtArChAdDj@dBJh@Hf@F|@@zAAdCMjKElBEzBQbEAPCNQzBIr@Gj@OnASlAg@|Ce@|Ck@|CGf@C`@A\\@Z?z@P^",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051617"
+    },
+    {
+      "route_id": "19961500",
+      "bus_number": "7",
+      "route_name": "عصر ⟵ باب اليمن (صغير)",
+      "headsign": "باب اليمن",
+      "points_count": 71,
+      "distance_km": 5.73,
+      "start_point": {
+        "lat": 15.341548,
+        "lon": 44.169618
+      },
+      "end_point": {
+        "lat": 15.349594,
+        "lon": 44.220125
+      },
+      "encoded_polyline": "uks|Ac{qlGO_D[aFg@_IgA{Rm@}JQmC[gFs@{Lu@qLACOsCm@sJKwAc@{HaAyOWoGk@sIOcCWmFYgCOeAIo@]cB{@_DW}@{@{Cg@gBe@_Bi@kBWcAw@iCq@_Cw@mCMc@{@}C}@eD_@qA}AkFGWq@wCG_@kAeIM{@]oBaAmHOqAoAsJ[iBBM?MIo@Cg@HSLKXS`FmCh@[`@K`@Gl@CN?GUQi@e@y@MW}@}BEQo@yC[qAMY",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19961500"
+    },
+    {
+      "route_id": "19980138",
+      "bus_number": "7",
+      "route_name": "عصر ⟵ جولة عمران",
+      "headsign": "جولة عمران",
+      "points_count": 210,
+      "distance_km": 9.96,
+      "start_point": {
+        "lat": 15.341877,
+        "lon": 44.169421
+      },
+      "end_point": {
+        "lat": 15.421062,
+        "lon": 44.191119
+      },
+      "encoded_polyline": "wms|A{yqlGk@OiH}AoAWiGqA{@UcA]YMUQe@[m@i@a@]cBwAkBgBcGmFyAsA{AgA_BoAuAk@uA_@qAIs@@qCPyBNu@BeDLwF^iCP{CP{CPo@DoAHgEVk@DoDP_H^mDTM@kA?kAMSAiCk@oAYmIwBWIsIsBqAa@kDeAs@]wIgG_@Wm@a@k@_@EIEIGEIECAICI?I@I@EBEBUSUOQMSKGCKGa@IICMC]EQAYCS?[@i@DgB\\_B\\iCj@wGpAqB^kSbEo@PGBWFWFUFKBMB]HWF{AZc@J{@PUFa@HOBQDOBq@PQDMDc@LUHq@N[JeA`@aAZu@Z}@\\kC|@UHYHe@L[Ja@LUHw@Zu@Xy@Z_A\\E@uBv@QF_A\\eA`@iBp@w@VoAR}@@_AEc@EeAMy@[k@W_@YMKk@c@u@w@y@w@i@i@s@u@m@m@q@u@]_@QSs@o@kAkAcCcCOMiAqAqAoAs@q@_A}@{@aAw@w@o@u@WY[[KK}@{@cB_Bu@u@GGc@e@}@}@s@m@o@m@y@o@}@q@k@K[S{LqGwAs@kCwAqAs@aE{B_BaAcBw@_C{@g@Qg@Kk@Mg@EyAQwAKeKeAcBQ_Hu@sBSo@E_AIwCWgAKe@Ka@IcD}@}BeAgC{AMi@{@_A}D_GIMiAiBUa@MSQcA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19980138"
+    },
+    {
+      "route_id": "20051624",
+      "bus_number": "7",
+      "route_name": "عصر ⟵ جولة فلسطين (المصباحي)",
+      "headsign": "جولة فلسطين (المصباحي)",
+      "points_count": 55,
+      "distance_km": 4.08,
+      "start_point": {
+        "lat": 15.341179,
+        "lon": 44.169365
+      },
+      "end_point": {
+        "lat": 15.320349,
+        "lon": 44.198125
+      },
+      "encoded_polyline": "kis|AoyqlGE?EBEDCF?F@FBFDDF@F@t@C\\CzCSdEUzDWbAMt@W`Ac@x@i@n@o@NSJO\\i@Xw@b@sAd@yAvAuEFUdBmFfDeKlDmJj@uAzA}DrBqFt@kB~@iCnB}EL[Te@R_@lCgFfCaEtAyB|@{AfCiELUbFkIf@y@|G{KvC}EfBcDvCmErFqJ|E{H",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051624"
+    },
+    {
+      "route_id": "20022986",
+      "bus_number": "7",
+      "route_name": "عصر ⟵ حده ⟵ الرويشان",
+      "headsign": "حده ⟵ الرويشان",
+      "points_count": 39,
+      "distance_km": 4.14,
+      "start_point": {
+        "lat": 15.341548,
+        "lon": 44.169618
+      },
+      "end_point": {
+        "lat": 15.335101,
+        "lon": 44.198476
+      },
+      "encoded_polyline": "uks|Ac{qlGO_D[aFg@_IgA{Rm@}JQmC[gFs@{Lu@qLACOsCm@sJKwAc@{HaAyOWoGk@sIOcCHAIqBO{B[oCGi@TC^IrB]tF}@nBg@vCg@j@GpBMvAInCApCDfCF`AB~Lb@zAD",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20022986"
+    },
+    {
+      "route_id": "20107705",
+      "bus_number": "7",
+      "route_name": "فج عطان ⟵ بريد حده",
+      "headsign": "بريد حده",
+      "points_count": 83,
+      "distance_km": 4.28,
+      "start_point": {
+        "lat": 15.330584,
+        "lon": 44.18305
+      },
+      "end_point": {
+        "lat": 15.297521,
+        "lon": 44.175174
+      },
+      "encoded_polyline": "cgq|AaotlGzDhDpChCfB~AvBlBn@ZFDp@PvA^tBTh@?bAAzCUtBS`@?ZF|Af@ZFTB^?rHo@p@Cn@LVDN@`AN|@GtFu@x@IvBYp@KJ?JAJEnASnASfBUzAKdCEtAEvAIpGo@j@C`A?d@Bd@Fp@NdAVf@Pn@TxIhDlCdA~IlDhExALDPD^B`DP`AC~@IXEp@Ol@Sl@WLIbE{BpAo@jBcAzBiA`@KVCVBtD`DbAdAhAvBd@`BH`@P`AHz@TpBJv@lAvDRh@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107705"
+    },
+    {
+      "route_id": "20107626",
+      "bus_number": "7",
+      "route_name": "قاع القيضي ⟵ حزيز",
+      "headsign": "حزيز",
+      "points_count": 102,
+      "distance_km": 6.69,
+      "start_point": {
+        "lat": 15.172534,
+        "lon": 44.249425
+      },
+      "end_point": {
+        "lat": 15.229962,
+        "lon": 44.251596
+      },
+      "encoded_polyline": "ikr{A}mamGI[oDr@qBZeADwAHwB@eA?sCBmALmAPwF|Ag@Na@LcDj@aEXgEXmKh@cADK@{@HeFXoCM}Ks@_BIiCB}AJyB\\{A^aFxAyCv@w@PmBPa@BkD?gA?S?iC?cD?G?cBA}CA_HYiFO]?mDMM?y@EqCGM?k@Gy@IeDs@uCo@y@SeBk@}Ay@iCmAu@_@sAi@_ASe@I_@?s@C_AHaC\\w@`@YN]POHgBxBkB~BgAn@cAVgAJaAAuA_@mAq@aFaDoBoAqCuAo@S{@UiAY_BW_Fi@sGw@i@G_C[sDc@cAMc@GmDa@mKmAg@I[EmC[}Gw@QC{M}AWCCV",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107626"
+    },
+    {
+      "route_id": "20051471",
+      "bus_number": "7",
+      "route_name": "كلية المجتمع ⟵ شعوب",
+      "headsign": "شعوب",
+      "points_count": 112,
+      "distance_km": 8.74,
+      "start_point": {
+        "lat": 15.406533,
+        "lon": 44.248975
+      },
+      "end_point": {
+        "lat": 15.359636,
+        "lon": 44.215028
+      },
+      "encoded_polyline": "ya`}AckamGjCvA`HtDnAv@qGhGuCbD]D}BRqErDoCtBYVkDjCsAlAsAbAgGlG{AgAaDaB_EqBAZ`@TzCzAjAj@dB`AfAt@lAdArAbAh@b@^\\`B|AbG|EfCpB^ZlDxCvBlB~ExDx@|@\\^hAbBvAvBhDhGd@t@`AdB~@xA|@nAbAz@dAp@h@TfAXrC|@bCt@jBt@dDrAv@^LFTJ^Nb@N@DFNLHNDNAXAXD~@\\tFdC~CpAlD|ARJtHvDbGxCXLzDlBtH|BrF`CjGfCxBjAjFrDVRlDdCrBxAl@b@fBjArAt@d@VdAb@h@TvCbAfDjA~@VfD^rB?tA@|RBjQh@V@xFNfEBrBB~DDvABrADbET|E`@fAA~ANbBb@rCt@bAXjBp@bAZ`Bl@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051471"
+    },
+    {
+      "route_id": "19993318",
+      "bus_number": "7",
+      "route_name": "مازدا ⟵ التحرير",
+      "headsign": "التحرير",
+      "points_count": 90,
+      "distance_km": 4.19,
+      "start_point": {
+        "lat": 15.387585,
+        "lon": 44.207415
+      },
+      "end_point": {
+        "lat": 15.351631,
+        "lon": 44.206065
+      },
+      "encoded_polyline": "mk||AkgylG^r@^l@R\\Vd@HLFJJPRXt@x@Xb@NZLb@DJBLBL?HB\\R?x@Fr@Hp@BdA@x@AJ?f@A`BAxA?|@AvAEp@?|AEdBBfAEjA?lB@f@EZ?b@?z@Pn@Bd@@r@?nAC|CGn@Ar@A`ACvEGpCO~BIbCKvAObBOPArEk@fNaBdFe@xDa@nDi@zBWjGq@R?~AOvQoAT?DBB@D?DAH@xB\\tOtCr@Nl@FP?F@bBA`C?z@B|@JdALlCVTBl@F^Bn@D~BNl@@p@A",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19993318"
+    },
+    {
+      "route_id": "20079082",
+      "bus_number": "7",
+      "route_name": "مذبح ⟵ الجامعة الجديدة (تكاسي)",
+      "headsign": "الجامعة الجديدة (تكاسي)",
+      "points_count": 45,
+      "distance_km": 1.76,
+      "start_point": {
+        "lat": 15.37289,
+        "lon": 44.17868
+      },
+      "end_point": {
+        "lat": 15.364853,
+        "lon": 44.189404
+      },
+      "encoded_polyline": "qoy|AwsslGEISg@M[I[I[G]E]E]A]A]?_@@W@WBYDWDWHUHUJUhLwQpBeEfC{Fp@iBNaAHm@Bq@?s@AwBAu@DSHQHQNMNMNIRERChHJl@BfDFlDBt@?R@LU",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20079082"
+    },
+    {
+      "route_id": "20079025",
+      "bus_number": "7",
+      "route_name": "مذبح ⟵ حارة الدقيق شارع الاربعين",
+      "headsign": "حارة الدقيق شارع الاربعين",
+      "points_count": 21,
+      "distance_km": 1.13,
+      "start_point": {
+        "lat": 15.374937,
+        "lon": 44.17511
+      },
+      "end_point": {
+        "lat": 15.372241,
+        "lon": 44.165469
+      },
+      "encoded_polyline": "k|y|Am}rlGtCbBVVL^`AhDrAvEPn@b@|A^nAj@jDJj@VdB\\nBJ^X`AJ^Z~CLrCc@`Ck@tCEN",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20079025"
+    },
+    {
+      "route_id": "20046761",
+      "bus_number": "7",
+      "route_name": "نقم حديقة برلين ⟵ جولة تعز",
+      "headsign": "جولة تعز",
+      "points_count": 122,
+      "distance_km": 5.41,
+      "start_point": {
+        "lat": 15.35988,
+        "lon": 44.232221
+      },
+      "end_point": {
+        "lat": 15.336369,
+        "lon": 44.220155
+      },
+      "encoded_polyline": "g~v|Akb~lGQLb@xA\\vCRdATrAH^VpA|BdFh@~@^^`@z@\\n@f@n@p@`Bn@xC^rB@nBRA?kB]_CWcAUaAUi@Yw@[s@?MJO^QbEF|E?x@?j@@lBBd@@TEj@Kj@a@f@o@lDaGr@y@r@g@`Ac@NGhAWdAAj@BN?z@Pr@V\\Lt@Vv@h@HJ\\j@r@fBnAhDr@tANRTR^N`@Hh@AvCa@`C[\\Cb@AzEEzDCp@AJ?hFChKEj@@b@@h@Fd@Nd@TZV\\`@Tb@Pb@Nn@n@fD@j@ANELKLUHPh@\\KP?PDJLHPHRfB|FpArDf@tAZx@LZDNFTFXFp@Dj@NfCFfAFzANr@JvBJpB\\fFJzAPdCPG_@eGWiD?MOyBKmBYuE",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046761"
+    },
+    {
+      "route_id": "20051547",
+      "bus_number": "7",
+      "route_name": "نقم ⟵ شارع الاربعين",
+      "headsign": "شارع الاربعين",
+      "points_count": 67,
+      "distance_km": 4.13,
+      "start_point": {
+        "lat": 15.356979,
+        "lon": 44.224797
+      },
+      "end_point": {
+        "lat": 15.380081,
+        "lon": 44.244463
+      },
+      "encoded_polyline": "clv|A_t|lG?kB]_CWcAUaAUi@Yw@[s@?MJO^QbEF@i@sDA_AEw@Ws@g@m@}@wAuC[s@_@yAW}AQqAe@gDWgASg@IQy@qAaIwT[w@Uk@gEgLIUcAqCeAoCu@sAw@{@SSuFwDuIgFqCcBuA{@gFyCcB_ACAGCw@_@c@Mg@K_@Em@GsA@sDj@mFn@kGp@G?kFBw@?aGAwB?a@?y@F[@I@}A^c@Lg@N",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051547"
+    },
+    {
+      "route_id": "20107519",
+      "bus_number": "7",
+      "route_name": "هيلانة ⟵ الحثيلي",
+      "headsign": "الحثيلي",
+      "points_count": 20,
+      "distance_km": 1.49,
+      "start_point": {
+        "lat": 15.283148,
+        "lon": 44.284906
+      },
+      "end_point": {
+        "lat": 15.283007,
+        "lon": 44.271371
+      },
+      "encoded_polyline": "u~g|AukhmGDn@H|BPjFPtEh@dPNjECbAUvAEHmBlHw@rCMjAIfADjABZPtBx@xDb@`BPz@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20107519"
+    },
+    {
+      "route_id": "20051585",
+      "bus_number": "7",
+      "route_name": "وادي احمد ⟵ دارس",
+      "headsign": "دارس",
+      "points_count": 101,
+      "distance_km": 3.27,
+      "start_point": {
+        "lat": 15.453772,
+        "lon": 44.198294
+      },
+      "end_point": {
+        "lat": 15.434021,
+        "lon": 44.213957
+      },
+      "encoded_polyline": "aii}AinwlGj@KdAc@BA`Ai@|@i@lA{@fB{@`DgA~Ai@tAc@FGBM?MB[DQV]HILINKxAWxBQj@FF@h@?f@M|@_@x@k@`@[Zm@Xc@\\W^OdBc@t@S`@On@WXCB?XEXA|@SHCpBk@NGNGXIVc@FG\\[BCbA{@tAq@~@[f@_@~@{@xA}BLu@F]d@oA~@wAHQ]qAFS~@}@Di@q@sGNq@jA\\tAFjBGn@ILKtA{@vAe@f@QJGxAo@~@c@vAgA~@eBb@e@l@i@bA{@l@u@BEpBcDJMLILGETATAVBxBX??Q?qB@W@SDSd@eB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051585"
+    },
+    {
+      "route_id": "20051334",
+      "bus_number": "7",
+      "route_name": "وادي ظهر جولة شملان ⟵ جولة مذبح",
+      "headsign": "جولة مذبح",
+      "points_count": 62,
+      "distance_km": 5.27,
+      "start_point": {
+        "lat": 15.411098,
+        "lon": 44.146834
+      },
+      "end_point": {
+        "lat": 15.374282,
+        "lon": 44.175968
+      },
+      "encoded_polyline": "k~`}AulmlG|CsBdCoAxDmAvDgAnBi@`EcBJEnAi@XOVQVYRWTa@t@uAJQT_@TY\\_@\\UtHyD`JsE~H}DlF_C~Cw@`Bi@bGiBbCu@xS}GpC}@dAm@|@_A~B{BLMzGiGbFiFrE}EnGqErFiCZQbB}AhCaDpEuF~@kAjCaDdD{Dz@iAx@sAf@y@`AyA`@q@xDsGr@eAv@qAbAaBp@eAtA}BtAyBpAoBHORURU",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051334"
+    },
+    {
+      "route_id": "19954708",
+      "bus_number": "14",
+      "route_name": "التحرير ⟵ شارع تعز (الصافية)",
+      "headsign": "شارع تعز",
+      "points_count": 86,
+      "distance_km": 4.28,
+      "start_point": {
+        "lat": 15.35082,
+        "lon": 44.206337
+      },
+      "end_point": {
+        "lat": 15.333139,
+        "lon": 44.22076
+      },
+      "encoded_polyline": "seu|As`ylG|@I@EBCDAlAGAU{@gF~@Uz@QhASpA[@DVdAEL@HBJjAbEPj@\\VLSUs@uAyE`AYrCw@hB[~ASnDi@hBWv@MLCpFmAvBs@bBWrEgAD?B?D@B@n@fB@D@D@FTvDvDEvAPrB@bEErA?h@?~AClCApFAJ|A@p@@D@BD?B?DC@EOsCGsAOiCMqCK_BKeBUyC]sFSkDUsCEs@KuB_@eGWiD?MOyBKmBYuExBe@bAQREdB]zAKtCEzAI",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19954708"
+    },
+    {
+      "route_id": "19954724",
+      "bus_number": "14",
+      "route_name": "التحرير ⟵ شارع هايل",
+      "headsign": "شارع هايل",
+      "points_count": 109,
+      "distance_km": 5.59,
+      "start_point": {
+        "lat": 15.353338,
+        "lon": 44.203292
+      },
+      "end_point": {
+        "lat": 15.359661,
+        "lon": 44.17456
+      },
+      "encoded_polyline": "kuu|AqmxlG\\bAIpBTnBv@l@bBjANjBK~CPdCn@nCPx@\\fB|AtEDRBHTv@b@PPf@NBd@GXCt@GfCQxAMF?RETKJeAxAuApAu@^K\\Gh@Ih@Ed@Cp@B\\HL?^Nz@v@n@Zn@b@\\TlBR@HXzEH?n@lJb@tIz@xOb@vHh@~JuBXcEj@cAH_CRaCVcAJ}@Jw@LcANg@FaAPkBVw@Lw@Js@DqALWDkANSBkAR{APyAPqDj@oBTWDmDn@e@HaBRqAPyC^kEd@aBHkCRuFTsAFI@QnKAT@bBD`AHVp@|AP`@FTDRB^Bj@JpBJ~BJpCBv@HrCBf@@R@NBNBP",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19954724"
+    },
+    {
+      "route_id": "19951285",
+      "bus_number": "14",
+      "route_name": "الجامعة القديمة ⟵ الحصبة",
+      "headsign": "الحصبة",
+      "points_count": 107,
+      "distance_km": 6.19,
+      "start_point": {
+        "lat": 15.347206,
+        "lon": 44.18961
+      },
+      "end_point": {
+        "lat": 15.381373,
+        "lon": 44.212958
+      },
+      "encoded_polyline": "aot|AaxulGcMnAiBRyALyALwA?gAAO?cEAsEC{DCaEC{DCoGGG?}LMKAeKOgCEcFMeACI?_AASAk@?}BEmCAoCImFE]?MAOAOAMEGCEAIKKIKKKKIKKYG_@C_@EwHGgEIiIE_H?UAQM}DGaBQqBg@eGUgEOqBq@mI@_AQQ_EOB_C@sABuC@mB|AMBG?E?GCECEqBV}D`@G@IBUDa@BqCRiAHi@De@BoBJmCFcGHkABPQFy@BqCC{B[yBUSgA}EWHsFvAe@aBaA_EI]aAgEWc@_AwCKUMMWMEEIKS[u@cA{@sA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19951285"
+    },
+    {
+      "route_id": "19937437",
+      "bus_number": "14",
+      "route_name": "الحصبة ⟵ الجامعة القديمة",
+      "headsign": "الجامعة القديمة",
+      "points_count": 105,
+      "distance_km": 6.3,
+      "start_point": {
+        "lat": 15.380959,
+        "lon": 44.213335
+      },
+      "end_point": {
+        "lat": 15.347197,
+        "lon": 44.189521
+      },
+      "encoded_polyline": "_b{|AklzlGvAgA\\Y~@c@bA_@PEZEp@Er@CbCGrDKnAEX?XAXCXEbGFrFH|@F`AL|Cb@`Cb@PBT@d@Al@Ed@EJ?H?J?J?TAdAE@xD?b@?`A@bD?t@BtB@dAFxC?pJ@nBFnGA`@?bB?tAClCKnBOtAAP@~@Dv@Fv@L`BLhBj@tIh@zGPvBF~BBhC@VHtFFjHHbIHvGB\\FXHZJVDHBDDDBBJFHDJBJBPBJ@J@hHJl@BfDFlDBt@?R@x@B`EFbGLnKRJ@~LLD?|FBnEFrC?hFBrEBbEBnD?pD[hBQbEe@`Go@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19937437"
+    },
+    {
+      "route_id": "19951409",
+      "bus_number": "14",
+      "route_name": "الحصبة ⟵ المطار ⟵ جامعة ارحب",
+      "headsign": "جامعة ارحب",
+      "points_count": 325,
+      "distance_km": 30.74,
+      "start_point": {
+        "lat": 15.380992,
+        "lon": 44.213441
+      },
+      "end_point": {
+        "lat": 15.630673,
+        "lon": 44.224568
+      },
+      "encoded_polyline": "eb{|A_mzlGgAz@KH_CnB}HnGS@KCSGIEMO_@k@c@s@e@m@i@g@_Ai@}@]i@MiAIUAcBAmDMuKYW?aO]qBAiAEq@AkGM_@AmHMwHK{AAeDG[AG?}AC{AAk@A_CKe@CcBG}CQ{H[qDOsDM{FSqAE_DMi@@sKe@cBIsLi@e@GoAEeI[kCB{J^eBFm@BqCHyBFO?Q@]AGIKIKEMAM@MBKFGHu@NwALeAF}@FiCTe@P_CVaEf@aJ|@cLpAqCLM?yBAeCUyBa@_AWcIkB{@ScBc@wKuCqGyAyCy@qA]cAWeAUOEs@OsBg@{F}@_NeBWQEECGEIAEAGEc@De@BW?O@QASASCg@i@kICWC[CIEO]iHMyBAsAMmNAaJDW@[@{A?_@G?I?k@A}HKyJMuACM?kKO_CCQ?eFIqBG_BGq@EkAEm@CoNo@iCO_FU}@EiGYYCc@AwLk@eBIWAqJc@sBSuAUmAUmLyBmAUMEKA}@QwDs@yDs@wFeAmAQgAO}BEW?mGFsGHS@kFHyJd@w@BKGMCOE_@GIAG@GBo@[kAi@e@Qy@WmAYs@MwAW{ASuCYK?}@GgCOUCaAGqDYOACEGASC_AGeIm@SAsIq@_Ky@}D[uHk@cPkAaGc@gHk@gKcAsCS}Gc@}E]wAImAK}Ee@}RuA{Ec@{Js@mNeA{CW_F[uE]qAK}Is@YCwHc@eBOaAKa@Ec@Gy@MoB[y@Q{@YoBu@}CkAYIOCQE_HiFa@[]]OQ]e@m@e@iBsAwc@o]kIkGYOe@Ws@[}Ai@gBc@cBYcACiAAwCAie@rB_AFut@tDU@eKb@{BJ}BD}BE_AC_AKqC[wCa@iHqAao@uKaBUm@Gs@EeBEaC?wAFcBHkoA`I}M`@ws@tBaCJeANkA^gAf@aAv@oIrGeQ~MkDlCqDzDcEjGwNj[g@t@s@f@eCfA}EnBaAj@cAx@cDvCqDpDaDfC]\\O\\K^Gh@oAvKM|@S^UVYT]L_AJwQj@oFTkAHmAPuJrCcK`DcWdI",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19951409"
+    },
+    {
+      "route_id": "19954456",
+      "bus_number": "14",
+      "route_name": "الحصبة ⟵ هايل بغداد",
+      "headsign": "هايل بغداد",
+      "points_count": 159,
+      "distance_km": 9.53,
+      "start_point": {
+        "lat": 15.380959,
+        "lon": 44.213335
+      },
+      "end_point": {
+        "lat": 15.330802,
+        "lon": 44.183469
+      },
+      "encoded_polyline": "_b{|AklzlGvAgA\\Y~@c@bA_@PEZEp@Er@CbCGrDKnAEX?XAXCXEbGFrFH|@F`AL|Cb@`Cb@PBT@d@Al@Ed@EJ?H?J?J?TAdAE@xD?b@?`A@bD?t@BtB@dAFxC?pJ@nBFnGA`@?bB?tAClCKnBOtAAP@~@Dv@Fv@L`BLhBj@tIh@zGPvBF~BBhC@VHtFFjHHbIHvGB\\FXHZJVDHBDDDBBJFHDJBJBPBJ@J@hHJl@BfDFlDBt@?R@x@B`EFbGLnKRDnAHbC@P@j@C~CAtBAhDAj@MpFIjIQnKAT@bBD`AHVp@|AHArBWpAQvBQjC[~BYtAQbD]xC[jEk@|C_@|Ei@lAM~A]tAOvAKnBQxBQl@GrAMlEk@nFe@HM?OCk@C{AGeBKeCIqAdJiAbDa@bBMPARChC?tBB|ADdKTdC?jABpB@dBB~EDzAB|ADT?lDLjEB`D@|BF~@JnDjB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19954456"
+    },
+    {
+      "route_id": "19955622",
+      "bus_number": "14",
+      "route_name": "الدائري (الجامعة الجديدة) ⟵ الصافية (الزهراوي)",
+      "headsign": "الصافية",
+      "points_count": 84,
+      "distance_km": 6.61,
+      "start_point": {
+        "lat": 15.364629,
+        "lon": 44.189274
+      },
+      "end_point": {
+        "lat": 15.333139,
+        "lon": 44.22076
+      },
+      "encoded_polyline": "}{w|A}uulG`EFbGLnKRJ@~LLD?|FBnEFrC?hFBrEBbEBnD?pD[hBQbEe@`Go@|AQtAWPEzKaCb@CdBa@`Ba@vEiAhBc@~Cs@fFqApD}@pA[vHmBxA_@tCq@p@ORKLQJkFDaBN}NDkA?U@U@WDgADaIHeF?aCDoAI_J?WKqFCc@Ci@ASAUGwAOyBCi@OsCGsAOiCMqCK_BKeBUyC]sFSkDUsCEs@KuB_@eGWiD?MOyBKmBYuExBe@bAQREdB]zAKtCEzAI",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19955622"
+    },
+    {
+      "route_id": "19955623",
+      "bus_number": "14",
+      "route_name": "الصافية (الزهراوي) ⟵ الدائري (الجامعة الجديدة)",
+      "headsign": "الدائري",
+      "points_count": 114,
+      "distance_km": 7.68,
+      "start_point": {
+        "lat": 15.332415,
+        "lon": 44.223494
+      },
+      "end_point": {
+        "lat": 15.364853,
+        "lon": 44.189404
+      },
+      "encoded_polyline": "srq|Ayk|lGj@rBDNXhAx@hEyAXcBp@wA|@v@hAXz@Jr@JhAF~@RnCLdBEn@GJ}A~Cg@r@w@j@w@XoAb@gARsANQBkAD}APQFF`BD`AFbA^lFZpETjEL~ALbBLpCX~EJ|A@p@AJ?J@J@HP~BLtA@b@Bh@Bb@DjC@~A?VF`D@rA@jBEpAA|BIvHCdDkCG?pCwBM{FK_DI?R`AB~Lb@OvFWnCx@dClBjBElBGfEGTILQLm@NiFlAwHjBiHfB_EhAe@JqAXiMzCgBZa@FuA\\oCh@wD|@QBuAR{APcMnAiBRyALyALwA?gAAO?cEAsEC{DCaEC{DCoGGG?}LMKAeKOgCEcFMeACI?_AA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19955623"
+    },
+    {
+      "route_id": "20082985",
+      "bus_number": "14",
+      "route_name": "الصافية (حديقة 26) ⟵ بيت بوس",
+      "headsign": "بيت بوس",
+      "points_count": 112,
+      "distance_km": 6.99,
+      "start_point": {
+        "lat": 15.332199,
+        "lon": 44.221316
+      },
+      "end_point": {
+        "lat": 15.278457,
+        "lon": 44.219767
+      },
+      "encoded_polyline": "gqq|Ag~{lGxAY|AWp@K`AOxAQdBYHAnBY`@zCR`BHvDd@nLCf@BbA@NPvE^GRIHIAQY{DMWQ}E^YpO_Bx@KpBGf@?vFFx@?dB@~@CHTBJN@P?NANAt@OZFdEo@VCf@GrBWzIaAd@EXENCNGPKTQPKb@BLBP?VCfDWhAKnC_@^SdCe@`HoBpHyBfBi@tBWpC]pBQhBEbCMT?VAn@ChDM~ESpI_@nCIzBLdOjAlK|@t@FrPtAhCTx@H@DDDDBD@D@FADABADCjAJ`BNpBP`CVnFd@|Hb@jGZvCJtEVhG\\pJf@lDPp@Dj@N~HZLBJBTRD_@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20082985"
+    },
+    {
+      "route_id": "20046742",
+      "bus_number": "14",
+      "route_name": "الصافية (حديقة 26) ⟵ شميلة",
+      "headsign": "شميلة",
+      "points_count": 45,
+      "distance_km": 3.42,
+      "start_point": {
+        "lat": 15.332199,
+        "lon": 44.221316
+      },
+      "end_point": {
+        "lat": 15.307889,
+        "lon": 44.235278
+      },
+      "encoded_polyline": "gqq|Ag~{lGxAYy@iEYiAEOk@sBlGyBlAe@rCeAxAc@PIlJeDnCcAtHmC~Au@fFgBlIwCzF{BnE_B~G_C|Ai@ZKPGPI`@OxDoALCFCdEgAnA]lCq@vEqA`AWdCs@bFoApC}@B?fCk@GUs@sCjBg@hBe@DKOcApDo@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046742"
+    },
+    {
+      "route_id": "19985796",
+      "bus_number": "14",
+      "route_name": "باب اليمن (مجاهد) ⟵ عصر",
+      "headsign": "عصر",
+      "points_count": 136,
+      "distance_km": 8.26,
+      "start_point": {
+        "lat": 15.34919,
+        "lon": 44.216174
+      },
+      "end_point": {
+        "lat": 15.340261,
+        "lon": 44.159691
+      },
+      "encoded_polyline": "m{t|Aa~zlGLjERPx@\\`AX`Cd@|ATjAVPJRLHHNF|@^~@d@|Ax@j@Zf@^RPb@Vt@t@bAt@~DxClB`A\\H|@h@x@\\h@`@bBf@~@\\vAZnARzD~@AlBFbA@|BbEErA?h@?~AClCApFAJ|A@p@AJ?J@J@HP~BLtA@b@Bh@Bb@DjCoGGmBG}BAa@pCc@zCa@fCa@tBc@|B@t@AbJ@bD?VgCCsCEoC@kEVi@HyCd@qBh@mANcDh@kDl@a@D?@BPHf@\\xD@HXzEH?n@lJb@tIz@xOb@vHh@~JZ`F?DB\\JtBJhBVpDr@xLTpDVdEj@~JPvCv@tMBZz@pOPbCDv@?D?D@R@H@^@FBd@h@~Ih@|ID|@Hx@HxADr@?RARGh@WdAa@~AEXIj@Ev@Dr@F\\HXDPHTRd@Xl@\\l@Zj@Th@fAdC",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19985796"
+    },
+    {
+      "route_id": "20046695",
+      "bus_number": "14",
+      "route_name": "باب اليمن ⟵ سعوان",
+      "headsign": "سعوان",
+      "points_count": 125,
+      "distance_km": 4.89,
+      "start_point": {
+        "lat": 15.348541,
+        "lon": 44.217676
+      },
+      "end_point": {
+        "lat": 15.382703,
+        "lon": 44.23102
+      },
+      "encoded_polyline": "kwt|Aog{lGe@y@MW}@}BEQo@yC[qAMYCWe@oB[kAaAiE]_BCQaBb@iBd@sAXcB^SHSUgB{AuAeAYOuA]kBQk@D{FxAs@^cAt@q@h@mBtAYRk@^oDvAGBwB`Aw@d@{An@wD~AiCjAWFMBYDQBK?ICGEEISe@Sc@Uc@U_@OQoAyAmBuBCECECGCGM_@ISKUCEIOMUEGGIEGGGMOMOoA_Aa@YkA_AeAy@g@a@EEEGCEAE]u@CCEEEE{@i@}BuA?ECECACCg@WmB_Am@]aAc@}@c@s@_@{Aw@c@q@iBoC}BmD[k@m@aAOU{DwFm@{@MOc@O}Ae@yIeBmGwAgAOKCqAUyAIk@Cy@@gBHgAJsCV}Iv@c@F_@Dm@FcAHu@F",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046695"
+    },
+    {
+      "route_id": "19985739",
+      "bus_number": "14",
+      "route_name": "باب اليمن ⟵ شارع هايل ⟵ مذبح",
+      "headsign": "شارع هايل ⟵ مذبح",
+      "points_count": 212,
+      "distance_km": 10.82,
+      "start_point": {
+        "lat": 15.34919,
+        "lon": 44.216174
+      },
+      "end_point": {
+        "lat": 15.374399,
+        "lon": 44.176077
+      },
+      "encoded_polyline": "m{t|Aa~zlGLjERPx@\\`AX`Cd@|ATjAVPJRLHHNF|@^~@d@|Ax@j@Zf@^RPb@Vt@t@bAt@~DxClB`A\\H|@h@x@\\h@`@bBf@~@\\vAZnARzD~@AlBFbA@|BbEErA?h@?~AClCApFAJ|A@p@AJ?J@J@HP~BLtA@b@Bh@Bb@DjC@~A?VF`D@rA@jBEpAA|BIvHCdDkCG?pCwBM{FK_DI?R`AB~Lb@OvFWnCx@dClBjBElBGfEGTILQLm@NiFlAwHjBiHfB_EhABJT~CJpABVPxBNjB{BL_BJ}AJq@Dg@DmBJqAJwBNWaE]Df@|INv@h@~JuBXcEj@cAH_CRaCVcAJ}@Jw@LcANg@FaAPkBVw@Lw@Js@DqALWDkANSBkAR{APyAPqDj@oBTWDmDn@e@HaBRqAPyC^kEd@aBHkCRuFTsAFI@QnKAT@bBD`AHVp@|AP`@FTDRB^Bj@JpBJ~BJpCBv@HrCBf@@R@NBNBPFv@k@DoDP_H^mDTM@kA?kAMSAiCk@oAYmIwBWIsIsBqAa@kDeAs@]wIgG_@Wm@a@k@_@EIEIGEIECAICI?I@I@EBEBIFEFCHCJ?J@JBJ@F?F?HCFCDCFEB_@ZgAz@q@l@k@j@c@f@m@|@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19985739"
+    },
+    {
+      "route_id": "19954455",
+      "bus_number": "14",
+      "route_name": "بغداد هايل ⟵ الحصبة",
+      "headsign": "الحصبة",
+      "points_count": 152,
+      "distance_km": 8.91,
+      "start_point": {
+        "lat": 15.330802,
+        "lon": 44.183469
+      },
+      "end_point": {
+        "lat": 15.381373,
+        "lon": 44.212958
+      },
+      "encoded_polyline": "ohq|AuqtlGoDkB_AK}BGaDAkECmDMU?}AE{AC_FEeBCqBAkACeC?eKU}AEuBCiC?SBQ@cBLcD`@eJhAAIY}EcAJ}@Jw@LcANg@FaAPkBVw@Lw@Js@DqALWDkANSBkAR{APyAPqDj@oBTWDmDn@e@HaBRqAPyC^kEd@aBHkCRuFTsAFJiIJsFFwOOaF?YKAeKOgCEcFMeACI?_AASAk@?}BEmCAoCImFE]?MAOAOAMEGCEAIKKIKKKKIKKYG_@C_@EwHGgEIiIE_H?UAQM}DGaBQqBg@eGUgEOqBq@mI@_AQQ_EOB_C@sABuC@mB|AMBG?E?GCECEqBV}D`@G@IBUDa@BqCRiAHi@De@BoBJmCFcGHkABPQFy@BqCC{B[yBUSgA}EWHsFvAe@aBaA_EI]aAgEWc@_AwCKUMMWMEEIKS[u@cA{@sA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19954455"
+    },
+    {
+      "route_id": "20082984",
+      "bus_number": "14",
+      "route_name": "بيت بوس ⟵ الصافية (حديقة 26)",
+      "headsign": "الصافية (حديقة 26)",
+      "points_count": 103,
+      "distance_km": 6.98,
+      "start_point": {
+        "lat": 15.278457,
+        "lon": 44.219767
+      },
+      "end_point": {
+        "lat": 15.332199,
+        "lon": 44.221316
+      },
+      "encoded_polyline": "kag|Aqt{lGJW_@AsBMkFYuDQsAGsKm@qKm@m@C{@GeJe@aBKcF]mDYyD[yAM_AImAMw@ICGECGCGAG?GBE@A@w@CkFe@wK}@{@IgMeAsD[qIq@wBIyCAwCLcH\\wGZmAHU@mFNuBPsC^{BVmFzAiDdAcHnB_Ch@a@CqC\\}@H{AHqANOD[RML[JUGKAU?O@UBeAN_Gr@{@L_ATqCV}@JmCVoAJ_CBiB@gAEqBCsCE_CLmQjBa@EMkCW_H@mBa@wCu@}Eg@yC]oBGEICI@IBEFCFbA`Gv@bFoBXI@eBXyAPaANq@J}AVyAX",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20082984"
+    },
+    {
+      "route_id": "19951408",
+      "bus_number": "14",
+      "route_name": "جامعة ارحب ⟵ المطار ⟵ الحصبة",
+      "headsign": "الحصبة",
+      "points_count": 331,
+      "distance_km": 30.81,
+      "start_point": {
+        "lat": 15.630673,
+        "lon": 44.224568
+      },
+      "end_point": {
+        "lat": 15.380959,
+        "lon": 44.213335
+      },
+      "encoded_polyline": "uzk~Aqr|lGbWeIbKaDtJsClAQjAInFUvQk@~@K\\MXUTWR_@L}@nAwKFi@J_@N]\\]`DgCpDqDbDwCbAy@`Ak@|EoBdCgAr@g@f@u@vNk[bEkGpD{DjDmCdQ_NnIsG`Aw@fAg@jA_@dAO`CKvs@uB|Ma@joAaIbBIvAG`C?dBDr@Dl@F`BT`o@tKhHpAvC`@pCZ~@J~@B|BD|BEzBKdKc@TAtt@uD~@Ghe@sBvC@hA@bABbBXfBb@|Ah@r@Zd@VXNjIjGvc@n]hBrAl@d@\\d@NP\\\\`@Z~GhFLJNHVLhDzA|Ah@z@Z|@Tf@HhAPx@Jd@D`@DdAHbBJ`F`@bBJtAJrGj@xALjEZ|E\\xCT`G`@fF^~@H`Ip@|E`@fE\\`F^tE\\hGd@zEZ|BRtE\\pE\\|BRrGf@`Hf@xCTrCTjJp@fIl@~Fb@hAJhPlAzCPt@F`BL`G\\R@F?D?N@pDX`AFTBfCN|@FJ?tCXzARvAVr@LlAXx@Vd@PjAh@n@ZJHJJLJNNBEHEFAFAB@D?pACjJ]fFGPApMKPA`A?T?xA@pBRlNhCvFdAJ@NBnQfDrAP|@Hp@FtJd@VB|Ot@`@BdH\\z@DnETl@BX@tAHlNn@l@BXBhCLhABjBDnFJzOVpABdVZ?~A@XDT@`JLlN@rALxB\\hH?N?LBXBVf@hIBb@@V?R?NARCPIj@KZINGFEDAFAF@HDDDDDBH@FAvVlDtDx@ND`@Hn@NxG`BbInB`LtCZHf@LtJdCdAVdATjAPVDxAHbBBj@CVA`@AlBQhCYhRsB~Da@~BYn@AdCSx@G`AEt@Ch@Al@BHHHFLDJ@LAJCJGFGDIBE^GJATC\\CXAjFUtBOxHYjCKxBB|CJ`EZZGxLd@`BFpKh@b@DxFRvFRzEN`CHrG^tET|AHd@B~BJpFJZ@|DFbJJdIN^@jGPhV`@X@jTb@P?nBb@n@V^TZTb@b@`@j@`AxALPPVTNB@@@@?D?F?D?DAfAy@lFkEjAaA|AqAPO~@{@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19951408"
+    },
+    {
+      "route_id": "20079038",
+      "bus_number": "14",
+      "route_name": "جولة عمران ⟵ مذبح فرزة الاندلس",
+      "headsign": "مذبح فرزة الاندلس",
+      "points_count": 115,
+      "distance_km": 6.0,
+      "start_point": {
+        "lat": 15.421529,
+        "lon": 44.190784
+      },
+      "end_point": {
+        "lat": 15.376343,
+        "lon": 44.173284
+      },
+      "encoded_polyline": "q_c}Ak_vlGp@\\RTlBbDtCvEn@v@z@l@z@h@zBtAHDp@\\|@^~@X~@TfAXf@F|BTvBR~BTfBPbE`@tALlD\\zMrAnARlA\\zBx@hAf@zCfBzAz@`Aj@tAr@|@d@tBdA~Av@r@`@DBdFrCrBdA~@l@LJf@b@vBhBXXf@b@bAhAhBfBdBfB`FjF|CzCTTtCxCvA|Ax@z@dB`Bb@b@VVDBDF\\\\RRRRpBtBx@v@n@h@t@l@`Ab@VFjB`@TBvAFjBIrA[|Ak@jBq@nAc@tE_BpG}BnBk@xAk@`GwBt@Wt@U~@W|@SvG{AhDs@j@Mt@OhHmAXBJ@JFJJFFDHXrALh@N\\JXR`@r@dA|@z@h@`@lAr@jBrAn@`@\\TNTDH?H?HAFAFCL",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20079038"
+    },
+    {
+      "route_id": "20046631",
+      "bus_number": "14",
+      "route_name": "ريماس ⟵ شميلة",
+      "headsign": "شميلة",
+      "points_count": 133,
+      "distance_km": 6.2,
+      "start_point": {
+        "lat": 15.327827,
+        "lon": 44.199159
+      },
+      "end_point": {
+        "lat": 15.306866,
+        "lon": 44.234381
+      },
+      "encoded_polyline": "}up|AwswlGV?EkE?}ANwBXwBXwA@MHi@D_@Xo@Hu@Du@?eC?yCLURORKr@[rKhA\\EDEBG@KCIQMiGw@sAK]Ci@]a@Ua@SUMUYO[o@oLEiAOq@GsAgAgQGaANe@??MqDbA_GF_@KBIDIFIJGDIBODL[X_AjAcFLa@L[PWTWXUXUp@a@j@Y|CmAPGRCPAhJYZCZCd@G\\GhCe@DKHKLIJGNCn@OZIdEo@VCf@GrBWzIaAd@EXENCNGPKTQPKNYLQHOFQDy@Hy@Ey@j@}G@O@OCMPgBjAwMH_A@eAIy@YeAkEiNm@mBCMAK@GBK`@OxDoALCFCdEgAnA]lCq@vEqA`AWdCs@bFoApC}@B?fCk@~Bm@RGxJmC",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046631"
+    },
+    {
+      "route_id": "20046694",
+      "bus_number": "14",
+      "route_name": "سعوان ⟵ باب اليمن",
+      "headsign": "باب اليمن",
+      "points_count": 155,
+      "distance_km": 5.17,
+      "start_point": {
+        "lat": 15.382703,
+        "lon": 44.23102
+      },
+      "end_point": {
+        "lat": 15.348541,
+        "lon": 44.217676
+      },
+      "encoded_polyline": "{l{|A{z}lGWDWBkALmAF?DAD@D@BBBbAGrAMXANCzBUpAOd@E~I_A|BOxAObAEnAEdBFxCh@h@HHBr@NjE|@rIdBfBd@XTPLDDx@|@`EjG\\f@fDzEx@fAl@|@Xb@d@b@d@TZNlB`Ar@`@~C~ABDBBBD@Df@VD?B@D?FC|BtAz@h@DDDDBB\\t@@DBDDFDDf@`@dAx@jA~@`@XnA~@LNLNFFDFFHDFLTHNBDJTHRL^BFBFBDBDlBtBnAxANPT^Tb@Rb@Rd@BLBHFNDP@B?BBBDBD@H?|@OFCDE@G^WpAaAVOrD}AzAs@r@]bCgAnD}Aj@[ZUhAs@d@_@p@i@zAeAh@SpEeA|@MdBJnA\\ZLzAbAn@h@n@l@PVFJLILGTGpAYpAUjBi@~A_@\\~A`AhEZjAd@nBBV@\\\\rAXvAR~@J\\x@tBLZ^z@FFFC?Q",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046694"
+    },
+    {
+      "route_id": "20051629",
+      "bus_number": "14",
+      "route_name": "شارع تعز (الصافية) ⟵ التحرير",
+      "headsign": "التحرير",
+      "points_count": 70,
+      "distance_km": 3.62,
+      "start_point": {
+        "lat": 15.333139,
+        "lon": 44.22076
+      },
+      "end_point": {
+        "lat": 15.35082,
+        "lon": 44.206337
+      },
+      "encoded_polyline": "cwq|Awz{lGv@hAXz@Jr@JhAF~@RnCLdBEn@GJ}A~Cg@r@w@j@w@XoAb@gARsANQBkAD}APQFF`BD`AFbA^lFZpETjEL~ALbBLpCX~EJ|A@p@AJ?J@J@HP~BLtAGLGFGDOHk@@{@?s@?wD@g@Ha@?[DI?mCV_DLoGE}BCqEDoBG{CIeGOeAA_BAyDGo@?}Jg@iCIqCAy@@U?}@B}@H",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051629"
+    },
+    {
+      "route_id": "18904090",
+      "bus_number": "14",
+      "route_name": "شميلة ⟵ الستين (ريماس)",
+      "headsign": "الستين (ريماس)",
+      "points_count": 253,
+      "distance_km": 14.93,
+      "start_point": {
+        "lat": 15.306903,
+        "lon": 44.234494
+      },
+      "end_point": {
+        "lat": 15.374399,
+        "lon": 44.176077
+      },
+      "encoded_polyline": "csl|Aqp~lGMBmIzBMDeD|@sBd@E@QDoCz@uCt@oA`@gCl@_AVwEnAmCp@kBb@kD~@UFiEtAQHOFCFCFAPBPDVxF|QTz@F`AIrBeArMMdBCDEJAPm@dHYr@EhAEj@ARMXQRWNUBeAN_Gr@{@L_ATqCV}@JmCVoAJ_CBiB@?NdB@~@CHTBJ?HEJIJKBw@TKDKFIJEL]Fe@F[B[BiJXQ@SBQF}ClAk@Xq@`@YTYTUVQVMZM`@kAbFY~@MZNEHCFEHKHGHEJCG^cA~FIKSAQBIHCNBl@NxBNVHjAfAjSLp@x@~NNfG?~BAlCElAKhA[t@Kx@Y`BYtBOzB?rBLvD@TV?rAC`CExB@bEJjIVhFDrFLzAFDN@LCJi@hAKVuAzBwAvBu@jAsD`GPLkChEk@~@uFbJo@hAeGtJsCzEiFtIqM|T_AzBi@rAqAhD]|@i@vA}DfKc@dAiBzEoBhF}CrJkAvD}BnHaBzEe@t@m@p@c@^i@\\m@Vo@NeANuDVsBRoGd@o@Dm@Ay@Ea@EiL}BkDs@aB]}@U{Ao@cAq@oD_DmBcBc@k@y@s@gAcAs@o@i@]{AoAsAeAaAw@w@c@_Ac@mAWw@GeAEoCNaCNkBLkBF_Kn@kJf@kAJcEXsCLkAHiKl@sAHkACcBKkCm@oA[oIsBeLsCOa@kDeAs@]wIgG_@Wm@a@k@_@EIEIGEIECAICI?I@I@EBEBIFEFCHCJ?J@JBJ@F?F?HCFCDCFEB_@ZgAz@q@l@k@j@c@f@m@|@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/18904090"
+    },
+    {
+      "route_id": "18800916",
+      "bus_number": "14",
+      "route_name": "شميلة ⟵ الستين مذبح (طوالي)",
+      "headsign": "مذبح",
+      "points_count": 177,
+      "distance_km": 12.97,
+      "start_point": {
+        "lat": 15.306903,
+        "lon": 44.234494
+      },
+      "end_point": {
+        "lat": 15.374399,
+        "lon": 44.176077
+      },
+      "encoded_polyline": "csl|Aqp~lGMBmIzBMDeD|@sBd@E@QDoCz@uCt@oA`@gCl@_AVwEnAmCp@kBb@kD~@UFiEtAQHOFCFCFAPBPDVxF|QTz@F`AIrBeArMMdB@Ps@zHkAvNYtDW~CIp@I~AEvAE~[?rAAtBAtEAh@?h@Ah@Ch@Cj@Ch@IlAG~@iB|OiAlLWbBYxA[fA[hAkB~FGNq@~As@bB{EtHcAvAoDzFkChEk@~@uFbJo@hAeGtJsCzEiFtIqM|T_AzBi@rAqAhD]|@i@vA}DfKc@dAiBzEoBhF}CrJkAvD}BnHaBzEe@t@m@p@c@^i@\\m@Vo@NeANuDVsBRoGd@o@Dm@Ay@Ea@EiL}BkDs@aB]}@U{Ao@cAq@oD_DmBcBc@k@y@s@gAcAs@o@i@]{AoAsAeAaAw@w@c@_Ac@mAWw@GeAEoCNaCNkBLkBF_Kn@kJf@kAJcEXsCLkAHiKl@sAHkACcBKkCm@oA[oIsBeLsCOa@kDeAs@]wIgG_@Wm@a@k@_@EIEIGEIECAICI?I@I@EBEBIFEFCHCJ?J@JBJ@F?F?HCFCDCFEB_@ZgAz@q@l@k@j@c@f@m@|@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/18800916"
+    },
+    {
+      "route_id": "20046741",
+      "bus_number": "14",
+      "route_name": "شميلة ⟵ الصافية (حديقة 26)",
+      "headsign": "الصافية (حديقة 26)",
+      "points_count": 46,
+      "distance_km": 3.41,
+      "start_point": {
+        "lat": 15.307889,
+        "lon": 44.235278
+      },
+      "end_point": {
+        "lat": 15.332199,
+        "lon": 44.221316
+      },
+      "encoded_polyline": "iyl|Aou~lGqDn@NbAEJiBd@kBf@r@rCsBd@E@QDoCz@uCt@oA`@gCl@_AVwEnAmCp@kBb@kD~@UFiEtAQHOFm@RE@uJlDmE~AcGrBiAd@qAb@oKzDyAn@wA^gBj@wCpAkIxCsDvAs@R}FtBmGzBBPj@rBDNXhAx@hEyAX",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046741"
+    },
+    {
+      "route_id": "20051618",
+      "bus_number": "14",
+      "route_name": "عصر ⟵ باب اليمن (طوالي)",
+      "headsign": "باب اليمن (طوالي)",
+      "points_count": 81,
+      "distance_km": 6.24,
+      "start_point": {
+        "lat": 15.340261,
+        "lon": 44.159691
+      },
+      "end_point": {
+        "lat": 15.349587,
+        "lon": 44.2155
+      },
+      "encoded_polyline": "scs|Aa}olGRQkAeCqAcCQw@G}@I_AC[OsAC_@BY`@gAJw@FWBUBo@KoBIqBCi@k@aJScEE}@K{AEq@AUAUCW?GC]O_D[aFg@_IgA{Rm@}JQmC[gFs@{Lu@qLACOsCm@sJKwAc@{HaAyOWoGk@sIOcCWmFYgCOeAIo@]cB{@_DW}@{@{Cg@gBe@_Bi@kBWcAw@iCq@_Cw@mCMc@{@}C}@eD_@qA}AkFGWq@wCG_@kAeIM{@]oBaAmHOqAoAsJlAQKm@?IDAdBS",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20051618"
+    },
+    {
+      "route_id": "19985795",
+      "bus_number": "14",
+      "route_name": "عصر ⟵ باب اليمن (مجاهد)",
+      "headsign": "باب اليمن (مجاهد)",
+      "points_count": 136,
+      "distance_km": 8.15,
+      "start_point": {
+        "lat": 15.340261,
+        "lon": 44.159691
+      },
+      "end_point": {
+        "lat": 15.34919,
+        "lon": 44.216174
+      },
+      "encoded_polyline": "scs|Aa}olGRQkAeCqAcCQw@G}@I_AC[OsAC_@BY`@gAJw@FWBUBo@KoBIqBCi@k@aJScEE}@K{AEq@AUAUCW?GC]O_D[aFg@_IgA{Rm@}JQmC[gFs@{Lu@qLACOsCm@sJKwAc@{HaAyOWoGk@sIOcCHAIqBO{B[oCGi@TC^IrB]tF}@nBg@vCg@j@GpBMvAInCApCDfCF?S?WAcD@cJAu@b@}B`@uB`@gCb@{C`@qCD_@?_CdAE`@HvDBrBAFCDC@C?E?ICECCIC{@?s@?wD@g@Ha@?[DIwBEKKeCQsD?Gi@?sA?cEDA}BGcA@mB{D_AoASwA[_A]cBg@i@a@y@]}@i@]ImBaA_EyCcAu@u@u@Y[YUg@_@i@[}Ay@_Ae@aA_@MEMCSMQKkAW}AUaCe@aAYy@]SQMkE",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19985795"
+    },
+    {
+      "route_id": "18800934",
+      "bus_number": "14",
+      "route_name": "مذبح الستين ⟵ شميلة",
+      "headsign": "شميلة",
+      "points_count": 173,
+      "distance_km": 12.88,
+      "start_point": {
+        "lat": 15.374282,
+        "lon": 44.175968
+      },
+      "end_point": {
+        "lat": 15.306866,
+        "lon": 44.234381
+      },
+      "encoded_polyline": "gxy|AybslGhAqAv@{@b@_@t@e@d@[JIHGPERCRAP?R?RBPBRDPJbFzCj@b@tA|@p@Z`@P^N~@^hAZXFxBn@pBh@rCp@@WvItBpA\\nCj@jBNdB@bDYnH]pEW|Gc@lDO`QiA|FUhDUt@C~AFv@Lr@Tp@V`B~@lB|ApApAb@d@t@p@dA`Av@r@p@b@lAdA^ZvChCXTtAz@xAj@lBd@vDt@dAP`KlB`@D|@Bl@?n@CrGc@xDSxBQ~@Mp@Sx@]lA{@b@e@HMd@q@dBcF~AmFjB{F~CyJnDmJd@mA`@cApAgDdBuEpBkFv@oBbB}D|C_GxGwKvC{EfGgKvLwRhBeD`JwNP_@dG}Jr@}Ar@iBHSjB{FZkAZkAVwAVcBhAiLrBmPHo@JmADs@Bs@@q@@s@@s@BuEFae@LwAHi@v@eJHu@Lw@Fu@?I?I?KAICICIKUNYLQHOFQDy@Hy@Ey@j@}G@O@OCMPgBjAwMH_A@eAIy@YeAkEiNm@mBCMAK@GBK`@OxDoALCFCdEgAnA]lCq@vEqA`AWdCs@bFoApC}@B?fCk@~Bm@RGxJmC",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/18800934"
+    },
+    {
+      "route_id": "20079039",
+      "bus_number": "14",
+      "route_name": "مذبح فرزة الاندلس ⟵ جولة عمران",
+      "headsign": "جولة عمران",
+      "points_count": 212,
+      "distance_km": 7.57,
+      "start_point": {
+        "lat": 15.376043,
+        "lon": 44.173727
+      },
+      "end_point": {
+        "lat": 15.421062,
+        "lon": 44.191119
+      },
+      "encoded_polyline": "gcz|AytrlGQBMDOCQIk@_@kCkBuBuAeAaAm@{@g@iAQu@_@_B?I@IBIDKFMDKpB_@bBa@|@GfGuAdAUtBe@JCJC^I|A]t@Cr@Df@H`@LNFZJ`@RLHNL@JBJFHFFFDJDH@JAB?JCHEHGDKBIBMAKAKEIEIGEIECAICI?I@I@EBEBUSUOQMSKGCKGa@IICMC]EQAYCS?[@i@DgB\\_B\\iCj@wGpAqB^kSbEo@PGBWFWFUFKBMB]HWF{AZc@J{@PUFa@HOBQDOBq@PQDMDc@LUHq@N[JeA`@aAZu@Z}@\\kC|@UHYHe@L[Ja@LUHw@Zu@Xy@Z_A\\E@uBv@QF_A\\eA`@iBp@w@VoAR}@@_AEc@EeAMy@[k@W_@YMKk@c@u@w@y@w@i@i@s@u@m@m@q@u@]_@QSs@o@kAkAcCcCOMiAqAqAoAs@q@_A}@{@aAw@w@o@u@WY[[KK}@{@cB_Bu@u@GGc@e@}@}@s@m@o@m@y@o@}@q@k@K[S{LqGwAs@kCwAqAs@aE{B_BaAcBw@_C{@g@Qg@Kk@Mg@EyAQwAKeKeAcBQ_Hu@sBSo@E_AIwCWgAKe@Ka@IcD}@}BeAgC{AMi@{@_A}D_GIMiAiBUa@MSQcA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20079039"
+    },
+    {
+      "route_id": "19985738",
+      "bus_number": "14",
+      "route_name": "مذبح ⟵ شارع هايل ⟵ باب اليمن",
+      "headsign": "شارع هايل ⟵ باب اليمن",
+      "points_count": 186,
+      "distance_km": 10.83,
+      "start_point": {
+        "lat": 15.374282,
+        "lon": 44.175968
+      },
+      "end_point": {
+        "lat": 15.349587,
+        "lon": 44.2155
+      },
+      "encoded_polyline": "gxy|AybslGhAqAv@{@b@_@t@e@d@[JIHGPERCRAP?R?RBPBRDPJbFzCj@b@tA|@p@Z`@P^N~@^hAZXFxBn@pBh@rCp@zBh@vEfAz@TTFnCl@tAPH?d@BvA?`AGbBKjHe@hDOh@EjBGlAOpAGzDWzAGjIc@hF]`COj@GpCQlAEvBJbAXhAf@hAr@~DjDp@Tt@p@VHB?B?@CBA?C?C?CMYs@o@Ym@yAsA{AgA_BoAuAk@uA_@qAIs@@qCPyBNu@BeDLwF^iCP{CP{CPo@DoAHgEVGw@@S?S?S?QCa@QkEYoGE_BCs@E_@AKKc@K[GKrBWpAQvBQjC[~BYtAQbD]xC[jEk@|C_@|Ei@lAM~A]tAOvAKnBQxBQl@GrAMlEk@nFe@HM?OCk@C{AGeBKeCIqAAIY}E`CW~BSbAIbEk@tBYZ`F?DRCACOsCm@sJKwAc@{HaAyOWoGk@sIOcCWmFYgCOeAIo@]cB{@_DW}@{@{Cg@gBe@_Bi@kBWcAw@iCq@_Cw@mCMc@{@}C}@eD_@qA}AkFGWq@wCG_@kAeIM{@]oBaAmHOqAoAsJlAQKm@?IDAdBS",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19985738"
+    },
+    {
+      "route_id": "20046630",
+      "bus_number": "14",
+      "route_name": "هايل ⟵ التحرير",
+      "headsign": "التحرير",
+      "points_count": 92,
+      "distance_km": 4.76,
+      "start_point": {
+        "lat": 15.359661,
+        "lon": 44.17456
+      },
+      "end_point": {
+        "lat": 15.353338,
+        "lon": 44.203292
+      },
+      "encoded_polyline": "{|v|A_zrlG@S?S?S?QCa@QkEYoGE_BCs@E_@AKKc@K[GKq@aBIUE_A@wBNqKrAGtFUjCS`BIjEe@xC_@pAQ`BSd@IlDo@VEnBUpDk@xAQ@sBBwA?y@?cABUBOFMDQDUBU@YC_BGaBGsBIeBIcBnD?pD[hBQ?WWgDScEEw@CoAJD~Lk@VI@q@@wAGu@a@gBEQ?EGSmAoD{BwFg@oACGa@w@c@}Aa@mACK_AeCo@_Bg@eAyG|@KaAYeDs@AYIm@IJ_DOkBcBkAw@m@UoBHqB]cA",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046630"
+    },
+    {
+      "route_id": "19955566",
+      "bus_number": "24",
+      "route_name": "التحرير ⟵ نقم",
+      "headsign": "نقم",
+      "points_count": 66,
+      "distance_km": 2.73,
+      "start_point": {
+        "lat": 15.356632,
+        "lon": 44.20665
+      },
+      "end_point": {
+        "lat": 15.356979,
+        "lon": 44.224797
+      },
+      "encoded_polyline": "}iv|AqbylG}FiAsDs@yBc@a@Iq@Mk@Ok@m@IOI[Io@SwH?UAi@HsALkAJ_B?UJs@NwB@a@?gA?yB?K?}C?oAv@EbAE@M?SAYKaA[yCA[@[Jw@H}@DO?KCMmBl@gDwFuAuBEOAK?M?OpAaAVOrD}AzAs@r@]bCgAnD}Aj@[ZUGMCO?YNu@V{@`@gANw@JyBB}ABoB",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19955566"
+    },
+    {
+      "route_id": "20022820",
+      "bus_number": "24",
+      "route_name": "الجامعة الجديدة ⟵ قاع العلفي ⟵ باب اليمن",
+      "headsign": "قاع العلفي ⟵ باب اليمن",
+      "points_count": 116,
+      "distance_km": 5.49,
+      "start_point": {
+        "lat": 15.364617,
+        "lon": 44.189763
+      },
+      "end_point": {
+        "lat": 15.349587,
+        "lon": 44.2155
+      },
+      "encoded_polyline": "{{w|A_yulGxAqCz@cB^}@d@{@\\q@h@Ar@?l@An@AJ?|@CvCIvBE^APG|GoB|A[jAY`Ba@xA[xA[bB]b@IrAHbBP`ANhAX`Bb@xCrAJDjAHvBLf@BdCPjAFj@Bt@J|BjAHDBJJD~Lk@VId@EIWGWG[C[C[Gu@a@gBEQ?EGSmAoD{BwFg@oACGJeAxAuApAu@^K\\Gh@Ih@Ed@Cp@B[qCYqAKq@xCu@`@GPAzAOZdAVfAThAJl@DBD@F?DCDE@EKu@Qw@{@aDY}@}@{CiAcEk@iBGAWcAw@iCq@_Cw@mCMc@{@}C}@eD_@qA}AkFGWq@wCG_@kAeIM{@]oBaAmHOqAoAsJlAQKm@?IDAdBS",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20022820"
+    },
+    {
+      "route_id": "20046862",
+      "bus_number": "24",
+      "route_name": "الجامعة القديمة (الدائري) ⟵ سعوان (شيراتون)",
+      "headsign": "سعوان (شيراتون)",
+      "points_count": 117,
+      "distance_km": 7.74,
+      "start_point": {
+        "lat": 15.347206,
+        "lon": 44.18961
+      },
+      "end_point": {
+        "lat": 15.379767,
+        "lon": 44.231499
+      },
+      "encoded_polyline": "aot|AaxulGcMnAiBRyALyALwA?gAAO?cEAsEC{DCaEC{DCoGGG?}LMKAeKOgCEcFMeACI?_AASAk@?}BEmCAoCImFE]?MAOAOAMEGCEAIKKIKKKKIKKYG_@C_@EwHGgEIiIE_H?UAQM}DGaBQqBg@eGUgEOqBq@mI@_ANeBFyADyBBiFAa@A}BIeFAW?wJ?YCeBA{CAs@Aq@?iCAgB?]@{D?O@}DDgC@mALeC@WHsBN_FHsBX{HLcELaELaHFgCD{A@_@@cACc@E[c@q@iBoC}BmD[k@m@aAOU{DwFm@{@MOc@O}Ae@yIeBmGwAgAOKCqAUyAIk@Cy@@gBHgAJsCV",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046862"
+    },
+    {
+      "route_id": "20171442",
+      "bus_number": "24",
+      "route_name": "باب اليمن ⟵ الجامعة",
+      "headsign": "الجامعة",
+      "points_count": 147,
+      "distance_km": 5.62,
+      "start_point": {
+        "lat": 15.34919,
+        "lon": 44.216174
+      },
+      "end_point": {
+        "lat": 15.364824,
+        "lon": 44.189646
+      },
+      "encoded_polyline": "m{t|Aa~zlGLjERPx@\\`AX`Cd@|ATjAVPJRLFPDDJDnAf@BBDB@F@DANs@PMFKFKFm@f@IJILELCNCLCTQrDARCZGXUvAITO\\SXYT[PYJYDC?W?W@]A]AYEe@Ei@AQAk@?m@BMCEAM@IBCBM@G@Y@G@C@ABAHVFb@FLBRBRDVFlAdHF\\VdA@DVdAHZ~AhF\\pAbAfDv@xCJ\\BJPl@tAxEfBjGRv@bAnDfAnDTz@z@`D\\~AZrBVfCXrGI?N`CDl@WBoAt@{BzA}ArB]d@kA~A]l@m@r@e@DY?_Mf@IFCKIE}BkAu@Kk@CkAGeCQg@CwBMkAIKEyCsAaBc@iAYaAOcBQsAIc@HcB\\yAZyAZaB`@kAX}AZ}GnBYAU@cGHmABK?qDFS?GLaBbD{@~A{ArCS^",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20171442"
+    },
+    {
+      "route_id": "20046863",
+      "bus_number": "24",
+      "route_name": "سعوان (شيراتون) ⟵ الجامعة القديمة (الدائري)",
+      "headsign": "الجامعة القديمة (الدائري)",
+      "points_count": 119,
+      "distance_km": 8.16,
+      "start_point": {
+        "lat": 15.379767,
+        "lon": 44.231499
+      },
+      "end_point": {
+        "lat": 15.347197,
+        "lon": 44.189521
+      },
+      "encoded_polyline": "qzz|A{}}lG}Iv@GF@LJB~I_A|BOxAObAEnAEdBFxCh@h@HHBr@NjE|@rIdBfBd@XTPLDDx@|@`EjG\\f@Rh@t@jArDhFRXj@|@A^Al@KhCEjAKfEY~IKbEGrBGpAQlFQnFGzAAXGnCEtDCbCCrA@P@xD?b@?`A@bD?t@BtB@dAFxC?pJ@nBFnGA`@?bB?tAClCKnBOtAAP@~@Dv@Fv@L`BLhBj@tIh@zGPvBF~BBhC@VHtFFjHHbIHvGB\\FXHZJVDHBDDDBBJFHDJBJBPBJ@J@hHJl@BfDFlDBt@?R@x@B`EFbGLnKRJ@~LLD?|FBnEFrC?hFBrEBbEBnD?pD[hBQbEe@`Go@",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20046863"
+    },
+    {
+      "route_id": "20148855",
+      "bus_number": "24",
+      "route_name": "نقم ⟵ التحرير",
+      "headsign": "التحرير",
+      "points_count": 112,
+      "distance_km": 4.86,
+      "start_point": {
+        "lat": 15.35708,
+        "lon": 44.224793
+      },
+      "end_point": {
+        "lat": 15.356632,
+        "lon": 44.20665
+      },
+      "encoded_polyline": "wlv|A}s|lGGrBEtAElBShAe@vAU|@Id@AZ?Zk@^oDvAGBwB`Aw@d@{An@wD~AiCjAWFMBYDQBGDCDAFAF@H@B?BBBDBD@H?|@OFCJ@JBJDJFtAtBfDvFv@vBH\\BXRnARtB@\\@Xa@@aAFKT?nA?|C?J?xB?fAA`@OvBKr@IRY`DK~A?h@?PFjCH~B@r@Hr@Cb@Ub@kE^iBLiGf@kBPG@kBLcH~@sFt@sBVi@?O?u@HiAJ_BR}@LEBCBAFDFB@D@|@KfDc@hAIb@MxDa@nDi@zBWjGq@R?~AOvQoAT?DBB@D?DAH@xB\\tOtCr@NFQ",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/20148855"
+    },
+    {
+      "route_id": "19955711",
+      "bus_number": "7/14",
+      "route_name": "باب اليمن ⟵ شميلة (شارع تعز)",
+      "headsign": "شميلة",
+      "points_count": 72,
+      "distance_km": 5.28,
+      "start_point": {
+        "lat": 15.350648,
+        "lon": 44.216127
+      },
+      "end_point": {
+        "lat": 15.306866,
+        "lon": 44.234381
+      },
+      "encoded_polyline": "qdu|Ay}zlGHSLKXS`FmCh@[`@K`@Gl@CN?VAvAA`BClCIjBIVClD{@|Aa@zA]`Ba@hBe@hB_@vA]`Dw@dB_@PIzCgA`Bq@fBy@p@_@~DoBhDaB|Ao@~DyAxEcBv@YvIwClGyBlAe@rCeAxAc@PIlJeDnCcAtHmC~Au@fFgBlIwCzF{BnE_B~G_C|Ai@ZKPGPI`@OxDoALCFCdEgAnA]lCq@vEqA`AWdCs@bFoApC}@B?fCk@~Bm@RGxJmC",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19955711"
+    },
+    {
+      "route_id": "19955712",
+      "bus_number": "7/14",
+      "route_name": "شميلة (شارع تعز) ⟵ باب اليمن",
+      "headsign": "باب اليمن",
+      "points_count": 74,
+      "distance_km": 5.3,
+      "start_point": {
+        "lat": 15.306903,
+        "lon": 44.234494
+      },
+      "end_point": {
+        "lat": 15.350896,
+        "lon": 44.21609
+      },
+      "encoded_polyline": "csl|Aqp~lGMBmIzBMDeD|@sBd@E@QDoCz@uCt@oA`@gCl@_AVwEnAmCp@kBb@kD~@UFiEtAQHOFm@RE@uJlDmE~AcGrBiAd@qAb@oKzDyAn@wA^gBj@wCpAkIxCsDvAs@R}FtBmGzB{EdB{Bt@o@T_FjB_ExAaBp@iD~AqCpAm@Xs@\\gBx@cBn@yCdAQFcGvAwA^oE`AcEbA_Bb@gD|@[B}BHc@@kABeBBkA@m@?OBg@B]Fi@No@\\{ElCc@Ve@\\SP",
+      "osm_relation_url": "https://www.openstreetmap.org/relation/19955712"
+    }
+  ]
+}

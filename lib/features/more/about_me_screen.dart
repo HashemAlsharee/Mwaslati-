@@ -1,159 +1,134 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../core/theme/app_tokens.dart';
+import '../../core/widgets/social_media_button.dart';
 
+/// Developer profile and project story screen.
 class AboutMeScreen extends StatelessWidget {
   const AboutMeScreen({super.key});
 
-  Future<void> _launchURL(String url) async {
-    final Uri uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } else {
-      throw 'Could not launch $url';
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    final yellow = const Color(0xFFFFC107);
-    final green = const Color(0xFF4CAF50);
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: Colors.grey[100],
-        appBar: AppBar(
-          title: const Text(
-            'اعرف عنا',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 20,
-            ),
-          ),
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
-          elevation: 1,
-          centerTitle: true,
-        ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(24.0),
+    return Scaffold(
+      backgroundColor: scheme.surface,
+      appBar: AppBar(
+        title: const Text('اعرف عنا'),
+        centerTitle: true,
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsetsDirectional.all(AppSpace.xl),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
             child: Column(
-              children: [
-                const SizedBox(height: 20),
-                
-                // Developer Image
-                Center(
-                  child: Container(
-                    width: 180,
-                    height: 180,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.grey.withValues(alpha: 0.3),
-                          blurRadius: 10,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
-                    ),
-                    child: ClipOval(
-                      child: Image.asset(
-                        'assets/images/hashem.jpg',
-                        fit: BoxFit.cover,
-                        width: 180,
-                        height: 180,
-                      ),
+              children: <Widget>[
+                const SizedBox(height: AppSpace.md),
+                Container(
+                  width: 164,
+                  height: 164,
+                  padding: const EdgeInsetsDirectional.all(AppSpace.xs),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: scheme.surfaceContainerLow,
+                    border: Border.all(color: scheme.secondary, width: 2),
+                  ),
+                  child: ClipOval(
+                    child: Image.asset(
+                      'assets/images/hashem.jpg',
+                      fit: BoxFit.cover,
+                      width: 156,
+                      height: 156,
                     ),
                   ),
                 ),
-                
-                const SizedBox(height: 30),
-                
-                // Main content
+                const SizedBox(height: AppSpace.xl),
                 Container(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsetsDirectional.all(AppSpace.xl),
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.withValues(alpha: 0.1),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
+                    color: scheme.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(AppRadius.card),
+                    border: Border.all(color: scheme.outlineVariant),
                   ),
                   child: Column(
-                    children: [
-                      // Title
-                      const Text(
-                        ' عن المطوّر ''👨‍💻',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
-                        ),
-                        textAlign: TextAlign.center,
+                    children: <Widget>[
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Icon(
+                            Icons.code_rounded,
+                            color: scheme.secondary,
+                            size: 22,
+                          ),
+                          const SizedBox(width: AppSpace.sm),
+                          Text(
+                            'عن المطوّر',
+                            textAlign: TextAlign.center,
+                            style: textTheme.titleLarge?.copyWith(
+                              color: scheme.onSurface,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ],
                       ),
-                      
-                      const SizedBox(height: 20),
-                      
-                      // Main paragraph
-                      const Text(
+                      const SizedBox(height: AppSpace.lg),
+                      Text(
                         'مرحبًا، أنا هاشم عصام الشرعي، مطوّر تطبيق "مواصلاتي".\n\n'
                         'قمت بتصميم وتطوير هذا التطبيق بهدف تسهيل التنقّل داخل الشوارع اليمنية عبر توفير وسيلة ذكية لعرض خطوط الباصات والمساعدة في تخطيط الرحلات اليومية.\n\n'
                         'أؤمن أن التكنولوجيا يمكن أن تصنع فرقًا حقيقيًا في حياتنا اليومية، ولهذا حرصت على أن يكون التطبيق بسيطًا، عمليًا، ومتاحًا للجميع.\n\n'
-                        'شكرًا لاستخدامك مواصلاتي 🤝',
+                        'شكرًا لاستخدامك مواصلاتي',
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 14,
-                          height: 1.6,
-                          color: Colors.black87,
+                        style: textTheme.bodyMedium?.copyWith(
+                          height: 1.7,
+                          color: scheme.onSurface,
                         ),
                       ),
                     ],
                   ),
                 ),
-                
-                const SizedBox(height: 30),
-                
-                // Subtitle
-                const Text(
+                const SizedBox(height: AppSpace.xl),
+                Text(
                   'يمكنك دعمي ومتابعتي عبر مواقع التواصل الاجتماعي',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey,
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                
-                const SizedBox(height: 30),
-                
-                // Social Media Icons
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    _SocialMediaButton(
+                const SizedBox(height: AppSpace.lg),
+                Wrap(
+                  spacing: AppSpace.lg,
+                  runSpacing: AppSpace.md,
+                  alignment: WrapAlignment.center,
+                  children: <Widget>[
+                    SocialMediaButton(
                       iconPath: 'assets/icons/whatsapp.png',
                       color: const Color(0xFF25D366),
-                      onTap: () => _launchURL('https://wa.me/967772792995'),
+                      semanticLabel: 'واتساب',
+                      onTap: () =>
+                          launchExternalUrl('https://wa.me/967772792995'),
                     ),
-                    _SocialMediaButton(
+                    SocialMediaButton(
                       iconPath: 'assets/icons/facebook.png',
                       color: const Color(0xFF1877F2),
-                      onTap: () => _launchURL('https://www.facebook.com/H.ALsharee'),
+                      semanticLabel: 'فيسبوك',
+                      onTap: () => launchExternalUrl(
+                        'https://www.facebook.com/H.ALsharee',
+                      ),
                     ),
-                    _SocialMediaButton(
+                    SocialMediaButton(
                       iconPath: 'assets/icons/instagram.png',
                       color: const Color(0xFFE4405F),
-                      onTap: () => _launchURL('https://www.instagram.com/mr.has7em'),
+                      semanticLabel: 'إنستغرام',
+                      onTap: () => launchExternalUrl(
+                        'https://www.instagram.com/mr.has7em',
+                      ),
                     ),
                   ],
                 ),
-                
-                const SizedBox(height: 40),
+                const SizedBox(height: AppSpace.xl),
               ],
             ),
           ),
@@ -162,34 +137,3 @@ class AboutMeScreen extends StatelessWidget {
     );
   }
 }
-
-class _SocialMediaButton extends StatelessWidget {
-  final String iconPath;
-  final Color color;
-  final VoidCallback onTap;
-
-  const _SocialMediaButton({
-    required this.iconPath,
-    required this.color,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: SizedBox(
-        width: 100,
-        height: 110,
-        child: Padding(
-          padding: const EdgeInsets.all(12.0),
-          child: Image.asset(
-            iconPath,
-            width: 48,
-            height: 68,
-          ),
-        ),
-      ),
-    );
-  }
-} 

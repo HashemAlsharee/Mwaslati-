@@ -1,7 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import '../models/map_layers.dart';
 import '../services/maps_service.dart';
+import '../theme/map_styles.dart';
+import 'ui/map_type_toggle_button.dart';
 
 class BusMapWidget extends StatefulWidget {
   final double? initialLatitude;
@@ -9,6 +13,10 @@ class BusMapWidget extends StatefulWidget {
   final double? initialZoom;
   final Set<Marker>? markers;
   final Set<Polyline>? polylines;
+  final ValueListenable<MapLayers>? layers;
+  final ValueListenable<MapType>? mapTypeListenable;
+  final EdgeInsets mapPadding;
+  final bool myLocationButtonEnabled;
   final Function(LatLng)? onMapTap;
   final Function(CameraPosition)? onCameraMove;
   final Position? userLocation;
@@ -21,6 +29,10 @@ class BusMapWidget extends StatefulWidget {
     this.initialZoom,
     this.markers,
     this.polylines,
+    this.layers,
+    this.mapTypeListenable,
+    this.mapPadding = EdgeInsets.zero,
+    this.myLocationButtonEnabled = false,
     this.onMapTap,
     this.onCameraMove,
     this.userLocation,
@@ -34,95 +46,87 @@ class BusMapWidget extends StatefulWidget {
 class _BusMapWidgetState extends State<BusMapWidget> {
   GoogleMapController? _mapController;
   Position? _currentPosition;
-  bool _isLoading = true;
-  final Set<Marker> _markers = {};
-  final Set<Polyline> _polylines = {};
+  bool _hasCenteredOnUser = false;
 
   @override
   void initState() {
     super.initState();
-    _initializeMap();
+    _currentPosition = widget.userLocation;
+    if (_currentPosition == null) {
+      _initializeMap();
+    }
   }
 
-  Future<void> _initializeMap() async {
-    try {
-      // Get user location
-      Position? position = await MapsService.getCurrentLocation();
-      if (!mounted) return;
-      setState(() {
-        _currentPosition = position ?? widget.userLocation;
-        _isLoading = false;
-      });
-
-      // Add user location marker
-      if (_currentPosition != null) {
-        _markers.add(
-          Marker(
-            markerId: const MarkerId('user_location'),
-            position: LatLng(_currentPosition!.latitude, _currentPosition!.longitude),
-            infoWindow: const InfoWindow(
-              title: 'موقعك الحالي',
-              snippet: 'أنت هنا',
-            ),
-            icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueBlue),
-          ),
-        );
-      }
-
-      // Add custom markers and polylines
-      if (widget.markers != null) {
-        _markers.addAll(widget.markers!);
-      }
-      if (widget.polylines != null) {
-        _polylines.addAll(widget.polylines!);
-      }
-
-      // Move camera to user location
-      if (_currentPosition != null && _mapController != null) {
+  @override
+  void didUpdateWidget(covariant BusMapWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.userLocation != null) {
+      final bool wasNull = _currentPosition == null;
+      _currentPosition = widget.userLocation;
+      if ((wasNull || !_hasCenteredOnUser) && _mapController != null) {
+        _hasCenteredOnUser = true;
         _mapController!.animateCamera(
           CameraUpdate.newCameraPosition(
             MapsService.createCameraPosition(
               _currentPosition!.latitude,
               _currentPosition!.longitude,
-              zoom: widget.initialZoom ?? 15.0,
+              zoom: widget.initialZoom ?? 15.5,
             ),
           ),
         );
       }
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _isLoading = false;
-      });
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    if (_isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(),
-      );
-    }
+  Future<void> _initializeMap() async {
+    try {
+      final Position? position = await MapsService.getCurrentLocation();
+      if (!mounted) return;
+      if (position != null) {
+        setState(() {
+          _currentPosition = position;
+        });
 
-    return Semantics(
-      label: 'خريطة خطوط الباص',
-      hint: 'خريطة تفاعلية لعرض خطوط الباص والمحطات',
-      child: GoogleMap(
+        if (_mapController != null && !_hasCenteredOnUser) {
+          _hasCenteredOnUser = true;
+          _mapController!.animateCamera(
+            CameraUpdate.newCameraPosition(
+              MapsService.createCameraPosition(
+                position.latitude,
+                position.longitude,
+                zoom: widget.initialZoom ?? 15.5,
+              ),
+            ),
+          );
+        }
+      }
+    } catch (_) {}
+  }
+
+  Widget _buildMap(
+    Set<Marker> markers,
+    Set<Polyline> polylines,
+    MapType mapType,
+  ) {
+    return GoogleMap(
       initialCameraPosition: _getInitialCameraPosition(),
+      mapType: mapType,
+      style: kOfficialGoogleMapStyle,
+      buildingsEnabled: true,
+      indoorViewEnabled: true,
+      padding: widget.mapPadding,
       onMapCreated: (GoogleMapController controller) {
         _mapController = controller;
-        if (widget.onMapCreated != null) {
-          widget.onMapCreated!(controller);
-        }
-        // Move to user location after map is created
-        if (_currentPosition != null) {
+        widget.onMapCreated?.call(controller);
+        final Position? targetPos = widget.userLocation ?? _currentPosition;
+        if (targetPos != null) {
+          _hasCenteredOnUser = true;
           controller.animateCamera(
             CameraUpdate.newCameraPosition(
               MapsService.createCameraPosition(
-                _currentPosition!.latitude,
-                _currentPosition!.longitude,
-                zoom: widget.initialZoom ?? 15.0,
+                targetPos.latitude,
+                targetPos.longitude,
+                zoom: widget.initialZoom ?? 15.5,
               ),
             ),
           );
@@ -130,32 +134,70 @@ class _BusMapWidgetState extends State<BusMapWidget> {
       },
       onTap: widget.onMapTap,
       onCameraMove: widget.onCameraMove,
-      markers: widget.markers ?? {},
-      polylines: widget.polylines ?? {},
+      markers: markers,
+      polylines: polylines,
       myLocationEnabled: true,
-      myLocationButtonEnabled: true,
+      myLocationButtonEnabled: widget.myLocationButtonEnabled,
       zoomControlsEnabled: false,
       mapToolbarEnabled: false,
       compassEnabled: true,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ValueListenable<MapType> effectiveMapType =
+        widget.mapTypeListenable ?? BusMapTypeController.notifier;
+
+    return RepaintBoundary(
+      child: Semantics(
+        label: 'خريطة خطوط الباص',
+        hint: 'خريطة تفاعلية لعرض خطوط الباص والمحطات',
+        child: ValueListenableBuilder<MapType>(
+          valueListenable: effectiveMapType,
+          builder: (BuildContext context, MapType mapType, Widget? _) {
+            return widget.layers != null
+                ? ValueListenableBuilder<MapLayers>(
+                    valueListenable: widget.layers!,
+                    builder: (
+                      BuildContext context,
+                      MapLayers layers,
+                      Widget? _,
+                    ) {
+                      return _buildMap(
+                        layers.markers,
+                        layers.polylines,
+                        mapType,
+                      );
+                    },
+                  )
+                : _buildMap(
+                    widget.markers ?? const <Marker>{},
+                    widget.polylines ?? const <Polyline>{},
+                    mapType,
+                  );
+          },
+        ),
       ),
     );
   }
 
   CameraPosition _getInitialCameraPosition() {
+    final Position? targetPos = widget.userLocation ?? _currentPosition;
     if (widget.initialLatitude != null && widget.initialLongitude != null) {
       return MapsService.createCameraPosition(
         widget.initialLatitude!,
         widget.initialLongitude!,
         zoom: widget.initialZoom ?? 12.0,
       );
-    } else if (_currentPosition != null) {
+    } else if (targetPos != null) {
       return MapsService.createCameraPosition(
-        _currentPosition!.latitude,
-        _currentPosition!.longitude,
-        zoom: widget.initialZoom ?? 15.0,
+        targetPos.latitude,
+        targetPos.longitude,
+        zoom: widget.initialZoom ?? 15.5,
       );
     } else {
       return MapsService.getInitialCameraPosition();
     }
   }
-} 
+}

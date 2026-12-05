@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+
+/// "Sanaa Night Transit" Material 3 ColorSchemes (Navy #0B2545 + Amber #FFC107).
+abstract final class AppColors {
+  static const Color brandNavy = Color(0xFF0B2545);
+  static const Color brandAmber = Color(0xFFFFC107);
+  static const Color brandInk = Color(0xFF0B1220);
+
+  static const ColorScheme lightScheme = ColorScheme(
+    brightness: Brightness.light,
+    primary: brandNavy,
+    onPrimary: Color(0xFFFFFFFF),
+    primaryContainer: Color(0xFFDCE6F5),
+    onPrimaryContainer: brandNavy,
+    secondary: brandAmber,
+    onSecondary: brandInk,
+    secondaryContainer: Color(0xFFFFF1C2),
+    onSecondaryContainer: Color(0xFF3D2E00),
+    tertiary: Color(0xFF0E7C66),
+    onTertiary: Color(0xFFFFFFFF),
+    tertiaryContainer: Color(0xFFD1FAE5),
+    onTertiaryContainer: Color(0xFF064E3B),
+    error: Color(0xFFC62828),
+    onError: Color(0xFFFFFFFF),
+    errorContainer: Color(0xFFFFDAD6),
+    onErrorContainer: Color(0xFF410002),
+    surface: Color(0xFFFFFFFF),
+    onSurface: Color(0xFF0F172A),
+    surfaceContainerLowest: Color(0xFFFFFFFF),
+    surfaceContainerLow: Color(0xFFF6F8FB),
+    surfaceContainer: Color(0xFFEEF2F7),
+    surfaceContainerHigh: Color(0xFFE6EBF2),
+    surfaceContainerHighest: Color(0xFFDCE3EE),
+    onSurfaceVariant: Color(0xFF475569),
+    outline: Color(0xFF64748B),
+    outlineVariant: Color(0xFFCBD5E1),
+    shadow: Color(0xFF0F172A),
+    scrim: Color(0xFF0F172A),
+    inverseSurface: Color(0xFF1E293B),
+    onInverseSurface: Color(0xFFF8FAFC),
+    inversePrimary: brandAmber,
+  );
+
+  static const ColorScheme darkScheme = ColorScheme(
+    brightness: Brightness.dark,
+    primary: brandAmber,
+    onPrimary: brandInk,
+    primaryContainer: Color(0xFF1C2B44),
+    onPrimaryContainer: Color(0xFFDCE6F5),
+    secondary: Color(0xFF8FB4E8),
+    onSecondary: brandInk,
+    secondaryContainer: Color(0xFF3A2F0B),
+    onSecondaryContainer: Color(0xFFFFE08A),
+    tertiary: Color(0xFF4FD1B0),
+    onTertiary: Color(0xFF062E25),
+    tertiaryContainer: Color(0xFF064E3B),
+    onTertiaryContainer: Color(0xFFD1FAE5),
+    error: Color(0xFFFF8A80),
+    onError: Color(0xFF3B0806),
+    errorContainer: Color(0xFF7F1D1D),
+    onErrorContainer: Color(0xFFFFDAD6),
+    surface: Color(0xFF111827),
+    onSurface: Color(0xFFE8EDF5),
+    surfaceContainerLowest: brandInk,
+    surfaceContainerLow: Color(0xFF141C2B),
+    surfaceContainer: Color(0xFF1A2333),
+    surfaceContainerHigh: Color(0xFF212B3D),
+    surfaceContainerHighest: Color(0xFF2B374D),
+    onSurfaceVariant: Color(0xFF9AA7BA),
+    outline: Color(0xFF8896AB),
+    outlineVariant: Color(0xFF253043),
+    shadow: Color(0xFF000000),
+    scrim: Color(0xFF000000),
+    inverseSurface: Color(0xFFE8EDF5),
+    onInverseSurface: Color(0xFF0F172A),
+    inversePrimary: brandNavy,
+  );
+}

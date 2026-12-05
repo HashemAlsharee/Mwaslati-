@@ -1,288 +1,283 @@
 import 'package:flutter/material.dart';
-import '../home/home_screen.dart';
+import 'package:provider/provider.dart';
 import '../../core/services/firestore_service.dart';
-import '../../core/services/maps_service.dart';
-import 'package:geolocator/geolocator.dart';
+import '../../core/theme/app_tokens.dart';
+import '../../core/theme/app_typography.dart';
+import '../../core/widgets/main_navigation.dart';
+import '../../core/widgets/transit/bus_line_card.dart';
+import '../../core/widgets/transit/line_filter_bar.dart';
+import '../../core/widgets/trip_details_widget.dart';
+import '../../core/widgets/ui/skeleton.dart';
+import '../../core/widgets/ui/state_views.dart';
+import 'state/favorites_controller.dart';
 
+/// Saved bus lines tab displaying passenger favorites persisted locally in
+/// `SharedPreferences`.
 class FavoritesScreen extends StatefulWidget {
-  const FavoritesScreen({super.key});
+  final FavoritesController? controller;
+
+  const FavoritesScreen({super.key, this.controller});
 
   @override
   State<FavoritesScreen> createState() => _FavoritesScreenState();
 }
 
 class _FavoritesScreenState extends State<FavoritesScreen> {
-  int? expandedIndex;
-  Map<int, String> selectedDirection = {};
-  List<BusLine> busLines = [];
-  Position? userLocation;
-  bool isLoading = true;
+  late final FavoritesController _controller;
+  late final bool _ownsController;
 
   @override
   void initState() {
     super.initState();
-    _loadFavoriteBusLines();
-  }
-
-  Future<void> _loadFavoriteBusLines() async {
-    try {
-      // Get user location
-      Position? position = await MapsService.getCurrentLocation();
-      if (position != null) {
-        userLocation = position;
-      }
-
-      // Get all bus lines and filter favorites
-      List<BusLine> allBusLines = await FirestoreService.getAllBusLines();
-      List<BusLine> favoriteBusLines = [];
-      
-      for (final busLine in allBusLines) {
-        if (HomeScreenState.favoritesList.contains(busLine.lineId)) {
-          favoriteBusLines.add(busLine);
-        }
-      }
-
-      if (!mounted) return;
-      setState(() {
-        busLines = favoriteBusLines;
-        isLoading = false;
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        isLoading = false;
-      });
+    _ownsController = widget.controller == null;
+    _controller = widget.controller ?? FavoritesController();
+    if (_ownsController) {
+      _controller.initialize();
     }
   }
 
   @override
-  Widget build(BuildContext context) {
-    if (isLoading) {
-      return const Directionality(
-        textDirection: TextDirection.rtl,
-        child: Scaffold(
-          body: Center(
-            child: CircularProgressIndicator(),
-          ),
-        ),
-      );
+  void dispose() {
+    if (_ownsController) {
+      _controller.dispose();
     }
+    super.dispose();
+  }
 
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          elevation: 0,
-          title: const Text('الخطوط المحفوظة', style: TextStyle(color: Colors.black)),
-          centerTitle: true,
-          iconTheme: const IconThemeData(color: Colors.black),
+  Future<void> _handleDismiss(BuildContext context, BusLine busLine) async {
+    await _controller.removeFavorite(busLine);
+    if (!context.mounted) return;
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    messenger.clearSnackBars();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text('تمت إزالة خط ${busLine.lineCode} من المفضلة'),
+        action: SnackBarAction(
+          label: 'تراجع',
+          onPressed: () {
+            _controller.restoreFavorite(busLine);
+          },
         ),
-        body: busLines.isEmpty
-            ? const Center(
-                child: Text(
-                  'لا توجد خطوط في المفضلة',
-                  style: TextStyle(color: Colors.grey, fontSize: 18),
-                ),
-              )
-            : ListView.builder(
-                itemCount: busLines.length,
-                itemBuilder: (context, index) {
-                  final busLine = busLines[index];
-                  final isExpanded = expandedIndex == index;
-                  final direction = selectedDirection[index] ?? 'go';
-                  final color = _getBusLineColor(index);
-                  
-                  return Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    child: Column(
-                      children: [
-                        Material(
-                          elevation: 2,
-                          borderRadius: BorderRadius.circular(18),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(18),
-                              border: Border.all(color: color, width: 2),
-                            ),
-                            child: Column(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                                  child: Row(
-                                    children: [
-                                      IconButton(
-                                        icon: Icon(
-                                          Icons.favorite,
-                                          color: color,
-                                          size: 30,
-                                        ),
-                                        onPressed: () {
-                                          setState(() {
-                                            HomeScreenState.favoritesList.remove(busLine.lineId);
-                                            _loadFavoriteBusLines();
-                                          });
-                                        },
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Expanded(
-                                        child: Text(
-                                          busLine.name,
-                                          style: const TextStyle(
-                                            color: Colors.black,
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 18,
-                                          ),
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                                        decoration: BoxDecoration(
-                                          color: color,
-                                          borderRadius: BorderRadius.circular(10),
-                                        ),
-                                        child: Text(
-                                          busLine.lineId,
-                                          style: const TextStyle(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 24,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                  child: Row(
-                                    children: [
-                                      Expanded(
-                                        child: ElevatedButton(
-                                          style: ElevatedButton.styleFrom(
-                                            backgroundColor: direction == 'go' ? color : Colors.white,
-                                            foregroundColor: direction == 'go' ? Colors.white : color,
-                                            elevation: 0,
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.circular(10),
-                                              side: BorderSide(color: color),
-                                            ),
-                                          ),
-                                          onPressed: () {
-                                            setState(() {
-                                              expandedIndex = index;
-                                              selectedDirection[index] = 'go';
-                                            });
-                                          },
-                                          child: const Text('ذهاب', style: TextStyle(fontWeight: FontWeight.bold)),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Expanded(
-                                        child: ElevatedButton(
-                                          style: ElevatedButton.styleFrom(
-                                            backgroundColor: direction == 'back' ? color : Colors.white,
-                                            foregroundColor: direction == 'back' ? Colors.white : color,
-                                            elevation: 0,
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.circular(10),
-                                              side: BorderSide(color: color),
-                                            ),
-                                          ),
-                                          onPressed: () {
-                                            setState(() {
-                                              expandedIndex = index;
-                                              selectedDirection[index] = 'back';
-                                            });
-                                          },
-                                          child: const Text('عودة', style: TextStyle(fontWeight: FontWeight.bold)),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        if (isExpanded && userLocation != null)
-                          _TripDetails(
-                            landmarks: FirestoreService.getLandmarksWithDistances(
-                              busLine,
-                              direction,
-                              userLocation!,
-                            ),
-                            color: color,
-                          ),
-                      ],
-                    ),
-                  );
-                },
-              ),
       ),
     );
   }
 
-  Color _getBusLineColor(int index) {
-    List<Color> colors = [Colors.red, Colors.green, Colors.blue, Colors.orange, Colors.purple];
-    return colors[index % colors.length];
-  }
-}
-
-class _TripDetails extends StatelessWidget {
-  final List<Map<String, dynamic>> landmarks;
-  final Color color;
-  const _TripDetails({required this.landmarks, required this.color});
-
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withValues(alpha: 0.2)),
-      ),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
-              Text('اماكن المحطات', style: TextStyle(color: Colors.grey)),
-              Text(' المسافة ', style: TextStyle(color: Colors.grey)),
-            ],
-          ),
-          const SizedBox(height: 4),
-          ...List.generate(landmarks.length, (i) {
-            final landmark = landmarks[i];
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Icon(Icons.circle, size: 14, color: color),
-                      const SizedBox(width: 4),
-                      Text(landmark['name'], style: const TextStyle(fontSize: 15)),
-                    ],
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final TextTheme textTheme = Theme.of(context).textTheme;
+
+    return ChangeNotifierProvider<FavoritesController>.value(
+      value: _controller,
+      child: Scaffold(
+        backgroundColor: scheme.surface,
+        body: Consumer<FavoritesController>(
+          builder: (
+            BuildContext context,
+            FavoritesController vm,
+            Widget? _,
+          ) {
+            final List<BusLine> favorites = vm.favoriteBusLines;
+            final List<BusLine> displayedFavorites =
+                vm.filteredFavoriteBusLines;
+            return RefreshIndicator(
+              onRefresh: vm.initialize,
+              child: CustomScrollView(
+                slivers: <Widget>[
+                  SliverAppBar(
+                    pinned: true,
+                    centerTitle: true,
+                    backgroundColor: scheme.surface,
+                    foregroundColor: scheme.onSurface,
+                    surfaceTintColor: scheme.surfaceTint,
+                    title: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        const Flexible(
+                          child: Text(
+                            'الخطوط المحفوظة',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (!vm.isLoading && favorites.isNotEmpty) ...<Widget>[
+                          const SizedBox(width: AppSpace.sm),
+                          Container(
+                            padding: const EdgeInsetsDirectional.symmetric(
+                              horizontal: AppSpace.sm,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: scheme.primaryContainer,
+                              borderRadius: BorderRadius.circular(
+                                AppRadius.pill,
+                              ),
+                            ),
+                            child: Text(
+                              '${favorites.length}',
+                              style: textTheme.labelMedium
+                                  ?.copyWith(
+                                    color: scheme.onPrimaryContainer,
+                                    fontWeight: FontWeight.w700,
+                                  )
+                                  .tabular,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    bottom: PreferredSize(
+                      preferredSize: const Size.fromHeight(1),
+                      child: Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: scheme.outlineVariant,
+                      ),
+                    ),
                   ),
-                  Row(
-                    children: [
-                      Text(landmark['formattedDistance'], style: const TextStyle(fontSize: 15)),
-                      const SizedBox(width: 4),
-                      const Icon(Icons.location_on, size: 16, color: Colors.grey),
+                  if (vm.isLoading)
+                    SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (BuildContext context, int index) =>
+                            const BusLineCardSkeleton(),
+                        childCount: 3,
+                      ),
+                    )
+                  else if (vm.errorMessage != null && favorites.isEmpty)
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: ErrorStateView(
+                        title: 'تعذر تحميل الخطوط المحفوظة',
+                        subtitle: vm.errorMessage!,
+                        primaryLabel: 'إعادة المحاولة',
+                        onPrimary: vm.initialize,
+                      ),
+                    )
+                  else if (favorites.isEmpty)
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: EmptyStateView(
+                        icon: Icons.favorite_border_rounded,
+                        title: 'لا توجد خطوط في المفضلة',
+                        subtitle:
+                            'أضف خطوطك المفضلة من شاشة الخريطة للوصول السريع إليها',
+                        actionLabel: 'استكشف الخطوط القريبة',
+                        onAction: () =>
+                            MainNavigation.maybeSwitchTab(context, 0),
+                      ),
+                    )
+                  else
+                    ...[
+                      SliverToBoxAdapter(
+                        child: LineFilterBar(
+                          query: vm.searchQuery,
+                          selectedCapacity: vm.selectedCapacityFilter,
+                          onQueryChanged: vm.setSearchQuery,
+                          onCapacityChanged: vm.setCapacityFilter,
+                        ),
+                      ),
+                      if (displayedFavorites.isEmpty)
+                        SliverFillRemaining(
+                          hasScrollBody: false,
+                          child: Center(
+                            child: Padding(
+                              padding: const EdgeInsetsDirectional.all(
+                                AppSpace.xl,
+                              ),
+                              child: Text(
+                                'لا توجد خطوط مطابقة للبحث أو السعة المختارة',
+                                textAlign: TextAlign.center,
+                                style: textTheme.bodyMedium?.copyWith(
+                                  color: scheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ),
+                          ),
+                        )
+                      else
+                        SliverPadding(
+                          padding: const EdgeInsetsDirectional.only(
+                            top: AppSpace.sm,
+                            bottom: AppSpace.xl,
+                          ),
+                          sliver: SliverList.builder(
+                            itemCount: displayedFavorites.length,
+                            itemBuilder: (BuildContext context, int index) {
+                              final BusLine busLine = displayedFavorites[index];
+                              final String direction =
+                                  vm.directionFor(busLine.lineId);
+                              final bool isExpanded =
+                                  vm.isExpanded(busLine.lineId);
+                              final List<LandmarkDistanceInfo> landmarks =
+                                  isExpanded
+                                      ? vm.landmarksFor(busLine, direction)
+                                      : const <LandmarkDistanceInfo>[];
+
+                              return Dismissible(
+                                key: ValueKey<String>(
+                                  'dismiss_${busLine.lineId}',
+                                ),
+                                direction: DismissDirection.endToStart,
+                                background: Container(
+                                  margin:
+                                      const EdgeInsetsDirectional.symmetric(
+                                    horizontal: AppSpace.lg,
+                                    vertical: AppSpace.sm,
+                                  ),
+                                  padding:
+                                      const EdgeInsetsDirectional.symmetric(
+                                    horizontal: AppSpace.xl,
+                                  ),
+                                  alignment: AlignmentDirectional.centerEnd,
+                                  decoration: BoxDecoration(
+                                    color: scheme.errorContainer,
+                                    borderRadius: BorderRadius.circular(
+                                      AppRadius.card,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: <Widget>[
+                                      Text(
+                                        'إزالة',
+                                        style: textTheme.labelLarge?.copyWith(
+                                          color: scheme.onErrorContainer,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      const SizedBox(width: AppSpace.sm),
+                                      Icon(
+                                        Icons.delete_outline_rounded,
+                                        color: scheme.onErrorContainer,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                onDismissed: (_) =>
+                                    _handleDismiss(context, busLine),
+                                child: BusLineCard(
+                                  key: ValueKey<String>(busLine.lineId),
+                                  busLine: busLine,
+                                  index: index,
+                                  selectedDirection: direction,
+                                  isExpanded: isExpanded,
+                                  landmarks: landmarks,
+                                  onToggleExpand: () =>
+                                      vm.toggleExpand(busLine.lineId),
+                                  onDirectionChanged: (String nextDir) =>
+                                      vm.selectDirection(
+                                          busLine.lineId, nextDir),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
                     ],
-                  ),
                 ],
               ),
             );
-          }),
-        ],
+          },
+        ),
       ),
     );
   }

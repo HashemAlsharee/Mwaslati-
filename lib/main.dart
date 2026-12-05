@@ -7,15 +7,14 @@ import 'firebase_options.dart';
 import 'package:provider/provider.dart';
 import 'core/providers/theme_provider.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-// If you add a custom font, import it here (e.g., Cairo or Tajawal)
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   // Load environment variables first
   try {
     await dotenv.load(fileName: ".env");
-    
+
     // Verify the API key was loaded
     final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
     if (apiKey == null || apiKey.isEmpty) {
@@ -23,10 +22,14 @@ void main() async {
     }
   } catch (e) {
     // Log error to Crashlytics instead of print
-    FirebaseCrashlytics.instance.recordError(e, StackTrace.current, reason: 'Failed to load environment variables');
+    FirebaseCrashlytics.instance.recordError(
+      e,
+      StackTrace.current,
+      reason: 'Failed to load environment variables',
+    );
     rethrow;
   }
-  
+
   // Initialize Firebase after environment variables
   try {
     await Firebase.initializeApp(
@@ -37,7 +40,6 @@ void main() async {
   } catch (e) {
     // Log error to console if Crashlytics is not available
     debugPrint('⚠️ Firebase initialization failed: $e');
-    // Still run the app even if Firebase fails
   }
 
   runApp(
@@ -51,16 +53,30 @@ void main() async {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-    @override
+  @override
   Widget build(BuildContext context) {
-    return Consumer<ThemeProvider>(
-      builder: (context, themeProvider, child) {
+    return Selector<ThemeProvider, ThemeMode>(
+      selector: (_, ThemeProvider tp) => tp.themeMode,
+      builder: (BuildContext context, ThemeMode themeMode, Widget? _) {
+        final ThemeProvider themeProvider = context.read<ThemeProvider>();
         return MaterialApp(
-          title: 'Mwasalat Misr Clone',
+          title: 'مواصلاتي - Mwasalati',
           theme: themeProvider.lightTheme,
           darkTheme: themeProvider.darkTheme,
-          themeMode: themeProvider.themeMode,
+          themeMode: themeMode,
           home: const ConnectivityScreen(),
+          builder: (BuildContext context, Widget? child) {
+            final MediaQueryData mq = MediaQuery.of(context);
+            return MediaQuery(
+              data: mq.copyWith(
+                textScaler: mq.textScaler.clamp(
+                  minScaleFactor: 0.85,
+                  maxScaleFactor: 1.3,
+                ),
+              ),
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
           supportedLocales: const [
             Locale('ar'),
             Locale('en'),
@@ -76,5 +92,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-
-

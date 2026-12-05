@@ -1,113 +1,76 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../theme/app_theme.dart';
 
 class ThemeProvider with ChangeNotifier {
   static const String _themeKey = 'theme_mode';
-  
+
   ThemeMode _themeMode = ThemeMode.light;
-  
+
   ThemeMode get themeMode => _themeMode;
-  
+
   bool get isDarkMode => _themeMode == ThemeMode.dark;
-  
+
   ThemeProvider() {
     _loadThemeFromPrefs();
   }
-  
-  // Load saved theme preference
+
+  /// Load saved theme preference ('light', 'dark', or 'system').
   Future<void> _loadThemeFromPrefs() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final themeString = prefs.getString(_themeKey);
-      
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final String? themeString = prefs.getString(_themeKey);
+
       if (themeString != null) {
-        _themeMode = themeString == 'dark' ? ThemeMode.dark : ThemeMode.light;
-        notifyListeners();
+        final ThemeMode loaded = switch (themeString) {
+          'dark' => ThemeMode.dark,
+          'system' => ThemeMode.system,
+          _ => ThemeMode.light,
+        };
+        if (_themeMode != loaded) {
+          _themeMode = loaded;
+          notifyListeners();
+        }
       }
     } catch (e) {
       debugPrint('Error loading theme: $e');
     }
   }
-  
-  // Save theme preference
+
+  /// Save theme preference.
   Future<void> _saveThemeToPrefs() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_themeKey, _themeMode == ThemeMode.dark ? 'dark' : 'light');
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final String value = switch (_themeMode) {
+        ThemeMode.dark => 'dark',
+        ThemeMode.system => 'system',
+        ThemeMode.light => 'light',
+      };
+      await prefs.setString(_themeKey, value);
     } catch (e) {
       debugPrint('Error saving theme: $e');
     }
   }
-  
-  // Toggle theme
+
+  /// Toggle between light and dark themes.
   Future<void> toggleTheme() async {
-    _themeMode = _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
+    _themeMode =
+        _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
     await _saveThemeToPrefs();
     notifyListeners();
   }
-  
-  // Set specific theme
+
+  /// Set specific theme mode (`ThemeMode.light`, `ThemeMode.dark`, or `ThemeMode.system`).
   Future<void> setTheme(ThemeMode themeMode) async {
+    if (_themeMode == themeMode) return;
     _themeMode = themeMode;
     await _saveThemeToPrefs();
     notifyListeners();
   }
-  
-  // Get light theme
-  ThemeData get lightTheme {
-    return ThemeData(
-      brightness: Brightness.light,
-      primarySwatch: Colors.blue,
-      primaryColor: const Color(0xFFFFC107), // Yellow
-      scaffoldBackgroundColor: Colors.grey[100],
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
-        elevation: 1,
-      ),
-      cardTheme: CardThemeData(
-        color: Colors.white,
-        elevation: 2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-      ),
-      textTheme: const TextTheme(
-        bodyLarge: TextStyle(color: Colors.black87, fontFamily: 'Cairo'),
-        bodyMedium: TextStyle(color: Colors.black87, fontFamily: 'Cairo'),
-        titleLarge: TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.w600),
-        headlineMedium: TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.bold),
-      ),
-      fontFamily: 'Cairo',
-    );
-  }
-  
-  // Get dark theme
-  ThemeData get darkTheme {
-    return ThemeData(
-      brightness: Brightness.dark,
-      primarySwatch: Colors.blue,
-      primaryColor: const Color(0xFFFFC107), // Yellow
-      scaffoldBackgroundColor: const Color(0xFF121212),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Color(0xFF1E1E1E),
-        foregroundColor: Colors.white,
-        elevation: 1,
-      ),
-      cardTheme: CardThemeData(
-        color: const Color(0xFF2C2C2C),
-        elevation: 2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-      ),
-      textTheme: const TextTheme(
-        bodyLarge: TextStyle(color: Colors.black, fontFamily: 'Cairo'),
-        bodyMedium: TextStyle(color: Colors.black, fontFamily: 'Cairo'),
-        titleLarge: TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.w600),
-        headlineMedium: TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.bold),
-      ),
-      fontFamily: 'Cairo',
-    );
-  }
-} 
+
+  /// Cached Material 3 Light Theme ("Sanaa Night Transit").
+  ThemeData get lightTheme => AppTheme.light;
+
+  /// Cached Material 3 Dark Theme ("Sanaa Night Transit").
+  ThemeData get darkTheme => AppTheme.dark;
+}
