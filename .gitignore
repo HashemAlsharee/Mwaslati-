@@ -49,3 +49,7 @@ android/local.properties
 
 # Secrets
 .env
+
+# Local AI-agent tooling (not part of the app)
+.agents/
+.claude/
